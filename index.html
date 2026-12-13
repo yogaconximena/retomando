@@ -57,6 +57,8 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .hidden{display:none}
 .guide-card{overflow:hidden;padding-top:0}.guide-cover{display:block;width:calc(100% + 32px);max-width:none;height:190px;object-fit:cover;margin:0 -16px 14px;border-radius:14px 14px 0 0}.welcome-hero{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:16px;margin:0 0 18px}
+
+ .welcome-visual{height:180px;border-radius:16px;margin:0 0 18px;background:linear-gradient(135deg,#d9c5b5 0%,#eee2d6 48%,#b7b49f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;color:var(--brown)}.welcome-visual:before,.welcome-visual:after{content:"";position:absolute;border:1px solid rgba(122,74,51,.35);border-radius:50%;width:210px;height:210px}.welcome-visual:before{left:-55px;bottom:-145px}.welcome-visual:after{right:-60px;top:-145px}.welcome-visual span{font:28px Marcellus,serif;letter-spacing:.04em}.welcome-visual small{font-size:10px;letter-spacing:.18em;margin-top:8px}.welcome-visual i{width:42px;height:1px;background:var(--terra);margin-top:10px}.prestart{text-align:center;padding:22px}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.library-card{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:13px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;color:var(--ink)}.library-card:disabled{opacity:.55;cursor:default}.library-mark{width:34px;height:34px;border-radius:50%;background:#e9d8ca;color:var(--terra);display:grid;place-items:center;font:16px Marcellus,serif;margin-bottom:10px}.library-card b{font:16px Marcellus,serif;color:var(--brown);line-height:1.25}.library-card .muted{font-size:12px;line-height:1.4;margin-top:5px}.detail-back{margin-bottom:12px}.detail-title{margin:8px 0 6px}.guide-body h2{font-size:21px;margin:22px 0 8px}.guide-body h3{font-size:17px;margin:17px 0 6px}.guide-body p{margin:9px 0}.guide-body ul,.guide-body ol{padding-left:22px}.guide-body li{margin:5px 0}.guide-body table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}.guide-body td,.guide-body th{border:1px solid var(--line);padding:7px;text-align:left}.tool-field{margin:10px 0}.tool-field label{display:block;font-weight:600;font-size:14px}.tool-result{background:#eee2d6;border-radius:12px;padding:12px;margin-top:12px}.journey-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.journey-day{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#e7ded5;color:var(--olive);font-size:12px}.journey-day.done{background:var(--terra);color:#fff}.journey-day.minimum{background:#d8c5ad;color:var(--brown)}.journey-day.joker{border:2px dashed var(--terra);background:transparent;color:var(--brown)}.journey-day.current{outline:2px solid var(--brown);outline-offset:2px}.chart-bars{display:flex;align-items:end;gap:6px;height:118px;padding:12px 0 0}.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:end}.chart-bar{width:100%;max-width:22px;min-height:3px;background:#c68d76;border-radius:6px 6px 2px 2px}.chart-bar-label{font-size:10px;color:var(--olive)}.trend-row{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;margin:10px 0}.trend-track{height:8px;background:#e7ded5;border-radius:99px;overflow:hidden}.trend-fill{height:100%;background:var(--terra);border-radius:99px}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#eee2d6;border-radius:12px;padding:10px;text-align:center}.metric strong{display:block;font:24px Marcellus,serif;color:var(--terra)}@media(max-width:380px){.library-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -104,6 +106,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)
   </section>
 </main>
 
+<script src="guides-data.js"></script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 // RETOmando usa un proyecto Supabase independiente del sistema de reservas de yoga.
@@ -154,7 +157,9 @@ const WEEKS = ['Encuentra tu ritmo','Gana ritmo','Hazlo tuyo'];
 const MINI = ['Caminata de 20 min','Sin bebidas azucaradas','Ritual de sueño completo'];
 const RITUAL = ['Hora fija de despertar mañana','Ritual de 20 minutos antes de dormir','Pantallas fuera 30 minutos antes de dormir'];
 const FUERZA = ['Fuerza A','Caminata de 20 min','Fuerza B','Caminata de 20 min','Fuerza C','Actividad libre','Descanso'];
-const LIVE = 'Clase en vivo (lunes a las 6:30 p.m.)';
+const LIVE = 'Clase en vivo (lunes a las 7:00 p.m.)';
+const LIVE_LINKS = ['https://calendar.app.google/mF3o8nzAZukM2aaaA','https://calendar.app.google/mznTC3WaZmNbUq5q6','https://calendar.app.google/mznTC3WaZmNbUq5q6'];
+const liveLink = week => LIVE_LINKS[Math.max(0,Math.min(2,week-1))];
 const YOGA = [
  ['Despertar 10 min','Caderas 20 min','Movilidad 10 min',LIVE,'Movilidad después de fuerza','Flow suave 25 min','Restaurativo 30 min'],
  ['Despertar 10 min','Espalda y hombros 20 min','Movilidad 10 min',LIVE,'Movilidad después de fuerza','Flow 30 min','Restaurativo 30 min'],
@@ -170,7 +175,16 @@ const AF = [
 const MIN = ['Un vaso de agua y 5 respiraciones lentas.','10 sentadillas y 10 puentes de glúteo.','Una caminata de 5 minutos, aunque sea dentro de casa.','Estiramiento de cuello, hombros y espalda, sentada o sentado.','Escuchar la afirmación de la semana.','Un plato base express: fruta con yogur, o un huevo cocido con verdura.','Respiración 4-6: inhala 4, exhala 6, cinco veces.','Tres planchas de 20 segundos, con descanso entre cada una.','Escribir una línea en el diario: “hoy me costó…”.','Dejar lista tu ropa y tu botella de agua para mañana.'];
 const RINGS = [['strength','Mover'],['base_plate','Nutrir'],['affirmations','Calmar'],['meditation','Dormir']];
 const CHK = [['strength','Mover (la sesión del día)'],['base_plate','Plato base'],['affirmations','Afirmaciones'],['meditation','Meditación de la noche'],['mini_challenge','Mini reto de la semana']];
-const GROUPS = [[['live'],'Clase en vivo'],[['affirmation'],'Audios de afirmaciones'],[['class'],'Clases grabadas'],[['meditation'],'Meditaciones nocturnas'],[['strength'],'Rutinas de fuerza'],[['guide','kit','tool'],'Guías y kit de herramientas']];
+const GUIDE_CONTENT = window.RETOMANDO_GUIDES || {};
+const TOOL_DEFS = [
+ ['organiza-semana','Organiza tu semana','Planea tus ingredientes y preparaciones con flexibilidad.','Organización'],
+ ['lista-super','Mi lista del súper','Arma una lista de compras a partir de lo que necesitas.','Alimentación'],
+ ['construye-plato','Construye tu plato','Combina grupos de alimentos para crear una comida completa.','Alimentación'],
+ ['encuentra-movimiento','Encuentra tu movimiento','Elige una opción de movimiento según tu tiempo y energía.','Movimiento'],
+ ['pausa-consciente','Una pausa consciente','Regálate unos minutos para respirar y volver al presente.','Bienestar'],
+ ['plan-dias','Mi plan para esos días','Prepara una estrategia sencilla para los días complicados.','Bienestar']
+];
+let boxView='library', selectedGuide='', selectedTool='';
 
 let user, access=false, enrolled=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', PREV=false, assessMode='initial';
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
@@ -203,7 +217,7 @@ const link = x => {
   return `<div class="card ${cover?'guide-card':''}">${image}<b>${esc(x.title)}</b>${x.description ? `<br><span class="muted">${esc(x.description)}</span>` : ''}${https(x.url) && aud(x.url) ? `<audio controls preload="none" src="${esc(x.url)}"></audio>` : ''}${x.body ? `<details><summary>Leer</summary><div class="body">${fmt(x.body)}</div></details>` : ''}${https(x.url) && !aud(x.url) ? `<p><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='live'?'Unirme':'Abrir'}</a></p>` : ''}</div>`;
 };
 
-$('tabs').innerHTML = [['hoy','Hoy'],['inicio','Bienvenida'],['bienestar','Bienestar'],['mov','Movimiento'],['cont','Guías'],['diario','Diario'],['prog','Progreso']].map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
+$('tabs').innerHTML = [['hoy','Hoy'],['bienestar','Bienestar'],['mov','Movimiento'],['box','Caja de herramientas'],['diario','Diario'],['prog','Progreso']].map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
 $('auth-submit').onclick = submitAuth;
@@ -258,13 +272,13 @@ function vWelcome(){
     ['Afirmaciones', 'Cada semana tendrás una afirmación que te acompañará durante esta etapa. Escucha el audio y regresa a ella cada día. Permítete conectar con su mensaje y con la intención que hay detrás de sus palabras.'],
     ['Meditaciones', 'Encontrarás diferentes meditaciones para acompañarte, especialmente antes de dormir. Son un espacio para bajar el ritmo, soltar las tensiones del día y reconectar contigo.\n\nNo necesitas experiencia previa. Busca un lugar cómodo, regálate unos minutos y permite que este sea tu momento.\n\nSi lo prefieres, también puedes escucharlas por las mañanas o a medio día, al tomarte una pausa.'],
     ['Journal', 'Este será un espacio para explorar lo que sucede dentro de ti. A través de preguntas y actividades podrás reflexionar, conocerte mejor, conectar con tus deseos, ideas y emociones, y descubrir cosas nuevas sobre ti.\n\nNo hay respuestas correctas. Escribe con libertad y sin juzgarte.'],
-    ['Caja de herramientas', 'Aquí encontrarás guías prácticas con ideas y recursos para facilitar tu día a día: organizar tu despensa, construir comidas equilibradas, planear tus alimentos, elegir en el supermercado, comer fuera de casa, mejorar tu hidratación, cuidar tu descanso y mucho más.\n\nEstas guías se irán desbloqueando a lo largo del reto y, una vez liberadas, puedes consultarlas cuando las necesites.']
+    ['Caja de herramientas', 'Aquí encontrarás una biblioteca de guías prácticas y herramientas interactivas para llevar tus hábitos a la práctica: organizar tu alimentación, construir comidas equilibradas, encontrar formas de moverte y cuidar tu bienestar.']
   ];
-  return `<div class="card welcome-intro"><img class="welcome-hero" src="assets/guias/portada-inicio.webp" alt="Paisaje de montaña al amanecer" fetchpriority="high">
+  return `<div class="card welcome-intro"><div class="welcome-visual" aria-hidden="true"><span>RETOmando</span><i></i><small>INICIA · FORTALECE · INTEGRA</small></div>
     <div class="muted">DÍA 0 · TU PUNTO DE PARTIDA</div>
     <h2 style="margin-top:6px">¡Bienvenida a RETOmando nuevos hábitos!</h2>
     <p>¡Qué emoción que estés aquí! Hoy comienza una experiencia de 21 días para hacer una pausa, reconectar contigo y darle un nuevo espacio a esos hábitos que te ayudan a sentirte bien.</p>
-    <p>Antes de empezar, quiero recordarte algo: este reto no se trata de hacerlo todo perfecto, seguir reglas estrictas ni cambiar tu vida de un día para otro. Se trata de comenzar desde donde estás, avanzar a tu propio ritmo y descubrir qué pequeños cambios pueden hacer una gran diferencia en tu bienestar.</p>
+    <p>Durante estos 21 días vas a trabajar hábitos concretos de alimentación, movimiento, descanso y bienestar emocional. Cada etapa está pensada para ayudarte a construir una rutina que puedas sostener y llevar a tu vida cotidiana.</p>
     <h3 style="margin-top:18px">Las tres etapas del reto</h3>
     <div class="welcome-stage"><b>INICIA</b><p>Da el primer paso, crea espacio para ti y comienza a incorporar pequeños cambios.</p></div>
     <div class="welcome-stage"><b>FORTALECE</b><p>Construye constancia, reconoce tus avances y fortalece los hábitos que estás desarrollando.</p></div>
@@ -282,7 +296,7 @@ function vWelcome(){
     <p>Y, sobre todo, recuerda:</p>
     <p></p>
     <p><b>Cada pequeño paso cuenta. Cada día es una nueva oportunidad para elegirte.</b></p>
-    <p>¡Bienvenida a RETOmando nuevos hábitos!</p>
+    <p>¡Qué gusto acompañarte en este proceso!</p>
     <p class="af">Inicia, fortalece e integra. Este espacio es para ti.</p>
   </div>
   ${p ? `<div class="card"><div class="muted">Tu primera reflexión</div><h2 style="margin-top:4px">${esc(p.title)}</h2><p>${esc(p.prompt)}</p><textarea id="t-welcome" rows="7" ${access?'':'disabled'} placeholder="Tu reflexión se guarda en tu cuenta.">${esc(saved)}</textarea>${access?'<button id="save-welcome">Guardar reflexión</button>':'<p class="muted">Puedes consultar tu reflexión guardada. La edición está cerrada.</p>'}</div>` : '<div class="card">La reflexión inicial estará disponible cuando Ximena active tu acceso.</div>'}`;
@@ -294,14 +308,15 @@ async function saveWelcome(){
   (jr[0]=jr[0]||{}).special=a; say('Reflexión guardada ✓');
 }
 function vHoy(){
-  if (today < 1) { const n = 1 - today; return `<div class="card"><div class="big">${n}</div><div class="muted">${n===1?'día':'días'} para empezar</div><p>El reto arranca el lunes 4 de enero. Mientras tanto, revisa la pestaña Contenido.</p></div>`; }
+  if (today < 1) { const n = 1 - today; return `<div class="card prestart"><div class="muted">TU RETO COMIENZA EL 4 DE ENERO</div><div class="big">${n}</div><div class="muted">${n===1?'día para empezar':'días para empezar'}</div><p>Tu espacio ya está listo. Puedes conocer cómo funciona RETOmando y completar tu evaluación inicial antes de comenzar.</p><button data-go="assess">Completar evaluación inicial</button></div>` + vWelcome(); }
   const i = sel-1, w = wk(sel), d = i%7;
   const live = items.filter(x => x.kind==='live' && x.week===w+1), af = items.filter(x => x.kind==='affirmation' && x.week===w+1);
   const nm = items.filter(x => x.kind==='meditation' && x.day===sel);
   const extra = items.filter(x => x.day===sel && !['live','affirmation','meditation'].includes(x.kind));
   const ph = [0,1,2].map(k => AF[w][(i*3+k) % AF[w].length]);
   const mover = FUERZA[d] + (sel===1 ? ' y test de fuerza' : sel===19 ? ' y retest de fuerza' : '');
-  return `<div class="card"><div class="row"><div><div class="muted">Semana ${w+1}: ${WEEKS[w]}</div><h2 style="margin:4px 0 0">Día ${sel}</h2></div><div class="chip on">Racha: ${streak()}</div></div></div>
+  const initialCard = !assessments.initial ? `<div class="card"><b>Tu punto de partida</b><p class="muted">Completa tu evaluación inicial para registrar cómo te sientes antes de comenzar.</p><button data-go="assess">Ir a evaluación inicial</button></div>` : '';
+  return initialCard + `<div class="card"><div class="row"><div><div class="muted">Semana ${w+1}: ${WEEKS[w]}</div><h2 style="margin:4px 0 0">Día ${sel}</h2></div><div class="chip on">Racha: ${streak()}</div></div></div>
   <div class="card"><div class="muted">Tu alimentación</div><h3 style="margin:4px 0 8px">Mi plan en AVENA</h3><p>Consulta el plan de alimentación que Ximena preparó para ti desde la app de AVENA.</p><p class="muted">Abre la app y acepta la invitación para vincular tu cuenta con Ximena. Así aparecerá tu plan personalizado.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="https://apps.apple.com/mx/app/avena-health/id1161252999" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX" target="_blank" rel="noopener">Abrir app · Android</a></div></div>
   <div class="card"><h3>Mañana</h3><p class="muted">Agua primero, tus afirmaciones en voz alta y tu movimiento.</p>
     ${ph.map(p => `<div class="af">${p}</div>`).join('')}${af.map(x => link(x).replace('class="card"','style="margin-top:8px"')).join('')}
@@ -312,7 +327,7 @@ function vHoy(){
   <div class="card"><h3>Noche</h3><p><b>Meditación:</b> ${MED[i]}</p>${nm.map(x => link(x).replace('class="card"','style="margin-top:8px"')).join('')}
     <p><b>Ritual de sueño:</b> ${RITUAL[w]}. Puedes sumar yoga para dormir de 15 min.</p>
     <p><b>Pregunta de la noche:</b><br><span class="muted">${esc(promptText(sel,'night'))}</span></p><button class="alt" data-go="diario">Responder en mi diario</button></div>`
-  + live.map(link).join('') + extra.map(link).join('')
+  + `<div class="card live-card"><div class="muted">Cada lunes · 7:00 p. m.</div><h3>Yoga en vivo</h3><p>Conéctate a la sesión de la semana ${w+1}.</p><a class="btn" href="${liveLink(w+1)}" target="_blank" rel="noopener">Ver sesión en vivo</a></div>` + live.map(link).join('') + extra.map(link).join('')
   + `<div class="card"><b>¿Hoy te costó?</b><p class="muted">Hacer poco también es hacer, pero es un respaldo, no el plan A.</p><button class="alt" data-go="min">Hoy me costó</button></div>`;
 }
 function vMin(){
@@ -363,7 +378,7 @@ function vCont(){
   return items.length ? out : out + '<p class="muted">Aún no hay contenido liberado. Se abre por semana.</p>';
 }
 function vDia(){
-  if (today < 1 && !PREV) return '<div class="card"><h2 style="margin-top:0">Tu diario comienza el 4 de enero</h2><p>Mientras tanto, puedes completar tu reflexión inicial en la pestaña Bienvenida.</p></div>';
+  if (today < 1 && !PREV) return '<div class="card"><h2 style="margin-top:0">Tu diario comienza el 4 de enero</h2><p>Tu primera reflexión estará disponible cuando comience el reto. Mientras tanto, puedes completar tu evaluación inicial desde Hoy.</p><button data-go="hoy">Volver a Hoy</button></div>';
   const j = jr[sel] || {}, ro = !access;
   const box = m => { const p=prompts.find(x=>x.day===sel && x.moment===m); if(!p) return ''; return `<div class="card"><div class="muted">Día ${sel}: ${m==='morning'?'mañana':'noche'}</div><h3>${esc(p.title)}</h3><p style="font-size:17px;margin:6px 0 10px">${esc(p.prompt)}</p><textarea id="t-${m}" rows="6" ${ro?'disabled':''} placeholder="Escribe aquí. Tus respuestas no son visibles para otras participantes.">${esc(j[m]||'')}</textarea>${ro ? '<p class="muted">Solo consulta: el periodo para responder terminó.</p>' : `<button data-sj="${m}">Guardar</button>`}</div>`; };
   const special=prompts.find(x=>x.day===sel && x.moment==='special');
