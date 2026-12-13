@@ -464,7 +464,7 @@ function vProg(){
  const r=hb[sel]||{},ro=!access,jk=jokers(),active=Object.keys(hb).filter(n=>act(hb[n])).length,total=k=>Object.values(hb).filter(x=>x[k]).length;
  const journey=Array.from({length:21},(_,i)=>{const n=i+1,x=hb[n]||{},cl=(act(x)?(x.joker?'joker':x.minimum?'minimum':'done'):'')+(n===today?' current':'');return '<div class="journey-day '+cl+'" title="Día '+n+'">'+n+'</div>';}).join('');
  const weekBars=[0,1,2].map(w=>'<div class="chart-bar-wrap"><div class="chart-bar" style="height:'+Math.max(4,actDays(w)/7*100)+'%"></div><span class="chart-bar-label">S'+(w+1)+'</span><span class="chart-bar-label">'+actDays(w)+'/7</span></div>').join('');
- const waters=Array.from({length:21},(_,i)=>Number(hb[i+1]?.water_ml)||0),wm=Math.max(2000,...waters);
+ const waters=Array.from({length:21},(_,i)=>Number(hb[i+1]?.water_ml)||0),wm=Math.max(1,...waters);
  const waterBars=waters.map((v,i)=>'<div class="chart-bar-wrap"><div class="chart-bar" style="height:'+Math.max(v?3:1,v/wm*100)+'%"></div><span class="chart-bar-label">'+(i+1)+'</span></div>').join('');
  const trend=(key,label)=>{const vals=Array.from({length:21},(_,i)=>Number(hb[i+1]?.[key])||0),valid=vals.filter(Boolean),avg=valid.length?(valid.reduce((a,b)=>a+b,0)/valid.length).toFixed(1):'—',bars=vals.map((v,i)=>'<div class="chart-bar-wrap"><div class="chart-bar" style="height:'+Math.max(v?3:1,v/10*100)+'%"></div><span class="chart-bar-label">'+(i+1)+'</span></div>').join('');return '<div class="card"><div class="row"><b>'+label+'</b><span class="chip">'+avg+'/10 promedio</span></div><div class="chart-bars" style="height:72px">'+bars+'</div></div>';};
  const badges=[['Primer paso',active>=1],['Semana 1 completa',actDays(0)>=5],['Semana 2 completa',actDays(1)>=5],['Semana 3 completa',actDays(2)>=5],['Racha de 7',best()>=7],['Constancia · 15 días',active>=15]];
@@ -497,7 +497,7 @@ function drawDays(){
   $('days').querySelectorAll('button').forEach(b => b.onclick = () => { sel = +b.dataset.d; draw(); });
 }
 function draw(){
-  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab));
+  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab || (tab==='assess' && b.dataset.t==='hoy')));
   drawDays();
   $('v').innerHTML = (PREV ? '<div class="card"><b>Vista previa de administradora</b><br><span class="muted">Ves los 21 días y todo el contenido desbloqueado. Las participantes lo verán semana por semana.</span></div>' : '')
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
