@@ -76,7 +76,16 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)
     <input id="auth-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
     <button id="auth-submit" type="button">Crear cuenta</button>
     <button id="auth-toggle" class="alt" type="button" style="margin-left:6px">Ya tengo una cuenta</button>
+    <button id="forgot-password" class="alt hidden" type="button" style="display:block;margin-top:12px">¿Olvidaste tu contraseña?</button>
     <p class="muted">Si ya te inscribiste al reto, después de registrarte Ximena activará tu acceso.</p>
+  </section>
+
+  <section id="password-reset" class="card hidden">
+    <h2 style="margin-top:0">Restablecer contraseña</h2>
+    <p>Escribe una contraseña nueva para tu cuenta de RETOmando.</p>
+    <label for="new-password">Nueva contraseña</label>
+    <input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+    <button id="save-password" type="button">Guardar nueva contraseña</button>
   </section>
 
   <section id="app" class="hidden">
@@ -114,6 +123,7 @@ function renderAuth(){
   $('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
   $('auth-submit').textContent = signup ? 'Crear cuenta' : 'Entrar';
   $('auth-toggle').textContent = signup ? 'Ya tengo una cuenta' : 'Crear una cuenta nueva';
+  $('forgot-password').classList.toggle('hidden', signup);
 }
 async function submitAuth(){
   const email = $('auth-email').value.trim();
@@ -180,6 +190,42 @@ $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.da
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
 $('auth-submit').onclick = submitAuth;
 $('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 'signup'; renderAuth(); };
+$('forgot-password').onclick = async () => {
+  const email = $('auth-email').value.trim();
+  if (!email) return say('Escribe primero tu correo electrónico para enviarte el enlace.');
+  $('forgot-password').disabled = true;
+  try {
+    const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:window.location.origin+window.location.pathname});
+    if (error) return say('No se pudo enviar el correo: '+error.message);
+    say('Si existe una cuenta con ese correo, recibirás un enlace para crear una contraseña nueva. Revisa también Spam o Promociones.');
+  } finally { $('forgot-password').disabled = false; }
+};
+$('save-password').onclick = async () => {
+  const password = $('new-password').value;
+  if (password.length < 8) return say('La contraseña debe tener al menos 8 caracteres.');
+  $('save-password').disabled = true;
+  try {
+    const {error} = await sb.auth.updateUser({password});
+    if (error) return say('No se pudo actualizar la contraseña: '+error.message);
+    $('password-reset').classList.add('hidden');
+    $('new-password').value = '';
+    say('Tu contraseña se actualizó. Ya puedes entrar a RETOmando.');
+    await sb.auth.signOut();
+    authMode = 'login';
+    renderAuth();
+    $('login').classList.remove('hidden');
+    $('app').classList.add('hidden');
+  } finally { $('save-password').disabled = false; }
+};
+sb.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    $('login').classList.add('hidden');
+    $('app').classList.add('hidden');
+    $('password-reset').classList.remove('hidden');
+    $('msg').classList.add('hidden');
+    $('new-password').focus();
+  }
+});
 renderAuth();
 
 const promptText = (day, moment) => prompts.find(p => p.day===day && p.moment===moment)?.prompt || '';
