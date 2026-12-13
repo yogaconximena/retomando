@@ -228,7 +228,7 @@ function fmt(source){
 const link = x => '<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(x.body?'<details><summary>Leer</summary><div class="body">'+fmt(x.body)+'</div></details>':'')+(https(x.url)&&!aud(x.url)?'<p><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.kind==='live'?'Unirme':'Abrir')+'</a></p>':'')+'</div>';
 
 $('tabs').innerHTML = [['hoy','Hoy'],['bienestar','Bienestar'],['mov','Movimiento'],['box','Caja de herramientas'],['diario','Diario'],['prog','Progreso']].map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
-$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';} draw(); });
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
 $('auth-submit').onclick = submitAuth;
 $('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 'signup'; renderAuth(); };
@@ -351,34 +351,11 @@ function vMin(){
    <button class="alt" data-go="hoy">Volver a Hoy</button>`;
 }
 function vMov(){
-  const ios = 'https://apps.apple.com/mx/app/avena-health/id1161252999';
-  const android = 'https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX';
-  return `
-    <div class="card">
-      <div class="row" style="justify-content:flex-start"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17v14M13 12v24M13 24h22M35 12v24M41 17v14"/></svg><div><div class="muted">Tu entrenamiento</div><h2 style="margin:2px 0 0">Rutinas de fuerza en AVENA</h2></div></div>
-      <p>Tus rutinas de fuerza también estarán disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p>
-      <div class="row" style="flex-wrap:wrap;justify-content:flex-start">
-        <a class="btn" href="${ios}" target="_blank" rel="noopener">Abrir app · iPhone</a>
-        <a class="btn" href="${android}" target="_blank" rel="noopener">Abrir app · Android</a>
-      </div>
-    </div>
-    <div class="card">
-      <div class="row" style="justify-content:flex-start"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="none" stroke="var(--terra)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 39c-9 0-16-4-16-10 0-5 5-8 10-8 2 0 4 1 6 3 2-2 4-3 6-3 5 0 10 3 10 8 0 6-7 10-16 10Z"/><path d="M24 24c-5-5-6-10 0-16 6 6 5 11 0 16Z"/><path d="M24 25c-8-2-12-6-11-12 7 0 11 4 11 12ZM24 25c8-2 12-6 11-12-7 0-11 4-11 12ZM13 39h22"/></svg><div><div class="muted">Práctica guiada</div><h2 style="margin:2px 0 0">Yoga</h2></div></div>
-      <p>Una primera práctica de prueba. Más adelante podremos sustituirla por tus propias clases.</p>
-      <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#e5d8cc">
-        <iframe src="https://www.youtube-nocookie.com/embed/iBiDWjlrUCU"
-          title="Video de prueba para la sección de yoga de RETOmando" loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
-      </div>
-      <p class="muted">Si YouTube permite la reproducción desde este dominio, podrás verlo sin salir de RETOmando.</p>
-    </div>
-    <div class="card">
-      <div class="muted">Cada lunes · 6:30 p. m.</div><h3>Yoga en vivo</h3>
-      <p>La clase en vivo se abrirá aquí cuando agreguemos el enlace de Google Meet.</p>
-    </div>`;
+ const ios='https://apps.apple.com/mx/app/avena-health/id1161252999',android='https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX';
+ const week=PREV?3:Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));
+ return '<div class="card"><div class="muted">TU ENTRENAMIENTO</div><h2 style="margin:4px 0">Rutinas de fuerza en AVENA</h2><p>Tus rutinas están disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="'+android+'" target="_blank" rel="noopener">Abrir app · Android</a></div></div><div class="card"><div class="muted">PRÁCTICA GUIADA</div><h2 style="margin:4px 0">Yoga</h2><p>Encuentra sesiones para acompañar tu movilidad, fuerza y descanso.</p><div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#e5d8cc"><iframe src="https://www.youtube-nocookie.com/embed/iBiDWjlrUCU" title="Práctica de yoga" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div><div class="card"><div class="muted">CADA LUNES · 7:00 P. M. · SEMANA '+week+'</div><h3>Yoga en vivo</h3><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(week)+'" target="_blank" rel="noopener">Ver sesión en vivo</a></div>';
 }
+
 function vBox(){
   const guides=items.filter(x=>x.kind==='guide').sort((a,b)=>(a.sort||0)-(b.sort||0));
   const guide=guides.find(x=>x.title===selectedGuide),tool=TOOL_DEFS.find(x=>x[0]===selectedTool);
@@ -484,25 +461,15 @@ async function saveAssessment(){
   draw();
 }
 function vProg(){
-  const r = hb[sel] || {}, ro = !access, w = wk(sel), jk = jokers(), tot = k => Object.values(hb).filter(x => x[k]).length;
-  const bg = [['Primer paso', act(r) || Object.keys(hb).some(n => act(hb[n]))]]
-    .concat([0,1,2].map(x => [`Semana ${x+1} completa`, actDays(x) >= 5]), [0,1,2].map(x => [`Mini reto S${x+1}`, Object.keys(hb).filter(n => wk(+n)===x && hb[n].mini_challenge).length >= 5]), [['Racha de 7', best() >= 7], ['Constancia (15 días)', Object.keys(hb).filter(n => act(hb[n])).length >= 15]]);
-  return `<div class="card"><div class="muted">Día ${sel}</div><div class="rings">${RINGS.map(([k,t]) => ring(r[k],t)).join('')}</div></div>
-   <div class="card">${CHK.map(([k,t]) => `<label class="chk"><input type="checkbox" data-k="${k}" ${r[k]?'checked':''} ${ro?'disabled':''}>${k==='mini_challenge'?MINI[w]:t}</label>`).join('')}
-    <label class="muted" for="water">Agua simple consumida (ml)</label><input id="water" type="number" min="0" max="10000" step="50" value="${r.water_ml ?? ''}" ${ro?'disabled':''}>
-    <label class="muted" for="sl">Horas de sueño</label><input id="sl" type="number" min="0" max="24" step="0.5" value="${r.sleep_hours ?? ''}" ${ro?'disabled':''}>
-    <label class="muted" for="en">Energía (1 a 10)</label><select id="en" ${ro?'disabled':''}>${opt(r.energy)}</select>
-    <label class="muted" for="mo">Ánimo (1 a 10)</label><select id="mo" ${ro?'disabled':''}>${opt(r.mood)}</select>
-    <label class="muted" for="stress">Estrés percibido (1 a 10)</label><select id="stress" ${ro?'disabled':''}>${opt(r.stress)}</select>
-    ${ro ? '' : '<button id="sv" style="margin-top:12px">Guardar</button>'}</div>
-   <h2>Mi avance</h2>
-   <div class="card"><div class="row"><div><div class="big">${streak()}</div><div class="muted">días de racha</div></div><div><div class="big">${Object.keys(hb).filter(n => act(hb[n])).length}</div><div class="muted">días activos de 21</div></div></div>
-    <p class="muted">El tapiz de arriba se va coloreando: más color, más hábitos cumplidos. Gris es modo mínimo y borde punteado es comodín.</p></div>
-   <div class="card"><b>Comodines</b><p class="muted">Tienes 3 para todo el reto. Un comodín mantiene tu racha cuando la vida se complica.</p>
-    <div class="chips">${[0,1,2].map(i => `<span class="chip ${i<jk?'on':''}">${i<jk?'usado':'disponible'}</span>`).join('')}</div>
-    ${ro ? '' : `<p><button class="alt" id="jk" ${jk>=3 && !r.joker ? 'disabled' : ''}>${r.joker ? 'Quitar comodín de este día' : 'Usar un comodín en este día'}</button></p>`}</div>
-   <div class="card"><b>Insignias</b><div class="chips" style="margin-top:8px">${bg.map(([t,on]) => `<span class="chip ${on?'on':''}">${t}</span>`).join('')}</div>
-    <p class="muted">Fuerza: ${tot('strength')} días · Plato base: ${tot('base_plate')} · Afirmaciones: ${tot('affirmations')} · Meditación: ${tot('meditation')} · Mini reto: ${tot('mini_challenge')}</p></div>`;
+ const r=hb[sel]||{},ro=!access,jk=jokers(),active=Object.keys(hb).filter(n=>act(hb[n])).length,total=k=>Object.values(hb).filter(x=>x[k]).length;
+ const journey=Array.from({length:21},(_,i)=>{const n=i+1,x=hb[n]||{},cl=(act(x)?(x.joker?'joker':x.minimum?'minimum':'done'):'')+(n===today?' current':'');return '<div class="journey-day '+cl+'" title="Día '+n+'">'+n+'</div>';}).join('');
+ const weekBars=[0,1,2].map(w=>'<div class="chart-bar-wrap"><div class="chart-bar" style="height:'+Math.max(4,actDays(w)/7*100)+'%"></div><span class="chart-bar-label">S'+(w+1)+'</span><span class="chart-bar-label">'+actDays(w)+'/7</span></div>').join('');
+ const waters=Array.from({length:21},(_,i)=>Number(hb[i+1]?.water_ml)||0),wm=Math.max(2000,...waters);
+ const waterBars=waters.map((v,i)=>'<div class="chart-bar-wrap"><div class="chart-bar" style="height:'+Math.max(v?3:1,v/wm*100)+'%"></div><span class="chart-bar-label">'+(i+1)+'</span></div>').join('');
+ const trend=(key,label)=>{const vals=Array.from({length:21},(_,i)=>Number(hb[i+1]?.[key])||0),valid=vals.filter(Boolean),avg=valid.length?(valid.reduce((a,b)=>a+b,0)/valid.length).toFixed(1):'—',bars=vals.map((v,i)=>'<div class="chart-bar-wrap"><div class="chart-bar" style="height:'+Math.max(v?3:1,v/10*100)+'%"></div><span class="chart-bar-label">'+(i+1)+'</span></div>').join('');return '<div class="card"><div class="row"><b>'+label+'</b><span class="chip">'+avg+'/10 promedio</span></div><div class="chart-bars" style="height:72px">'+bars+'</div></div>';};
+ const badges=[['Primer paso',active>=1],['Semana 1 completa',actDays(0)>=5],['Semana 2 completa',actDays(1)>=5],['Semana 3 completa',actDays(2)>=5],['Racha de 7',best()>=7],['Constancia · 15 días',active>=15]];
+ const tracker='<div class="card"><div class="muted">REGISTRO DIARIO</div><h2 style="margin:4px 0 12px">Día '+sel+'</h2><div class="rings">'+RINGS.map(([k,t])=>ring(r[k],t)).join('')+'</div>'+CHK.map(([k,t])=>'<label class="chk"><input type="checkbox" data-k="'+k+'" '+(r[k]?'checked':'')+(ro?' disabled':'')+'>'+(k==='mini_challenge'?MINI[wk(sel)]:t)+'</label>').join('')+'<label class="muted" for="water">Agua simple consumida (ml)</label><input id="water" type="number" min="0" max="10000" step="50" value="'+(r.water_ml??'')+'"'+(ro?' disabled':'')+'><label class="muted" for="sl">Horas de sueño</label><input id="sl" type="number" min="0" max="24" step="0.5" value="'+(r.sleep_hours??'')+'"'+(ro?' disabled':'')+'><label class="muted" for="en">Energía (1 a 10)</label><select id="en"'+(ro?' disabled':'')+'>'+opt(r.energy)+'</select><label class="muted" for="mo">Ánimo (1 a 10)</label><select id="mo"'+(ro?' disabled':'')+'>'+opt(r.mood)+'</select><label class="muted" for="stress">Estrés percibido (1 a 10)</label><select id="stress"'+(ro?' disabled':'')+'>'+opt(r.stress)+'</select>'+(ro?'':'<button id="sv" style="margin-top:12px">Guardar registro</button>')+'</div>';
+ return '<div class="card"><div class="muted">TU RECORRIDO</div><h2 style="margin:4px 0">21 días de RETOmando</h2><div class="journey-grid">'+journey+'</div><p class="muted">Terracota: día con actividad · Arena: modo mínimo · Borde punteado: comodín.</p><div class="metric-grid"><div class="metric"><strong>'+active+'</strong><span class="muted">días activos</span></div><div class="metric"><strong>'+streak()+'</strong><span class="muted">racha actual</span></div><div class="metric"><strong>'+best()+'</strong><span class="muted">mejor racha</span></div></div></div>'+tracker+'<h2>Constancia semanal</h2><div class="card"><p class="muted">Días con al menos un hábito registrado por semana.</p><div class="chart-bars">'+weekBars+'</div></div><h2>Mi hidratación</h2><div class="card"><p class="muted">Agua simple registrada por día, en mililitros.</p><div class="chart-bars">'+waterBars+'</div><p class="muted">Tu registro más alto: '+Math.max(0,...waters).toLocaleString('es-MX')+' ml.</p></div><h2>Cómo me he sentido</h2>'+trend('energy','Energía')+trend('mood','Estado de ánimo')+trend('stress','Estrés percibido')+'<h2>Hábitos e insignias</h2><div class="card"><div class="metric-grid"><div class="metric"><strong>'+total('strength')+'</strong><span class="muted">Mover</span></div><div class="metric"><strong>'+total('base_plate')+'</strong><span class="muted">Plato base</span></div><div class="metric"><strong>'+total('affirmations')+'</strong><span class="muted">Afirmaciones</span></div><div class="metric"><strong>'+total('meditation')+'</strong><span class="muted">Meditación</span></div><div class="metric"><strong>'+total('mini_challenge')+'</strong><span class="muted">Mini retos</span></div><div class="metric"><strong>'+jk+'/3</strong><span class="muted">Comodines</span></div></div><div class="chips" style="margin-top:14px">'+badges.map(x=>'<span class="chip '+(x[1]?'on':'')+'">'+x[0]+'</span>').join('')+'</div></div>';
 }
 
 async function saveRow(p){
@@ -523,7 +490,7 @@ async function saveJ(m){
 }
 
 function drawDays(){
-  $('days').classList.toggle('hidden', tab==='cont' || tab==='mov' || tab==='inicio' || tab==='bienestar');
+  $('days').classList.toggle('hidden', ['box','mov','bienestar','assess'].includes(tab));
   const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
   $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
     return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
@@ -534,10 +501,14 @@ function draw(){
   drawDays();
   $('v').innerHTML = (PREV ? '<div class="card"><b>Vista previa de administradora</b><br><span class="muted">Ves los 21 días y todo el contenido desbloqueado. Las participantes lo verán semana por semana.</span></div>' : '')
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
-    + {hoy:vHoy, inicio:vWelcome, bienestar:vAssess, min:vMin, mov:vMov, cont:vCont, diario:vDia, prog:vProg}[tab]();
+    + {hoy:vHoy, bienestar:vAssess, assess:vAssess, min:vMin, mov:vMov, box:vBox, diario:vDia, prog:vProg}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
   if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
+  document.querySelectorAll('[data-open-guide]').forEach(b=>b.onclick=()=>{selectedGuide=b.dataset.openGuide;boxView='guide';draw();});
+  document.querySelectorAll('[data-open-tool]').forEach(b=>b.onclick=()=>{selectedTool=b.dataset.openTool;boxView='tool';draw();});
+  document.querySelectorAll('[data-box-back]').forEach(b=>b.onclick=()=>{boxView='library';selectedGuide='';selectedTool='';draw();});
+  if($('tool-build'))$('tool-build').onclick=buildToolResult;
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
   if ($('mn')) $('mn').onclick = async () => { const r = hb[sel] || {}; if (await saveRow({minimum: !r.minimum})) { tab = 'hoy'; draw(); } };
