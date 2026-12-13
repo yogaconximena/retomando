@@ -440,7 +440,7 @@ function vAssess(){
   } else {
     body=savedCard('initial')+savedCard('final')+renderAssessmentComparison();
   }
-  return body;
+  return body + '<p><button class="alt" data-go="hoy">← Volver a Hoy</button></p>';
 }
 function renderAssessmentComparison(){
   const a=assessments.initial?.responses||{}, b=assessments.final?.responses||{};
