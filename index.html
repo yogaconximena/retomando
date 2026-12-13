@@ -401,7 +401,7 @@ async function run(){
   today = PREV ? 21 : dayNum(); sel = PREV ? 1 : (today < 1 ? 1 : Math.min(today, 21));
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
-  $('gate').classList.toggle('hidden', !ok); $('main').classList.toggle('hidden', !ok);
+  $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
   if (ok) draw();
 }
 start();
