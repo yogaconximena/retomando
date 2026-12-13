@@ -65,7 +65,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)
   <p class="sub muted">21 días para construir hábitos a tu ritmo</p>
   <div id="msg" class="msg hidden" role="status"></div>
 
-  <section id="login" class="card hidden">
+  <section id="login" class="card">
     <h2 id="auth-title" style="margin-top:0">Crea tu cuenta de RETOmando</h2>
     <p id="auth-description">Regístrate aquí para tener tu acceso independiente. Esta cuenta no está vinculada con tus reservas de yoga.</p>
     <label for="auth-name" id="auth-name-label">Nombre</label>
@@ -94,14 +94,14 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)
   </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 // RETOmando usa un proyecto Supabase independiente del sistema de reservas de yoga.
 const SUPABASE_URL = 'https://yqfmfprmnbtmelwqjtbc.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_kCALz7rZQh4EXowHiNqZ1g_VQaz7TOz';
 
 const PID = 'nuevo-ritmo-21', START = '2027-01-04', TZ = 'America/Mexico_City';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let authMode = 'signup';
 function renderAuth(){
