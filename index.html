@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETOmando nuevos hábitos · Programa de bienestar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe3d8;--card:#f8f1ea;--terra:#b8715c;--brown:#7a4a33;--olive:#8a8677;--ink:#4a2e20;--line:#d9c6b6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Work Sans',sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 16px 64px}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;color:var(--brown);margin:0}
+h1{font-size:30px;text-align:center}
+h2{font-size:22px;margin:24px 0 10px}
+h3{font-size:19px;margin:0 0 6px}
+.sub{text-align:center;margin:4px 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.card p{margin:8px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.muted{color:var(--olive);font-size:14px}
+button,a.btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 18px;background:var(--terra);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.alt{background:transparent;color:var(--brown);border:1px solid var(--brown)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+input,textarea,select{font:inherit;width:100%;padding:12px 14px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:20px 0 12px}
+.tabs button{flex:1;padding:10px 4px;font-size:14px;background:transparent;color:var(--brown);border:1px solid var(--line)}
+.tabs button.on{background:var(--brown);color:#fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 16px}
+.days button{padding:8px 0;border-radius:12px;background:transparent;color:var(--brown);border:1px solid var(--line)}
+.days .l1{background:#ecd3c7}.days .l2{background:#dfb2a1}.days .l3{background:#cf8f79;color:#fff}.days .l4{background:var(--terra);color:#fff;border-color:var(--terra)}
+.days .lm{background:#d6d4c8}.days .lj{border:2px dashed var(--terra)}
+.days .on{box-shadow:0 0 0 3px var(--brown)}
+.days button:disabled{opacity:.45}
+.chk{display:flex;gap:12px;align-items:center;padding:8px 0}
+.chk input{width:22px;height:22px;margin:0;accent-color:var(--terra)}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.rg svg{width:64px;height:64px;transform:rotate(-90deg)}
+.rg circle{fill:none;stroke-width:6}
+.rg .bg{stroke:var(--line)}
+.rg .fg{stroke:var(--terra);stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset .6s}
+.rg.on .fg{stroke-dashoffset:0}
+.rg span{display:block;font-size:13px;color:var(--olive)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--olive)}
+.chip.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.big{font-family:Marcellus,serif;font-size:44px;color:var(--terra);line-height:1}
+.af{font-family:Marcellus,serif;font-size:19px;color:var(--brown);margin:6px 0}
+audio{width:100%;margin:10px 0 4px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)}
+.body p,.body ul{margin:8px 0}\n.welcome-intro p{margin:10px 0}.welcome-stage{padding:10px 12px;margin:10px 0;background:#efe3d8;border-radius:12px}.welcome-stage b{color:var(--terra);letter-spacing:.04em}.welcome-stage p{margin:4px 0 0}.welcome-sections{margin-top:14px}.welcome-section{border-top:1px solid var(--line);padding:12px 0;margin:0}.welcome-section:last-child{border-bottom:1px solid var(--line)}.welcome-section summary{display:flex;align-items:center;gap:10px;list-style:none}.welcome-section summary::-webkit-details-marker{display:none}.welcome-section summary:after{content:'+';margin-left:auto;color:var(--terra);font-size:20px}.welcome-section[open] summary:after{content:'−'}.welcome-num{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#efe3d8;color:var(--brown);font-size:13px}.welcome-section .body{padding:8px 4px 0 38px;color:var(--ink)}
+.msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:528px;z-index:10;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid var(--terra);box-shadow:0 4px 16px rgba(74,46,32,.25)}
+.cel{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none;font:44px/1.1 Marcellus,serif;color:var(--terra);background:rgba(239,227,216,.8);animation:pop 2.6s ease both}
+@keyframes pop{0%{opacity:0;transform:scale(.9)}15%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <a href="https://yogaconximena.github.io/registro/talleres.html" style="color:var(--brown);font-weight:600;text-decoration:none">← Volver a Talleres</a>
+  <h1>RETOmando nuevos hábitos</h1>
+  <p class="sub muted">21 días para construir hábitos a tu ritmo</p>
+  <div id="msg" class="msg hidden" role="status"></div>
+
+  <section id="login" class="card hidden">
+    <h2 id="auth-title" style="margin-top:0">Crea tu cuenta de RETOmando</h2>
+    <p id="auth-description">Regístrate aquí para tener tu acceso independiente. Esta cuenta no está vinculada con tus reservas de yoga.</p>
+    <label for="auth-name" id="auth-name-label">Nombre</label>
+    <input id="auth-name" type="text" autocomplete="name" placeholder="Tu nombre">
+    <label for="auth-email">Correo electrónico</label>
+    <input id="auth-email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+    <label for="auth-password">Contraseña</label>
+    <input id="auth-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+    <button id="auth-submit" type="button">Crear cuenta</button>
+    <button id="auth-toggle" class="alt" type="button" style="margin-left:6px">Ya tengo una cuenta</button>
+    <p class="muted">Si ya te inscribiste al reto, después de registrarte Ximena activará tu acceso.</p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="row"><span id="hello" class="muted"></span><button id="out" class="alt">Salir</button></div>
+    <div id="gate" class="card hidden" style="margin-top:16px">
+      <h2 style="margin-top:0">Aún no tienes acceso al reto</h2>
+      <p>Cuando hayas pagado, Ximena activa tu acceso. Escríbele por WhatsApp y vuelve a entrar.</p>
+      <a class="btn" href="https://wa.me/523335778317" target="_blank" rel="noopener">Escribir a Ximena</a>
+    </div>
+    <div id="main" class="hidden">
+      <div class="tabs" id="tabs"></div>
+      <div id="days" class="days"></div>
+      <div id="v"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// RETOmando usa un proyecto Supabase independiente del sistema de reservas de yoga.
+const SUPABASE_URL = 'https://yqfmfprmnbtmelwqjtbc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_kCALz7rZQh4EXowHiNqZ1g_VQaz7TOz';
+
+const PID = 'nuevo-ritmo-21', START = '2027-01-04', TZ = 'America/Mexico_City';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let authMode = 'signup';
+function renderAuth(){
+  const signup = authMode === 'signup';
+  $('auth-title').textContent = signup ? 'Crea tu cuenta de RETOmando' : 'Entra a RETOmando';
+  $('auth-description').textContent = signup ? 'Regístrate aquí para tener tu acceso independiente. Esta cuenta no está vinculada con tus reservas de yoga.' : 'Ingresa con el correo y contraseña que registraste para RETOmando.';
+  $('auth-name').classList.toggle('hidden', !signup);
+  $('auth-name-label').classList.toggle('hidden', !signup);
+  $('auth-name').required = signup;
+  $('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
+  $('auth-submit').textContent = signup ? 'Crear cuenta' : 'Entrar';
+  $('auth-toggle').textContent = signup ? 'Ya tengo una cuenta' : 'Crear una cuenta nueva';
+}
+async function submitAuth(){
+  const email = $('auth-email').value.trim();
+  const password = $('auth-password').value;
+  const name = $('auth-name').value.trim();
+  if(!email || !password || (authMode==='signup' && !name)) return say('Completa los campos para continuar.');
+  if(password.length < 8) return say('La contraseña debe tener al menos 8 caracteres.');
+  $('auth-submit').disabled = true;
+  try {
+    if(authMode==='signup'){
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:window.location.origin+window.location.pathname}});
+      if(error) return say('No se pudo crear la cuenta: '+error.message);
+      if(data.session){ say('Cuenta creada. Ya puedes continuar.'); await start(); }
+      else say('Te enviamos un correo para confirmar tu cuenta. Confírmalo y después inicia sesión aquí.');
+    } else {
+      const {error}=await sb.auth.signInWithPassword({email,password});
+      if(error) return say('No se pudo iniciar sesión: '+error.message);
+      await start();
+    }
+  } finally { $('auth-submit').disabled = false; }
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(t){ const m=$('msg'); m.textContent=t; m.classList.toggle('hidden',!t); if(t) setTimeout(()=>m.classList.add('hidden'),6000); }
+function celebrate(t){ const c=document.createElement('div'); c.className='cel'; c.textContent=t; document.body.appendChild(c); setTimeout(()=>c.remove(),2600); }
+
+const WEEKS = ['Encuentra tu ritmo','Gana ritmo','Hazlo tuyo'];
+const MINI = ['Caminata de 20 min','Sin bebidas azucaradas','Ritual de sueño completo'];
+const RITUAL = ['Hora fija de despertar mañana','Ritual de 20 minutos antes de dormir','Pantallas fuera 30 minutos antes de dormir'];
+const FUERZA = ['Fuerza A','Caminata de 20 min','Fuerza B','Caminata de 20 min','Fuerza C','Actividad libre','Descanso'];
+const LIVE = 'Clase en vivo (lunes a las 6:30 p.m.)';
+const YOGA = [
+ ['Despertar 10 min','Caderas 20 min','Movilidad 10 min',LIVE,'Movilidad después de fuerza','Flow suave 25 min','Restaurativo 30 min'],
+ ['Despertar 10 min','Espalda y hombros 20 min','Movilidad 10 min',LIVE,'Movilidad después de fuerza','Flow 30 min','Restaurativo 30 min'],
+ ['Despertar 10 min','Caderas 20 min','Movilidad 10 min',LIVE,'Movilidad después de fuerza','Flow 30 min','Restaurativo 30 min']];
+const MED = ['Llegar a la noche: respiración consciente','Intención del reto','Escaneo corporal para dormir','Respiración 4-6 para dormir','Gratitud del día','Soltar el día','Revisión de la semana 1','Relajar el cuerpo después de entrenar','Observar pensamientos y dejarlos pasar','Hambre, saciedad y descanso','Calma en la tensión','Compasión con uno mismo','Visualización: mi mejor semana','Revisión de la semana 2','Descanso del cuerpo en movimiento','Antojos: qué necesito de verdad','Recargar energía mientras duermes','Agradecer al cuerpo','Orgullo por lo logrado','Mi vida después del reto','Cierre y compromiso'];
+const FOCO = ['Registrar tu punto de partida','Plato base','Agua primero','Hora fija de dormir','Proteína en las comidas','Disfrutar sin culpa','Check-in en vivo y planear la semana 2','Sin bebidas azucaradas','Proteína en el desayuno','Comer con atención','Ritual de sueño de 20 min','Aprender de lo que costó','Comer fuera con el plato base','Check-in en vivo y planear la semana 3','Ritual de sueño completo','Pantallas fuera 30 min antes de dormir','Planear el súper','Revisar qué hábito costó más','Comparar con el día 1','Diseñar tu versión mínima','Cierre en vivo y siguiente paso'];
+const PM = ['¿Por qué quiero hacer este reto, de verdad? ¿Qué quiero sentir el día 21?','Hoy mi intención es… ¿Qué una cosa haría que hoy fuera un buen día?','¿Cómo amanece mi cuerpo hoy? Descríbelo con tres palabras.','¿A qué hora y en qué lugar voy a cumplir mis hábitos hoy?','Escribe tu propia afirmación para esta semana: ¿qué frase necesito escuchar?','¿Qué quiero disfrutar hoy sin culpa?','Hoy cierro la semana 1: ¿qué quiero celebrar y qué quiero ajustar para la próxima?','¿Qué voy a hacer diferente esta semana?','¿Cómo quiero hablarme hoy si algo no sale como espero?','¿Qué comida quiero que me dé energía hoy?','¿Qué podría estresarme hoy y cómo me quiero preparar?','¿Cómo dormí y cómo está mi energía esta mañana?','¿A quién puedo pedirle apoyo hoy o a quién puedo apoyar?','Cierre de la semana 2: ¿qué hábito ya fluye y cuál quiero reforzar?','¿Qué hábito ya se siente casi automático esta mañana?','Si hoy aparece un antojo, ¿qué voy a hacer primero?','¿Cómo quiero que sea mi día ideal hoy?','¿Qué parte de mi cuerpo quiero cuidar con más atención hoy?','¿Qué quiero comparar con mi día 1 cuando termine el día?','¿Cuál es mi versión mínima para hoy si se complica?','¿Qué quiero llevarme de estos 21 días y cómo quiero seguir?'];
+const PN = ['¿Qué fue lo mejor de mi primer día? ¿Cómo me sentí al cumplirlo?','¿Qué frenaba mis intentos anteriores y cómo lo manejé hoy?','¿Cómo se sintió mi cuerpo hoy después de moverlo?','¿Cuál fue mi mejor momento del día para cumplir mis hábitos?','¿Qué tres cosas agradezco hoy?','¿Qué necesito soltar antes de dormir?','Revisión de la semana 1: ¿qué fue fácil, qué me costó y qué logré que me da orgullo?','¿Qué hice diferente hoy y cómo me fue?','¿Cómo me hablé hoy cuando algo no salió perfecto?','¿Qué comida me hizo sentir bien de verdad hoy, con energía y no solo por antojo?','¿Qué situación me estresó hoy y cómo respondí?','¿Qué ha cambiado en mi energía o en mi sueño?','¿Quién me apoya en esto y cómo se lo puedo agradecer?','Revisión de la semana 2: ¿qué hábito se siente más fácil y cuál sigo negociando conmigo?','¿Qué hábito se sintió automático hoy?','¿Qué antojo apareció hoy y qué necesitaba en realidad?','¿Qué pasos pequeños me acercaron hoy a mi día ideal?','Escríbele unas líneas a tu cuerpo: ¿qué le agradeces?','¿Qué cambió entre el día 1 y hoy en mi fuerza, energía y ánimo?','¿Qué de mi versión mínima voy a conservar cuando la vida se complique?','Carta a mi yo de dentro de 3 meses: ¿qué quiero recordar y qué me prometo?'];
+const AF = [
+ ['Estoy empezando, y eso ya cuenta.','Hoy elijo un paso pequeño, y un paso pequeño es suficiente.','No necesito hacerlo perfecto para que valga la pena.','Mi cuerpo y yo estamos aprendiendo a trabajar en equipo.','Si hoy se complica, mi versión mínima también cuenta.','Me doy permiso de empezar suave.','No necesito ver todo el camino: confío en que puedo dar el siguiente paso.','No espero a sentirme con confianza para empezar: empiezo, y la confianza llega.','Aunque todavía no sepa cómo, me abro a lo que viene.','Suelto lo que ya pasó y me abro al presente.','Digo sí al paso que tengo enfrente.','Todo está bien, y todo se va acomodando para mi bien.'],
+ ['Mi cuerpo es capaz de más de lo que creo.','Cada vez que me muevo, me escucho y me cuido.','Elijo alimentos que me dan energía y que disfruto.','Puedo sentir incomodidad y seguir a mi ritmo.','Mi fuerza se construye día a día, aunque todavía no la vea.','Me hablo con paciencia, como le hablaría a alguien que quiero.','El miedo puede hablar, pero no decide por mí.','Cada paso pequeño es una prueba de que puedo cambiar.','Cumplo la palabra que me doy a mí.','Descanso cuando mi cuerpo lo necesita, y eso también es avanzar.','Avanzo sin forzarme y sin rendirme.','Me comprometo con el camino y suelto la tensión sobre el resultado.'],
+ ['Los hábitos que construyo se quedan conmigo.','Ya no empiezo de cero: parto de todo lo que he logrado.','Si me salgo del camino, sé cómo volver.','Elijo lo que me hace bien porque me importa cómo me siento.','Mi ritmo es mío, y lo puedo ajustar cuando lo necesite.','Me reconozco por todo lo que he hecho.','Cada decisión consciente me acerca a la persona que quiero ser.','Confío en mí y en el proceso.','Decido que la vida me apoya.','Merezco lo bueno que estoy construyendo y lo recibo con gusto.','No decido mi futuro desde el cansancio: descanso y vuelvo mañana.','Disfruto el camino sin esperar a que todo esté resuelto.','La vida está de mi lado, y yo me muevo con ella.']];
+const MIN = ['Un vaso de agua y 5 respiraciones lentas.','10 sentadillas y 10 puentes de glúteo.','Una caminata de 5 minutos, aunque sea dentro de casa.','Estiramiento de cuello, hombros y espalda, sentada o sentado.','Escuchar la afirmación de la semana.','Un plato base express: fruta con yogur, o un huevo cocido con verdura.','Respiración 4-6: inhala 4, exhala 6, cinco veces.','Tres planchas de 20 segundos, con descanso entre cada una.','Escribir una línea en el diario: “hoy me costó…”.','Dejar lista tu ropa y tu botella de agua para mañana.'];
+const RINGS = [['strength','Mover'],['base_plate','Nutrir'],['affirmations','Calmar'],['meditation','Dormir']];
+const CHK = [['strength','Mover (la sesión del día)'],['base_plate','Plato base'],['affirmations','Afirmaciones'],['meditation','Meditación de la noche'],['mini_challenge','Mini reto de la semana']];
+const GROUPS = [[['live'],'Clase en vivo'],[['affirmation'],'Audios de afirmaciones'],[['class'],'Clases grabadas'],[['meditation'],'Meditaciones nocturnas'],[['strength'],'Rutinas de fuerza'],[['guide','kit','tool'],'Guías y kit de herramientas']];
+
+let user, access=false, enrolled=false, items=[], prompts=[], jr={}, hb={}, sel=1, today=0, tab='hoy', PREV=false;
+const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
+const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
+const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
+const wk = n => Math.floor((n-1)/7);
+const actDays = w => Object.keys(hb).filter(n => wk(+n)===w && act(hb[n])).length;
+function streak(){ let d = Math.min(today,21), n = 0; if (!act(hb[d])) d--; while (d>=1 && act(hb[d])) { n++; d--; } return n; }
+function best(){ let b=0, c=0; for (let d=1; d<=21; d++) { c = act(hb[d]) ? c+1 : 0; b = Math.max(b,c); } return b; }
+const jokers = () => Object.values(hb).filter(r => r.joker).length;
+const aud = u => /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(u||'');
+const https = u => /^https:\/\//.test(u||'');
+const fmt = t => esc(t).split(/\n{2,}/).map(p => /^- /m.test(p) ? '<ul>' + p.split('\n').map(l => '<li>' + l.replace(/^- /,'') + '</li>').join('') + '</ul>' : '<p>' + p.replace(/\n/g,'<br>') + '</p>').join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const link = x => `<div class="card"><b>${esc(x.title)}</b>${x.description ? `<br><span class="muted">${esc(x.description)}</span>` : ''}${https(x.url) && aud(x.url) ? `<audio controls preload="none" src="${esc(x.url)}"></audio>` : ''}${x.body ? `<details><summary>Leer</summary><div class="body">${fmt(x.body)}</div></details>` : ''}${https(x.url) && !aud(x.url) ? `<p><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='live'?'Unirme':'Abrir'}</a></p>` : ''}</div>`;
+
+$('tabs').innerHTML = [['hoy','Hoy'],['inicio','Bienvenida'],['mov','Movimiento'],['cont','Guías'],['diario','Diario'],['prog','Progreso']].map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
+$('out').onclick = async () => { await sb.auth.signOut(); start(); };
+$('auth-submit').onclick = submitAuth;
+$('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 'signup'; renderAuth(); };
+renderAuth();
+
+const promptText = (day, moment) => prompts.find(p => p.day===day && p.moment===moment)?.prompt || '';
+function vWelcome(){
+  const p = prompts.find(x => x.day===0 && x.moment==='special');
+  const saved = jr[0]?.special || '';
+  const sections = [
+    ['Tu objetivo y plan de alimentación en app AVENA', 'Al comenzar, podrás elegir el objetivo que mejor representa lo que buscas en esta etapa. A partir de él, tendrás acceso a tu plan de alimentación y recomendaciones para acompañar tu proceso en la app de AVENA.\n\n'],
+    ['Tu seguimiento diario', 'Este será tu espacio para registrar cómo vas cada día. Encontrarás una lista de hábitos para marcar, como movimiento, alimentación, afirmaciones, meditación, tu pequeño momento para ti y el mini reto semanal.\n\nTambién podrás registrar tus horas de sueño, nivel de energía y estado de ánimo. No se trata de evaluarte ni de obtener una calificación, sino de observar cómo te sientes y reconocer tus avances.\n\nTendrás también tres comodines para esos días en los que la vida se complica y no puedas completar tu registro. ¡Úsalos sin culpa!'],
+    ['Mini retos semanales', 'Cada semana podrás elegir un hábito concreto para practicar durante siete días. La idea es enfocarte en un pequeño cambio a la vez, ponerlo en práctica y descubrir cómo se integra en tu rutina.\n\nNo necesitas elegir el más difícil, sino aquel que realmente te gustaría trabajar.'],
+    ['Movimiento', 'Encontrarás propuestas para acompañar tu actividad física, incluyendo sesiones de fuerza y yoga. Puedes realizarlas a tu ritmo o complementarlas con la actividad que ya acostumbras hacer.\n\nLo importante es encontrar formas de moverte que disfrutes y que puedas mantener.'],
+    ['Afirmaciones', 'Cada semana tendrás una afirmación que te acompañará durante esta etapa. Escucha el audio y regresa a ella cada día. Permítete conectar con su mensaje y con la intención que hay detrás de sus palabras.'],
+    ['Meditaciones', 'Encontrarás diferentes meditaciones para acompañarte, especialmente antes de dormir. Son un espacio para bajar el ritmo, soltar las tensiones del día y reconectar contigo.\n\nNo necesitas experiencia previa. Busca un lugar cómodo, regálate unos minutos y permite que este sea tu momento.\n\nSi lo prefieres, también puedes escucharlas por las mañanas o a medio día, al tomarte una pausa.'],
+    ['Journal', 'Este será un espacio para explorar lo que sucede dentro de ti. A través de preguntas y actividades podrás reflexionar, conocerte mejor, conectar con tus deseos, ideas y emociones, y descubrir cosas nuevas sobre ti.\n\nNo hay respuestas correctas. Escribe con libertad y sin juzgarte.'],
+    ['Caja de herramientas', 'Aquí encontrarás guías prácticas con ideas y recursos para facilitar tu día a día: organizar tu despensa, construir comidas equilibradas, planear tus alimentos, elegir en el supermercado, comer fuera de casa, mejorar tu hidratación, cuidar tu descanso y mucho más.\n\nEstas guías se irán desbloqueando a lo largo del reto y, una vez liberadas, puedes consultarlas cuando las necesites.']
+  ];
+  return `<div class="card welcome-intro">
+    <div class="muted">DÍA 0 · TU PUNTO DE PARTIDA</div>
+    <h2 style="margin-top:6px">¡Bienvenida a RETOmando nuevos hábitos!</h2>
+    <p>¡Qué emoción que estés aquí! Hoy comienza una experiencia de 21 días para hacer una pausa, reconectar contigo y darle un nuevo espacio a esos hábitos que te ayudan a sentirte bien.</p>
+    <p>Antes de empezar, quiero recordarte algo: este reto no se trata de hacerlo todo perfecto, seguir reglas estrictas ni cambiar tu vida de un día para otro. Se trata de comenzar desde donde estás, avanzar a tu propio ritmo y descubrir qué pequeños cambios pueden hacer una gran diferencia en tu bienestar.</p>
+    <h3 style="margin-top:18px">Las tres etapas del reto</h3>
+    <div class="welcome-stage"><b>INICIA</b><p>Da el primer paso, crea espacio para ti y comienza a incorporar pequeños cambios.</p></div>
+    <div class="welcome-stage"><b>FORTALECE</b><p>Construye constancia, reconoce tus avances y fortalece los hábitos que estás desarrollando.</p></div>
+    <div class="welcome-stage"><b>INTEGRA</b><p>Haz tuyos esos hábitos, identifica lo que te hace bien y elige qué quieres conservar.</p></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Conoce tu espacio de trabajo</h2>
+    <p>Dentro de la página encontrarás diferentes secciones que te acompañarán durante el reto. Abre cada apartado para conocer para qué sirve y cómo aprovecharlo.</p>
+    <div class="welcome-sections">${sections.map(([title,body],i) => `<details class="welcome-section"><summary><span class="welcome-num">${i+1}</span>${esc(title)}</summary><div class="body">${fmt(body)}</div></details>`).join('')}</div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Antes de comenzar…</h2>
+    <p>Te invito a hacer tres cosas:</p>
+    <ol><li>Revisa las secciones de la app para familiarizarte con ellas.</li><li>Elige tu objetivo y conoce tu plan de alimentación.</li><li>Regálate un momento para pensar qué te gustaría conseguir o experimentar durante estos 21 días.</li></ol>
+    <p>Y, sobre todo, recuerda:</p>
+    <p></p>
+    <p><b>Cada pequeño paso cuenta. Cada día es una nueva oportunidad para elegirte.</b></p>
+    <p>¡Bienvenida a RETOmando nuevos hábitos!</p>
+    <p class="af">Inicia, fortalece e integra. Este espacio es para ti.</p>
+  </div>
+  ${p ? `<div class="card"><div class="muted">Tu primera reflexión</div><h2 style="margin-top:4px">${esc(p.title)}</h2><p>${esc(p.prompt)}</p><textarea id="t-welcome" rows="7" ${access?'':'disabled'} placeholder="Tu reflexión se guarda en tu cuenta.">${esc(saved)}</textarea>${access?'<button id="save-welcome">Guardar reflexión</button>':'<p class="muted">Puedes consultar tu reflexión guardada. La edición está cerrada.</p>'}</div>` : '<div class="card">La reflexión inicial estará disponible cuando Ximena active tu acceso.</div>'}`;
+}
+async function saveWelcome(){
+  const a=$('t-welcome').value;
+  const {error}=await sb.from('journal_entries').upsert({user_id:user.id,program_id:PID,day:0,moment:'special',answer:a,updated_at:new Date().toISOString()},{onConflict:'user_id,program_id,day,moment'});
+  if(error) return say('No se pudo guardar: '+error.message);
+  (jr[0]=jr[0]||{}).special=a; say('Reflexión guardada ✓');
+}
+function vHoy(){
+  if (today < 1) { const n = 1 - today; return `<div class="card"><div class="big">${n}</div><div class="muted">${n===1?'día':'días'} para empezar</div><p>El reto arranca el lunes 4 de enero. Mientras tanto, revisa la pestaña Contenido.</p></div>`; }
+  const i = sel-1, w = wk(sel), d = i%7;
+  const live = items.filter(x => x.kind==='live' && x.week===w+1), af = items.filter(x => x.kind==='affirmation' && x.week===w+1);
+  const nm = items.filter(x => x.kind==='meditation' && x.day===sel);
+  const extra = items.filter(x => x.day===sel && !['live','affirmation','meditation'].includes(x.kind));
+  const ph = [0,1,2].map(k => AF[w][(i*3+k) % AF[w].length]);
+  const mover = FUERZA[d] + (sel===1 ? ' y test de fuerza' : sel===19 ? ' y retest de fuerza' : '');
+  return `<div class="card"><div class="row"><div><div class="muted">Semana ${w+1}: ${WEEKS[w]}</div><h2 style="margin:4px 0 0">Día ${sel}</h2></div><div class="chip on">Racha: ${streak()}</div></div></div>
+  <div class="card"><div class="muted">Tu alimentación</div><h3 style="margin:4px 0 8px">Mi plan en AVENA</h3><p>Consulta el plan de alimentación que Ximena preparó para ti desde la app de AVENA.</p><p class="muted">Abre la app y acepta la invitación para vincular tu cuenta con Ximena. Así aparecerá tu plan personalizado.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="https://apps.apple.com/mx/app/avena-health/id1161252999" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX" target="_blank" rel="noopener">Abrir app · Android</a></div></div>
+  <div class="card"><h3>Mañana</h3><p class="muted">Agua primero, tus afirmaciones en voz alta y tu movimiento.</p>
+    ${ph.map(p => `<div class="af">${p}</div>`).join('')}${af.map(x => link(x).replace('class="card"','style="margin-top:8px"')).join('')}
+    <p><b>Mover:</b> ${mover}</p><p><b>Yoga:</b> ${YOGA[w][d]}</p>
+    <p><b>Pregunta de la mañana:</b><br><span class="muted">${esc(promptText(sel,'morning'))}</span></p><button class="alt" data-go="diario">Responder en mi diario</button></div>
+  <div class="card"><h3>Durante el día</h3><p class="muted">Escucha tus afirmaciones 2 o 3 veces: trabajando, caminando o en el coche (con los ojos en el camino).</p>
+    <p><b>Foco:</b> ${FOCO[i]}</p><p><b>Mini reto:</b> ${MINI[w]}</p></div>
+  <div class="card"><h3>Noche</h3><p><b>Meditación:</b> ${MED[i]}</p>${nm.map(x => link(x).replace('class="card"','style="margin-top:8px"')).join('')}
+    <p><b>Ritual de sueño:</b> ${RITUAL[w]}. Puedes sumar yoga para dormir de 15 min.</p>
+    <p><b>Pregunta de la noche:</b><br><span class="muted">${esc(promptText(sel,'night'))}</span></p><button class="alt" data-go="diario">Responder en mi diario</button></div>`
+  + live.map(link).join('') + extra.map(link).join('')
+  + `<div class="card"><b>¿Hoy te costó?</b><p class="muted">Hacer poco también es hacer, pero es un respaldo, no el plan A.</p><button class="alt" data-go="min">Hoy me costó</button></div>`;
+}
+function vMin(){
+  const r = hb[sel] || {}, w = wk(sel), used = Object.keys(hb).filter(n => wk(+n)===w && hb[n].minimum).length;
+  const blocked = !access || (used >= 2 && !r.minimum);
+  return `<div class="card"><h3>Hoy me costó</h3><p>Hay días que cuestan, y está bien. Elige una tarjeta y hazla completa, con cronómetro y sin negociar.</p>
+   <p class="muted">El modo mínimo se puede usar 2 veces por semana. Esta semana llevas ${used}. Cuenta para tu racha, pero no llena tus anillos. Al día siguiente vuelves al plan completo.</p>
+   <ol>${MIN.map(m => `<li>${m}</li>`).join('')}</ol>
+   <button id="mn" ${blocked?'disabled':''}>${r.minimum ? 'Quitar el modo mínimo de hoy' : 'Hice mi tarjeta completa'}</button>
+   ${blocked && !r.minimum && access ? '<p class="muted">Ya usaste tus 2 días mínimos de esta semana. Haz tu plan completo o usa un comodín.</p>' : ''}</div>
+   <button class="alt" data-go="hoy">Volver a Hoy</button>`;
+}
+function vMov(){
+  const ios = 'https://apps.apple.com/mx/app/avena-health/id1161252999';
+  const android = 'https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX';
+  return `
+    <div class="card">
+      <div class="row" style="justify-content:flex-start"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17v14M13 12v24M13 24h22M35 12v24M41 17v14"/></svg><div><div class="muted">Tu entrenamiento</div><h2 style="margin:2px 0 0">Rutinas de fuerza en AVENA</h2></div></div>
+      <p>Tus rutinas de fuerza también estarán disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p>
+      <div class="row" style="flex-wrap:wrap;justify-content:flex-start">
+        <a class="btn" href="${ios}" target="_blank" rel="noopener">Abrir app · iPhone</a>
+        <a class="btn" href="${android}" target="_blank" rel="noopener">Abrir app · Android</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:flex-start"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="none" stroke="var(--terra)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 39c-9 0-16-4-16-10 0-5 5-8 10-8 2 0 4 1 6 3 2-2 4-3 6-3 5 0 10 3 10 8 0 6-7 10-16 10Z"/><path d="M24 24c-5-5-6-10 0-16 6 6 5 11 0 16Z"/><path d="M24 25c-8-2-12-6-11-12 7 0 11 4 11 12ZM24 25c8-2 12-6 11-12-7 0-11 4-11 12ZM13 39h22"/></svg><div><div class="muted">Práctica guiada</div><h2 style="margin:2px 0 0">Yoga</h2></div></div>
+      <p>Una primera práctica de prueba. Más adelante podremos sustituirla por tus propias clases.</p>
+      <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#e5d8cc">
+        <iframe src="https://www.youtube-nocookie.com/embed/iBiDWjlrUCU"
+          title="Video de prueba para la sección de yoga de RETOmando" loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+      </div>
+      <p class="muted">Si YouTube permite la reproducción desde este dominio, podrás verlo sin salir de RETOmando.</p>
+    </div>
+    <div class="card">
+      <div class="muted">Cada lunes · 6:30 p. m.</div><h3>Yoga en vivo</h3>
+      <p>La clase en vivo se abrirá aquí cuando agreguemos el enlace de Google Meet.</p>
+    </div>`;
+}
+function vCont(){
+  const out = GROUPS.map(([ks,t]) => {
+    const l = items.filter(x => ks.includes(x.kind));
+    if (!l.length && ks[0]!=='strength') return '';
+    return `<h2>${t}</h2>` + (l.length ? l.map(link).join('') : '<div class="card muted">Tus rutinas de fuerza están en AVENA. Ximena te avisará cómo entrar.</div>');
+  }).join('');
+  return items.length ? out : out + '<p class="muted">Aún no hay contenido liberado. Se abre por semana.</p>';
+}
+function vDia(){
+  if (today < 1 && !PREV) return '<div class="card"><h2 style="margin-top:0">Tu diario comienza el 4 de enero</h2><p>Mientras tanto, puedes completar tu reflexión inicial en la pestaña Bienvenida.</p></div>';
+  const j = jr[sel] || {}, ro = !access;
+  const box = m => { const p=prompts.find(x=>x.day===sel && x.moment===m); if(!p) return ''; return `<div class="card"><div class="muted">Día ${sel}: ${m==='morning'?'mañana':'noche'}</div><h3>${esc(p.title)}</h3><p style="font-size:17px;margin:6px 0 10px">${esc(p.prompt)}</p><textarea id="t-${m}" rows="6" ${ro?'disabled':''} placeholder="Escribe aquí. Tus respuestas no son visibles para otras participantes.">${esc(j[m]||'')}</textarea>${ro ? '<p class="muted">Solo consulta: el periodo para responder terminó.</p>' : `<button data-sj="${m}">Guardar</button>`}</div>`; };
+  const special=prompts.find(x=>x.day===sel && x.moment==='special');
+  const extra=special?`<div class="card"><div class="muted">Día ${sel}: actividad especial</div><h3>${esc(special.title)}</h3><p>${esc(special.prompt)}</p><textarea id="t-special" rows="8" ${ro?'disabled':''} placeholder="Escribe aquí.">${esc(j.special||'')}</textarea>${ro?'<p class="muted">Solo consulta: el periodo para responder terminó.</p>':'<button data-sj="special">Guardar actividad</button>'}</div>`:'';
+  return box('morning') + box('night') + extra;
+}
+const ring = (on, t) => `<div class="rg ${on?'on':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25"/></svg><span>${t}${on?' ✓':''}</span></div>`;
+const opt = v => '<option value="">Elige</option>' + Array.from({length:10},(_,i) => `<option ${v===i+1?'selected':''}>${i+1}</option>`).join('');
+function vProg(){
+  const r = hb[sel] || {}, ro = !access, w = wk(sel), jk = jokers(), tot = k => Object.values(hb).filter(x => x[k]).length;
+  const bg = [['Primer paso', act(r) || Object.keys(hb).some(n => act(hb[n]))]]
+    .concat([0,1,2].map(x => [`Semana ${x+1} completa`, actDays(x) >= 5]), [0,1,2].map(x => [`Mini reto S${x+1}`, Object.keys(hb).filter(n => wk(+n)===x && hb[n].mini_challenge).length >= 5]), [['Racha de 7', best() >= 7], ['Constancia (15 días)', Object.keys(hb).filter(n => act(hb[n])).length >= 15]]);
+  return `<div class="card"><div class="muted">Día ${sel}</div><div class="rings">${RINGS.map(([k,t]) => ring(r[k],t)).join('')}</div></div>
+   <div class="card">${CHK.map(([k,t]) => `<label class="chk"><input type="checkbox" data-k="${k}" ${r[k]?'checked':''} ${ro?'disabled':''}>${k==='mini_challenge'?MINI[w]:t}</label>`).join('')}
+    <label class="muted" for="water">Agua simple consumida (ml)</label><input id="water" type="number" min="0" max="10000" step="50" value="${r.water_ml ?? ''}" ${ro?'disabled':''}>
+    <label class="muted" for="sl">Horas de sueño</label><input id="sl" type="number" min="0" max="24" step="0.5" value="${r.sleep_hours ?? ''}" ${ro?'disabled':''}>
+    <label class="muted" for="en">Energía (1 a 10)</label><select id="en" ${ro?'disabled':''}>${opt(r.energy)}</select>
+    <label class="muted" for="mo">Ánimo (1 a 10)</label><select id="mo" ${ro?'disabled':''}>${opt(r.mood)}</select>
+    <label class="muted" for="stress">Estrés percibido (1 a 10)</label><select id="stress" ${ro?'disabled':''}>${opt(r.stress)}</select>
+    ${ro ? '' : '<button id="sv" style="margin-top:12px">Guardar</button>'}</div>
+   <h2>Mi avance</h2>
+   <div class="card"><div class="row"><div><div class="big">${streak()}</div><div class="muted">días de racha</div></div><div><div class="big">${Object.keys(hb).filter(n => act(hb[n])).length}</div><div class="muted">días activos de 21</div></div></div>
+    <p class="muted">El tapiz de arriba se va coloreando: más color, más hábitos cumplidos. Gris es modo mínimo y borde punteado es comodín.</p></div>
+   <div class="card"><b>Comodines</b><p class="muted">Tienes 3 para todo el reto. Un comodín mantiene tu racha cuando la vida se complica.</p>
+    <div class="chips">${[0,1,2].map(i => `<span class="chip ${i<jk?'on':''}">${i<jk?'usado':'disponible'}</span>`).join('')}</div>
+    ${ro ? '' : `<p><button class="alt" id="jk" ${jk>=3 && !r.joker ? 'disabled' : ''}>${r.joker ? 'Quitar comodín de este día' : 'Usar un comodín en este día'}</button></p>`}</div>
+   <div class="card"><b>Insignias</b><div class="chips" style="margin-top:8px">${bg.map(([t,on]) => `<span class="chip ${on?'on':''}">${t}</span>`).join('')}</div>
+    <p class="muted">Fuerza: ${tot('strength')} días · Plato base: ${tot('base_plate')} · Afirmaciones: ${tot('affirmations')} · Meditación: ${tot('meditation')} · Mini reto: ${tot('mini_challenge')}</p></div>`;
+}
+
+async function saveRow(p){
+  const before = hb[sel], wasDone = done(before), wasWeek = actDays(wk(sel));
+  const r = {...(before||{}), ...p, user_id:user.id, program_id:PID, day:sel, updated_at:new Date().toISOString()};
+  const {error} = await sb.from('habit_logs').upsert(r, {onConflict:'user_id,program_id,day'});
+  if (error) { say('No se pudo guardar: ' + error.message); return false; }
+  hb[sel] = r; say('Guardado ✓');
+  if (done(r)===4 && wasDone<4) celebrate('¡Día completo!');
+  else if (actDays(wk(sel))>=5 && wasWeek<5) celebrate('¡Semana completa!');
+  draw(); return true;
+}
+async function saveJ(m){
+  const a = $('t-'+m).value;
+  const {error} = await sb.from('journal_entries').upsert({user_id:user.id, program_id:PID, day:sel, moment:m, answer:a, updated_at:new Date().toISOString()}, {onConflict:'user_id,program_id,day,moment'});
+  if (error) return say('No se pudo guardar: ' + error.message);
+  (jr[sel] = jr[sel] || {})[m] = a; say('Guardado ✓'); drawDays();
+}
+
+function drawDays(){
+  $('days').classList.toggle('hidden', tab==='cont' || tab==='mov' || tab==='inicio');
+  const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
+  $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
+    return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
+  $('days').querySelectorAll('button').forEach(b => b.onclick = () => { sel = +b.dataset.d; draw(); });
+}
+function draw(){
+  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab));
+  drawDays();
+  $('v').innerHTML = (PREV ? '<div class="card"><b>Vista previa de administradora</b><br><span class="muted">Ves los 21 días y todo el contenido desbloqueado. Las participantes lo verán semana por semana.</span></div>' : '')
+    + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
+    + {hoy:vHoy, inicio:vWelcome, min:vMin, mov:vMov, cont:vCont, diario:vDia, prog:vProg}[tab]();
+  if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
+  document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
+  if ($('mn')) $('mn').onclick = async () => { const r = hb[sel] || {}; if (await saveRow({minimum: !r.minimum})) { tab = 'hoy'; draw(); } };
+  if ($('jk')) $('jk').onclick = () => saveRow({joker: !(hb[sel]||{}).joker});
+  if ($('sv')) $('sv').onclick = () => {
+    const p = {water_ml: $('water').value==='' ? null : +$('water').value, sleep_hours: $('sl').value==='' ? null : +$('sl').value, energy: +$('en').value || null, mood: +$('mo').value || null, stress: +$('stress').value || null};
+    CHK.forEach(([k]) => p[k] = document.querySelector(`[data-k="${k}"]`).checked);
+    saveRow(p);
+  };
+}
+
+async function start(){ try { await run(); } catch(e) { console.error(e); say('Error al cargar: ' + (e.message || e)); } }
+async function run(){
+  const {data:{user:u}} = await sb.auth.getUser(); user = u;
+  if (!user) { $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  const [adm, en, program, ci, pr, jo, hl] = await Promise.all([
+    sb.from('admins').select('user_id').eq('user_id',user.id).maybeSingle(),
+    sb.from('enrollments').select('status,granted_at').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),
+    sb.from('programs').select('access_until').eq('id',PID).single(),
+    sb.from('content_items').select('*').eq('program_id',PID).order('day',{nullsFirst:true}).order('sort'),
+    sb.from('journal_prompts').select('day,moment,title,prompt,release_at').eq('program_id',PID).order('day').order('sort'),
+    sb.from('journal_entries').select('day,moment,answer').eq('program_id',PID),
+    sb.from('habit_logs').select('*').eq('program_id',PID)]);
+  if (program.error) return say('No se pudo cargar la configuración del reto: '+program.error.message);
+  if (ci.error) return say('No se pudo cargar el contenido: '+ci.error.message);
+  if (pr.error) return say('No se pudieron cargar las preguntas: '+pr.error.message);
+  if (jo.error) return say('No se pudo cargar el diario: '+jo.error.message);
+  const isAdmin = !!adm.data;
+  const granted = !!en.data && en.data.status === 'active' && Date.parse(en.data.granted_at) <= Date.now();
+  enrolled = granted;
+  const localDate = new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+  access = isAdmin || (granted && localDate <= program.data.access_until);
+  items = ci.data || []; prompts = pr.data || []; jr = {}; hb = {};
+  (jo.data||[]).forEach(r => (jr[r.day] = jr[r.day] || {})[r.moment] = r.answer);
+  (hl.data||[]).forEach(r => hb[r.day] = r);
+  PREV = isAdmin && new URLSearchParams(location.search).get('preview')==='1';
+  today = PREV ? 21 : dayNum(); sel = PREV ? 1 : (today < 1 ? 1 : Math.min(today, 21));
+  $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
+  const ok = access || enrolled;
+  $('gate').classList.toggle('hidden', !ok); $('main').classList.toggle('hidden', !ok);
+  if (ok) draw();
+}
+start();
+</script>
+</body>
+</html>
