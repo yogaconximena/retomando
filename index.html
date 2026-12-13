@@ -51,7 +51,7 @@ input,textarea,select{font:inherit;width:100%;padding:12px 14px;margin:6px 0;bor
 audio{width:100%;margin:10px 0 4px}
 details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)}
 .body p,.body ul{margin:8px 0}\n.welcome-intro p{margin:10px 0}.welcome-stage{padding:10px 12px;margin:10px 0;background:#efe3d8;border-radius:12px}.welcome-stage b{color:var(--terra);letter-spacing:.04em}.welcome-stage p{margin:4px 0 0}.welcome-sections{margin-top:14px}.welcome-section{border-top:1px solid var(--line);padding:12px 0;margin:0}.welcome-section:last-child{border-bottom:1px solid var(--line)}.welcome-section summary{display:flex;align-items:center;gap:10px;list-style:none}.welcome-section summary::-webkit-details-marker{display:none}.welcome-section summary:after{content:'+';margin-left:auto;color:var(--terra);font-size:20px}.welcome-section[open] summary:after{content:'−'}.welcome-num{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#efe3d8;color:var(--brown);font-size:13px}.welcome-section .body{padding:8px 4px 0 38px;color:var(--ink)}
-.msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:528px;z-index:10;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid var(--terra);box-shadow:0 4px 16px rgba(74,46,32,.25)}
+.assess-question{border-top:1px solid var(--line);padding:14px 0}.assess-question label{display:block;line-height:1.45}.assess-question select{margin:10px 0 4px}.assess-result{padding:12px 0;border-top:1px solid var(--line)}.assess-bars{display:grid;gap:8px;margin-top:8px}.assess-bar{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:8px;font-size:13px;color:var(--olive)}.assess-bar i{display:block;height:10px;background:#e5d8cc;border-radius:99px;overflow:hidden}.assess-bar em{display:block;height:100%;background:var(--terra);border-radius:99px}.msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:528px;z-index:10;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid var(--terra);box-shadow:0 4px 16px rgba(74,46,32,.25)}
 .cel{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none;font:44px/1.1 Marcellus,serif;color:var(--terra);background:rgba(239,227,216,.8);animation:pop 2.6s ease both}
 @keyframes pop{0%{opacity:0;transform:scale(.9)}15%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -171,7 +171,7 @@ const RINGS = [['strength','Mover'],['base_plate','Nutrir'],['affirmations','Cal
 const CHK = [['strength','Mover (la sesión del día)'],['base_plate','Plato base'],['affirmations','Afirmaciones'],['meditation','Meditación de la noche'],['mini_challenge','Mini reto de la semana']];
 const GROUPS = [[['live'],'Clase en vivo'],[['affirmation'],'Audios de afirmaciones'],[['class'],'Clases grabadas'],[['meditation'],'Meditaciones nocturnas'],[['strength'],'Rutinas de fuerza'],[['guide','kit','tool'],'Guías y kit de herramientas']];
 
-let user, access=false, enrolled=false, items=[], prompts=[], jr={}, hb={}, sel=1, today=0, tab='hoy', PREV=false;
+let user, access=false, enrolled=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', PREV=false, assessMode='initial';
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -185,7 +185,7 @@ const https = u => /^https:\/\//.test(u||'');
 const fmt = t => esc(t).split(/\n{2,}/).map(p => /^- /m.test(p) ? '<ul>' + p.split('\n').map(l => '<li>' + l.replace(/^- /,'') + '</li>').join('') + '</ul>' : '<p>' + p.replace(/\n/g,'<br>') + '</p>').join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const link = x => `<div class="card"><b>${esc(x.title)}</b>${x.description ? `<br><span class="muted">${esc(x.description)}</span>` : ''}${https(x.url) && aud(x.url) ? `<audio controls preload="none" src="${esc(x.url)}"></audio>` : ''}${x.body ? `<details><summary>Leer</summary><div class="body">${fmt(x.body)}</div></details>` : ''}${https(x.url) && !aud(x.url) ? `<p><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='live'?'Unirme':'Abrir'}</a></p>` : ''}</div>`;
 
-$('tabs').innerHTML = [['hoy','Hoy'],['inicio','Bienvenida'],['mov','Movimiento'],['cont','Guías'],['diario','Diario'],['prog','Progreso']].map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
+$('tabs').innerHTML = [['hoy','Hoy'],['inicio','Bienvenida'],['bienestar','Bienestar'],['mov','Movimiento'],['cont','Guías'],['diario','Diario'],['prog','Progreso']].map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
 $('auth-submit').onclick = submitAuth;
@@ -354,6 +354,63 @@ function vDia(){
 }
 const ring = (on, t) => `<div class="rg ${on?'on':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25"/></svg><span>${t}${on?' ✓':''}</span></div>`;
 const opt = v => '<option value="">Elige</option>' + Array.from({length:10},(_,i) => `<option ${v===i+1?'selected':''}>${i+1}</option>`).join('');
+const ASSESS_ITEMS = [
+  {key:'energy',title:'Energía',question:'¿Cómo describirías tu nivel de energía durante el día?',low:'Muy bajo',high:'Muy bueno'},
+  {key:'digestion',title:'Bienestar digestivo',question:'En general, ¿cómo te has sentido a nivel digestivo (digestión, evacuaciones, estreñimiento y otras molestias)?',low:'Muy incómoda/o',high:'Muy bien'},
+  {key:'bloating',title:'Distensión abdominal',question:'¿Con qué frecuencia has sentido inflamación o distensión abdominal?',low:'Casi todos los días',high:'Nunca'},
+  {key:'mood',title:'Estado de ánimo',question:'¿Cómo describirías tu estado de ánimo en general?',low:'Muy bajo',high:'Muy bueno'},
+  {key:'stress',title:'Manejo del estrés',question:'¿Qué tan capaz te has sentido de manejar el estrés de tu vida cotidiana?',low:'Nada capaz',high:'Muy capaz'},
+  {key:'rest',title:'Descanso',question:'¿Qué tan reparador ha sido tu descanso?',low:'Nada reparador',high:'Muy reparador'},
+  {key:'food_relationship',title:'Relación con la alimentación',question:'¿Cómo describirías tu relación con la alimentación durante este periodo?',low:'Difícil o tensa',high:'Muy tranquila y flexible'},
+  {key:'personal_wellbeing',title:'Bienestar personal',question:'¿Qué tan satisfecha/o te has sentido con el equilibrio entre tus necesidades personales y tu vida cotidiana?',low:'Nada satisfecha/o',high:'Muy satisfecha/o'}
+];
+function vAssess(){
+  const initial=assessments.initial, final=assessments.final;
+  const mode=PREV ? assessMode : (!initial ? 'initial' : (today>=21 && !final ? 'final' : 'waiting'));
+  const intro='<p class="muted">Responde pensando en las últimas dos semanas. No hay respuestas correctas o incorrectas: es una herramienta de autoobservación, no una evaluación médica ni un diagnóstico.</p>';
+  const form = m => {
+    const saved=assessments[m], values=saved?.responses||{};
+    const isInitial=m==='initial';
+    const openPrompt=isInitial?'¿Qué te gustaría mejorar, trabajar o experimentar durante estos 21 días?':'¿Qué cambios has notado en ti durante estos 21 días?';
+    return `<div class="card"><div class="muted">${isInitial?'EVALUACIÓN INICIAL · DÍA 0':'EVALUACIÓN FINAL · DÍA 21'}</div><h2 style="margin-top:5px">${isInitial?'Tu punto de partida':'Tu experiencia al terminar'}</h2>${intro}
+      ${ASSESS_ITEMS.map((q,i)=>`<div class="assess-question"><label for="assess-${q.key}"><b>${i+1}. ${q.title}</b><br>${q.question}</label><select id="assess-${q.key}" required><option value="">Selecciona del 1 al 5</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(values[q.key])===n?'selected':''}>${n}${n===1?' · '+q.low:n===5?' · '+q.high:''}</option>`).join('')}</select><div class="row muted"><span>1 · ${q.low}</span><span>5 · ${q.high}</span></div></div>`).join('')}
+      <div class="assess-question"><label for="assess-open"><b>Una reflexión para ti</b><br>${openPrompt}</label><textarea id="assess-open" rows="5" placeholder="Escribe aquí tu respuesta…">${esc(saved?.open_answer||'')}</textarea></div>
+      <button id="save-assessment">${saved?'Actualizar evaluación':'Guardar evaluación'}</button>
+      <p class="muted">Tus respuestas son privadas y solo tú y la administración autorizada pueden consultarlas.</p></div>`;
+  };
+  const savedCard=(m)=>{const a=assessments[m];if(!a)return '';return `<div class="card"><b>${m==='initial'?'Evaluación inicial guardada':'Evaluación final guardada'}</b><p class="muted">Registrada el ${new Date(a.submitted_at).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}. Puedes volver a consultarla aquí.</p></div>`;};
+  let body='';
+  if(PREV){
+    body=`<div class="card"><b>Vista previa de administradora</b><p class="muted">Puedes revisar ambas versiones. Los registros que guardes aquí pertenecen únicamente a tu cuenta de administradora.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="alt" data-assess-mode="initial">Inicial</button><button class="alt" data-assess-mode="final">Final</button></div></div>`+form(mode);
+  } else if(mode==='initial') {
+    body=form('initial');
+  } else if(mode==='waiting') {
+    body=savedCard('initial')+`<div class="card"><h3>Tu evaluación final se habilitará al terminar el día 21</h3><p>Cuando completes el reto, volverás a este espacio para registrar cómo te sientes y comparar tu punto de partida con el cierre.</p></div>`;
+  } else if(mode==='final') {
+    body=savedCard('initial')+form('final');
+  } else {
+    body=savedCard('initial')+savedCard('final')+renderAssessmentComparison();
+  }
+  return body;
+}
+function renderAssessmentComparison(){
+  const a=assessments.initial?.responses||{}, b=assessments.final?.responses||{};
+  return `<div class="card"><h2 style="margin-top:0">Tu comparación</h2><p class="muted">Comparación de tus respuestas iniciales y finales. En todos los indicadores, una puntuación mayor representa una percepción más favorable; en distensión abdominal, 5 significa que no la has sentido.</p>
+  ${ASSESS_ITEMS.map(q=>{const x=Number(a[q.key])||0,y=Number(b[q.key])||0,d=y-x;return `<div class="assess-result"><div class="row"><b>${q.title}</b><b>${d>0?'+':''}${d}</b></div><div class="assess-bars"><div class="assess-bar"><span>Inicio · ${x}/5</span><i><em style="width:${x*20}%"></em></i></div><div class="assess-bar"><span>Cierre · ${y}/5</span><i><em style="width:${y*20}%"></em></i></div></div></div>`;}).join('')}
+  <p class="muted">Esta comparación describe cómo percibiste tu bienestar en dos momentos. No demuestra por sí sola que un cambio haya sido causado por el reto.</p></div>`;
+}
+async function saveAssessment(){
+  const responses={};
+  for(const q of ASSESS_ITEMS){const v=Number($('assess-'+q.key).value);if(!Number.isInteger(v)||v<1||v>5)return say('Contesta los ocho indicadores antes de guardar.');responses[q.key]=v;}
+  const mode=PREV?assessMode:(!assessments.initial?'initial':'final');
+  const open_answer=$('assess-open').value.trim();
+  if(!open_answer)return say('Completa también la pregunta abierta.');
+  const {data,error}=await sb.from('wellbeing_assessments').upsert({user_id:user.id,program_id:PID,moment:mode,responses,open_answer,submitted_at:new Date().toISOString()},{onConflict:'user_id,program_id,moment'}).select('moment,responses,open_answer,submitted_at').single();
+  if(error)return say('No se pudo guardar la evaluación: '+error.message);
+  assessments[mode]=data;
+  say(mode==='initial'?'Evaluación inicial guardada ✓':'Evaluación final guardada ✓');
+  draw();
+}
 function vProg(){
   const r = hb[sel] || {}, ro = !access, w = wk(sel), jk = jokers(), tot = k => Object.values(hb).filter(x => x[k]).length;
   const bg = [['Primer paso', act(r) || Object.keys(hb).some(n => act(hb[n]))]]
@@ -394,7 +451,7 @@ async function saveJ(m){
 }
 
 function drawDays(){
-  $('days').classList.toggle('hidden', tab==='cont' || tab==='mov' || tab==='inicio');
+  $('days').classList.toggle('hidden', tab==='cont' || tab==='mov' || tab==='inicio' || tab==='bienestar');
   const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
   $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
     return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
@@ -405,8 +462,10 @@ function draw(){
   drawDays();
   $('v').innerHTML = (PREV ? '<div class="card"><b>Vista previa de administradora</b><br><span class="muted">Ves los 21 días y todo el contenido desbloqueado. Las participantes lo verán semana por semana.</span></div>' : '')
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
-    + {hoy:vHoy, inicio:vWelcome, min:vMin, mov:vMov, cont:vCont, diario:vDia, prog:vProg}[tab]();
+    + {hoy:vHoy, inicio:vWelcome, bienestar:vAssess, min:vMin, mov:vMov, cont:vCont, diario:vDia, prog:vProg}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
+  if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
+  document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
   if ($('mn')) $('mn').onclick = async () => { const r = hb[sel] || {}; if (await saveRow({minimum: !r.minimum})) { tab = 'hoy'; draw(); } };
@@ -423,24 +482,26 @@ async function run(){
   const {data:{user:u}} = await sb.auth.getUser(); user = u;
   if (!user) { $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
   $('login').classList.add('hidden'); $('app').classList.remove('hidden');
-  const [adm, en, program, ci, pr, jo, hl] = await Promise.all([
+  const [adm, en, program, ci, pr, jo, hl, wa] = await Promise.all([
     sb.from('admins').select('user_id').eq('user_id',user.id).maybeSingle(),
     sb.from('enrollments').select('status,granted_at').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),
     sb.from('programs').select('access_until').eq('id',PID).single(),
     sb.from('content_items').select('*').eq('program_id',PID).order('day',{nullsFirst:true}).order('sort'),
     sb.from('journal_prompts').select('day,moment,title,prompt,release_at').eq('program_id',PID).order('day').order('sort'),
     sb.from('journal_entries').select('day,moment,answer').eq('program_id',PID),
-    sb.from('habit_logs').select('*').eq('program_id',PID)]);
+    sb.from('habit_logs').select('*').eq('program_id',PID),
+    sb.from('wellbeing_assessments').select('moment,responses,open_answer,submitted_at').eq('program_id',PID)]);
   if (program.error) return say('No se pudo cargar la configuración del reto: '+program.error.message);
   if (ci.error) return say('No se pudo cargar el contenido: '+ci.error.message);
   if (pr.error) return say('No se pudieron cargar las preguntas: '+pr.error.message);
   if (jo.error) return say('No se pudo cargar el diario: '+jo.error.message);
+  if (wa.error) return say('No se pudieron cargar las evaluaciones: '+wa.error.message);
   const isAdmin = !!adm.data;
   const granted = !!en.data && en.data.status === 'active' && Date.parse(en.data.granted_at) <= Date.now();
   enrolled = granted;
   const localDate = new Date().toLocaleDateString('en-CA',{timeZone:TZ});
   access = isAdmin || (granted && localDate <= program.data.access_until);
-  items = ci.data || []; prompts = pr.data || []; jr = {}; hb = {};
+  items = ci.data || []; prompts = pr.data || []; jr = {}; hb = {}; assessments = {}; (wa.data||[]).forEach(r => assessments[r.moment]=r);
   (jo.data||[]).forEach(r => (jr[r.day] = jr[r.day] || {})[r.moment] = r.answer);
   (hl.data||[]).forEach(r => hb[r.day] = r);
   PREV = isAdmin && new URLSearchParams(location.search).get('preview')==='1';
