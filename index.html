@@ -213,7 +213,7 @@ $('forgot-password').onclick = async () => {
   if (!email) return say('Escribe primero tu correo electrónico para enviarte el enlace.');
   $('forgot-password').disabled = true;
   try {
-    const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:window.location.origin+window.location.pathname});
+    const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:'https://yogaconximena.github.io/retomando/'});
     if (error) return say('No se pudo enviar el correo: '+error.message);
     say('Si existe una cuenta con ese correo, recibirás un enlace para crear una contraseña nueva. Revisa también Spam o Promociones.');
   } finally { $('forgot-password').disabled = false; }
