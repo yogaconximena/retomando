@@ -56,6 +56,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--brown)
 @keyframes pop{0%{opacity:0;transform:scale(.9)}15%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .hidden{display:none}
+.guide-card{overflow:hidden;padding-top:0}.guide-cover{display:block;width:calc(100% + 32px);max-width:none;height:190px;object-fit:cover;margin:0 -16px 14px;border-radius:14px 14px 0 0}.welcome-hero{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:16px;margin:0 0 18px}
 </style>
 </head>
 <body>
@@ -183,7 +184,24 @@ const jokers = () => Object.values(hb).filter(r => r.joker).length;
 const aud = u => /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(u||'');
 const https = u => /^https:\/\//.test(u||'');
 const fmt = t => esc(t).split(/\n{2,}/).map(p => /^- /m.test(p) ? '<ul>' + p.split('\n').map(l => '<li>' + l.replace(/^- /,'') + '</li>').join('') + '</ul>' : '<p>' + p.replace(/\n/g,'<br>') + '</p>').join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const link = x => `<div class="card"><b>${esc(x.title)}</b>${x.description ? `<br><span class="muted">${esc(x.description)}</span>` : ''}${https(x.url) && aud(x.url) ? `<audio controls preload="none" src="${esc(x.url)}"></audio>` : ''}${x.body ? `<details><summary>Leer</summary><div class="body">${fmt(x.body)}</div></details>` : ''}${https(x.url) && !aud(x.url) ? `<p><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='live'?'Unirme':'Abrir'}</a></p>` : ''}</div>`;
+const GUIDE_COVERS = {
+  'mi despensa base':'mi-despensa-base.webp',
+  'mi plato base':'mi-plato-base.webp',
+  'cómo usar las afirmaciones':'ritual-de-escritura.webp',
+  'hidratación sin complicaciones':'hidratacion-sin-complicaciones.webp',
+  'seis formas de comer más verduras':'seis-formas-comer-verduras.webp',
+  'mi kit de movimiento':'mi-kit-de-movimiento.webp',
+  'mi plan: hoy me costó':'pausa-y-descanso.webp',
+  'cómo elegir en el supermercado':'elegir-supermercado.webp',
+  'mi ritual de sueño':'ritual-de-sueno.webp',
+  'planeación flexible de comidas':'planeacion-flexible-comidas.webp',
+  'comer fuera sin complicaciones':'comer-fuera.webp'
+};
+const link = x => {
+  const cover = GUIDE_COVERS[(x.title||'').trim().toLocaleLowerCase('es-MX')];
+  const image = cover ? `<img class="guide-cover" src="assets/guias/${cover}" alt="" loading="lazy">` : '';
+  return `<div class="card ${cover?'guide-card':''}">${image}<b>${esc(x.title)}</b>${x.description ? `<br><span class="muted">${esc(x.description)}</span>` : ''}${https(x.url) && aud(x.url) ? `<audio controls preload="none" src="${esc(x.url)}"></audio>` : ''}${x.body ? `<details><summary>Leer</summary><div class="body">${fmt(x.body)}</div></details>` : ''}${https(x.url) && !aud(x.url) ? `<p><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='live'?'Unirme':'Abrir'}</a></p>` : ''}</div>`;
+};
 
 $('tabs').innerHTML = [['hoy','Hoy'],['inicio','Bienvenida'],['bienestar','Bienestar'],['mov','Movimiento'],['cont','Guías'],['diario','Diario'],['prog','Progreso']].map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
@@ -242,7 +260,7 @@ function vWelcome(){
     ['Journal', 'Este será un espacio para explorar lo que sucede dentro de ti. A través de preguntas y actividades podrás reflexionar, conocerte mejor, conectar con tus deseos, ideas y emociones, y descubrir cosas nuevas sobre ti.\n\nNo hay respuestas correctas. Escribe con libertad y sin juzgarte.'],
     ['Caja de herramientas', 'Aquí encontrarás guías prácticas con ideas y recursos para facilitar tu día a día: organizar tu despensa, construir comidas equilibradas, planear tus alimentos, elegir en el supermercado, comer fuera de casa, mejorar tu hidratación, cuidar tu descanso y mucho más.\n\nEstas guías se irán desbloqueando a lo largo del reto y, una vez liberadas, puedes consultarlas cuando las necesites.']
   ];
-  return `<div class="card welcome-intro">
+  return `<div class="card welcome-intro"><img class="welcome-hero" src="assets/guias/portada-inicio.webp" alt="Paisaje de montaña al amanecer" fetchpriority="high">
     <div class="muted">DÍA 0 · TU PUNTO DE PARTIDA</div>
     <h2 style="margin-top:6px">¡Bienvenida a RETOmando nuevos hábitos!</h2>
     <p>¡Qué emoción que estés aquí! Hoy comienza una experiencia de 21 días para hacer una pausa, reconectar contigo y darle un nuevo espacio a esos hábitos que te ayudan a sentirte bien.</p>
