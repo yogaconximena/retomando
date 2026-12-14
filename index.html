@@ -281,6 +281,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 @media(max-width:760px){.affirmation-layout,.movement-grid,.meditation-grid{grid-template-columns:1fr}.affirmation-photo{min-height:280px}.movement-photo{height:185px}.admin-preview-bar{align-items:flex-start;flex-direction:column}}
 
 .admin-preview-bar nav{display:flex;gap:14px;flex-wrap:wrap}.admin-preview-bar nav a{white-space:nowrap}
+.audio-placeholder{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8f5ef;color:var(--olive)}.play-placeholder{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#a4ae99;color:white;font-size:13px}.audio-placeholder b,.audio-placeholder small{display:block}.audio-placeholder b{font-size:12px}.audio-placeholder small{font-size:11px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -690,7 +691,9 @@ function vMeditaciones(){
  const start=w*7+1,end=start+6;
  let medItems=items.filter(x=>x.kind==='meditation'&&(Number(x.week)===w+1||(!x.week&&Number(x.day)>=start&&Number(x.day)<=end)));
  medItems=medItems.sort((a,b)=>(a.sort||0)-(b.sort||0)).slice(0,2);
- const cards=medItems.map((x,i)=>'<article class="card meditation-audio-card"><div class="eyebrow">'+(i===0?'ENTRE SEMANA':'FIN DE SEMANA')+'</div><h2>'+esc(x.title||'Meditación guiada')+'</h2>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'<p class="muted">Una práctica guiada para acompañar esta etapa de tu recorrido.</p>')+link(x)+'</article>').join('');
+ const medNames=[['Suelto lo que hoy no necesito cargar','Me permito descansar sin culpa'],['Reconozco todo lo que estoy haciendo','Confío en mi propio camino'],['Habito mi cuerpo con amor','Me abro a todo lo bueno que estoy construyendo']];
+ const medDescriptions=[['Respiración consciente y visualización para liberar pensamientos y tensiones.','Reconocer el cansancio, conectar con los sentidos y recordar que el descanso también es necesario.'],['Gratitud hacia una misma y reconocimiento de los pequeños avances.','Una práctica para reconocer tus capacidades y confiar en tu propio camino.'],['Una práctica para habitar tu cuerpo con presencia y amabilidad.','Abrirte a lo bueno que estás construyendo y llevarlo a tu vida cotidiana.']];
+ const cards=[0,1].map(i=>{const x=medItems[i];return '<article class="card meditation-audio-card"><div class="eyebrow">'+(i===0?'ENTRE SEMANA':'FIN DE SEMANA')+'</div><h2>'+esc(x?.title||medNames[w][i])+'</h2><p class="muted">'+esc(x?.description||medDescriptions[w][i])+'</p>'+(x?link(x):'<div class="audio-placeholder"><span class="play-placeholder">▶</span><span><b>Audio de meditación</b><small>Grabación pendiente de vincular</small></span></div>')+'</article>';}).join('');
  return '<section class="card meditation-hero"><img src="assets/guias/pausa-y-descanso.webp" alt="Un espacio sereno para descansar" loading="lazy"><div class="muted">ACOMPAÑARME · '+weekNames[w]+'</div><h2>Un momento para hacer una pausa</h2><p class="muted">Audios guiados para soltar el día, descansar y conectar contigo.</p></section><div class="meditation-stages">'+weekNames.map((n,i)=>'<button class="'+(w===i?'active':'')+'" data-med-week="'+i+'" '+(!PREV&&i>wk(Math.min(21,Math.max(1,today)))?'disabled':'')+'>'+n+'</button>').join('')+'</div><div class="meditation-grid">'+(cards||'<div class="card"><p class="muted">Los audios de esta etapa aparecerán aquí cuando estén vinculados al contenido.</p></div>')+'</div>';
 }
 function vCierre(){
