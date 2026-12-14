@@ -114,6 +114,29 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
   #days{margin-bottom:16px}
 }
 
+
+/* Secciones del prototipo integral */
+#tabs{overflow-y:auto;scrollbar-width:thin}
+#tabs button{display:flex;align-items:center;min-height:42px}
+#v .card{transition:box-shadow .2s ease,transform .2s ease}
+#v .card h2{line-height:1.25}
+#v .quote{font-family:Georgia,serif;font-size:23px;line-height:1.45;color:#55594e}
+#v .library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0 24px}
+#v .library-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px;background:var(--paper);border:1px solid var(--line);border-radius:17px;color:var(--ink)}
+#v .library-copy{display:grid;gap:5px;flex:1}
+#v .guide-thumb{width:72px;height:66px;flex:0 0 72px;border-radius:12px;background:linear-gradient(135deg,#dfe6da,#f2e2d8);display:grid;place-items:center;color:#7e8976;position:relative;overflow:hidden}
+#v .guide-thumb-1{background:linear-gradient(135deg,#efe2d5,#d9e2d4)}
+#v .guide-thumb-2{background:linear-gradient(135deg,#e8dfd1,#e9d9d3)}
+#v .guide-thumb-3{background:linear-gradient(135deg,#dce5dc,#e8e4d9)}
+#v .guide-thumb-4{background:linear-gradient(135deg,#e9ddd4,#e1e5da)}
+#v .guide-thumb-5{background:linear-gradient(135deg,#e4e3d8,#f0dfd4)}
+#v .guide-thumb-mark{font:23px Georgia,serif}
+#v .guide-thumb-line{position:absolute;bottom:12px;width:26px;height:1px;background:currentColor}
+#v .library-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f1e6dc;color:var(--terracotta);margin-bottom:7px}
+#v .library-card>span:first-child{display:grid;gap:5px}
+#v .detail-back{margin:0 0 14px}
+#v audio{accent-color:var(--sage)}
+@media(max-width:900px){#v .library-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -279,7 +302,7 @@ function fmt(source){
   }
   flushP();closeList();return html;
 }
-const link = x => '<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(x.body?'<details><summary>Leer</summary><div class="body">'+fmt(x.body)+'</div></details>':'')+(https(x.url)&&!aud(x.url)?'<p><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.kind==='live'?'Unirme':'Abrir')+'</a></p>':'')+'</div>';
+const link = x => '<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(x.body?'<details><summary>Leer</summary><div class="body">'+fmt(x.body)+'</div></details>':'')+(https(x.url)&&aud(x.url)?'<audio controls preload="none" style="width:100%;margin-top:12px" src="'+esc(x.url)+'">Tu navegador no puede reproducir este audio.</audio>':'')+(https(x.url)&&!aud(x.url)?'<p><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.kind==='live'?'Unirme':'Abrir')+'</a></p>':'')+'</div>';
 
 const NAV_TABS = [['hoy','Hoy'],['mov','Movimiento'],['guias','Guías'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['box','Caja de herramientas'],['diario','Diario'],['prog','Progreso'],['cierre','Mi cierre']];
 $('tabs').innerHTML = NAV_TABS.map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
