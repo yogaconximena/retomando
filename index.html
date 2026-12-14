@@ -491,7 +491,7 @@ function buildToolResult(){
 
 function vDia(){
   if (today < 1 && !PREV) return '<div class="card"><h2 style="margin-top:0">Tu diario comienza el 4 de enero</h2><p>Tu primera reflexión estará disponible cuando comience el reto. Mientras tanto, puedes completar tu evaluación inicial desde Hoy.</p><button data-go="hoy">Volver a Hoy</button></div>';
-  const j = jr[sel] || {}, ro = !access;
+  const j = jr[sel] || {}, ro = !access || today >= 22;
   const box = m => { const p=prompts.find(x=>x.day===sel && x.moment===m); if(!p) return ''; return `<div class="card"><div class="muted">Día ${sel}: ${m==='morning'?'mañana':'noche'}</div><h3>${esc(p.title)}</h3><p style="font-size:17px;margin:6px 0 10px">${esc(p.prompt)}</p><textarea id="t-${m}" rows="6" ${ro?'disabled':''} placeholder="Escribe aquí. Tus respuestas no son visibles para otras participantes.">${esc(j[m]||'')}</textarea>${ro ? '<p class="muted">Solo consulta: el periodo para responder terminó.</p>' : `<button data-sj="${m}">Guardar</button>`}</div>`; };
   const special=prompts.find(x=>x.day===sel && x.moment==='special');
   const extra=special?`<div class="card"><div class="muted">Día ${sel}: actividad especial</div><h3>${esc(special.title)}</h3><p>${esc(special.prompt)}</p><textarea id="t-special" rows="8" ${ro?'disabled':''} placeholder="Escribe aquí.">${esc(j.special||'')}</textarea>${ro?'<p class="muted">Solo consulta: el periodo para responder terminó.</p>':'<button data-sj="special">Guardar actividad</button>'}</div>`:'';
@@ -557,7 +557,7 @@ async function saveAssessment(){
   draw();
 }
 function vProg(){
- const r=hb[sel]||{},ro=!access,jk=jokers(),active=Object.keys(hb).filter(n=>act(hb[n])).length,total=k=>Object.values(hb).filter(x=>x[k]).length;
+ const r=hb[sel]||{},ro=!access||today>=22,jk=jokers(),active=Object.keys(hb).filter(n=>act(hb[n])).length,total=k=>Object.values(hb).filter(x=>x[k]).length;
  const icon=(symbol)=>'<span class="progress-icon" aria-hidden="true">'+symbol+'</span>';
  const journey=Array.from({length:21},(_,i)=>{const n=i+1,x=hb[n]||{},cl=(act(x)?(x.joker?'joker':x.minimum?'minimum':'done'):'')+(n===today?' current':'');return '<div class="journey-day '+cl+'" title="Día '+n+'">'+n+'</div>';}).join('');
  const weekBars=[0,1,2].map((w)=>'<div class="week-column"><div class="week-track"><div class="week-fill" style="height:'+Math.max(3,actDays(w)/7*100)+'%"></div></div><b>Semana '+(w+1)+'</b><span>'+actDays(w)+' de 7 días</span></div>').join('');
@@ -589,7 +589,7 @@ async function saveJ(m){
 }
 
 function drawDays(){
-  $('days').classList.toggle('hidden', ['box','mov','guias','afirmaciones','meditaciones','assess','prog','cierre'].includes(tab) || (tab==='hoy' && today<1));
+  $('days').classList.toggle('hidden', ['box','mov','guias','afirmaciones','meditaciones','assess','prog','cierre'].includes(tab) || (tab==='hoy' && (today<1 || today>=22)));
   const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
   $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
     return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
