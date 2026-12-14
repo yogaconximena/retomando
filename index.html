@@ -512,15 +512,16 @@ const ASSESS_ITEMS = [
 function vAssess(){
   const initial=assessments.initial, final=assessments.final;
   const mode=PREV ? assessMode : (!initial ? 'initial' : (!final && today>=22 ? 'final' : (final ? 'completed' : 'waiting')));
+  const canEditAssessment = PREV || access;
   const intro='<p class="muted">Responde pensando en las últimas dos semanas. No hay respuestas correctas o incorrectas: es una herramienta de autoobservación, no una evaluación médica ni un diagnóstico.</p>';
   const form = m => {
     const saved=assessments[m], values=saved?.responses||{};
     const isInitial=m==='initial';
     const openPrompt=isInitial?'¿Qué te gustaría mejorar, trabajar o experimentar durante estos 21 días?':'¿Qué cambios has notado en ti durante estos 21 días?';
     return `<div class="card"><div class="muted">${isInitial?'EVALUACIÓN INICIAL · DÍA 0':'EVALUACIÓN FINAL · DÍA 21'}</div><h2 style="margin-top:5px">${isInitial?'Tu punto de partida':'Tu experiencia al terminar'}</h2>${intro}
-      ${ASSESS_ITEMS.map((q,i)=>`<div class="assess-question"><label for="assess-${q.key}"><b>${i+1}. ${q.title}</b><br>${q.question}</label><select id="assess-${q.key}" required><option value="">Selecciona del 1 al 5</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(values[q.key])===n?'selected':''}>${n}${n===1?' · '+q.low:n===5?' · '+q.high:''}</option>`).join('')}</select><div class="row muted"><span>1 · ${q.low}</span><span>5 · ${q.high}</span></div></div>`).join('')}
-      <div class="assess-question"><label for="assess-open"><b>Una reflexión para ti</b><br>${openPrompt}</label><textarea id="assess-open" rows="5" placeholder="Escribe aquí tu respuesta…">${esc(saved?.open_answer||'')}</textarea></div>
-      <button id="save-assessment">${saved?'Actualizar evaluación':'Guardar evaluación'}</button>
+      ${ASSESS_ITEMS.map((q,i)=>`<div class="assess-question"><label for="assess-${q.key}"><b>${i+1}. ${q.title}</b><br>${q.question}</label><select id="assess-${q.key}" required ${canEditAssessment?'':'disabled'}><option value="">Selecciona del 1 al 5</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(values[q.key])===n?'selected':''}>${n}${n===1?' · '+q.low:n===5?' · '+q.high:''}</option>`).join('')}</select><div class="row muted"><span>1 · ${q.low}</span><span>5 · ${q.high}</span></div></div>`).join('')}
+      <div class="assess-question"><label for="assess-open"><b>Una reflexión para ti</b><br>${openPrompt}</label><textarea id="assess-open" rows="5" placeholder="Escribe aquí tu respuesta…" ${canEditAssessment?'':'disabled'}>${esc(saved?.open_answer||'')}</textarea></div>
+      ${canEditAssessment?`<button id="save-assessment">${saved?'Actualizar evaluación':'Guardar evaluación'}</button>`:'<p class="muted">Tu acceso terminó. Esta evaluación está disponible solo para consulta.</p>'}
       <p class="muted">Tus respuestas son privadas y solo tú y la administración autorizada pueden consultarlas.</p></div>`;
   };
   const savedCard=(m)=>{const a=assessments[m];if(!a)return '';return `<div class="card"><b>${m==='initial'?'Evaluación inicial guardada':'Evaluación final guardada'}</b><p class="muted">Registrada el ${new Date(a.submitted_at).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}. Puedes volver a consultarla aquí.</p></div>`;};
@@ -545,6 +546,9 @@ function renderAssessmentComparison(){
   <p class="muted">Esta comparación describe cómo percibiste tu bienestar en dos momentos. No demuestra por sí sola que un cambio haya sido causado por el reto.</p></div>`;
 }
 async function saveAssessment(){
+  if(!PREV && !access) return say('Tu acceso terminó. Ya no es posible modificar evaluaciones.');
+  if(!PREV && !assessments.initial && today>=1) return say('La evaluación inicial solo está disponible antes de comenzar el reto.');
+  if(!PREV && assessments.initial && today<22) return say('La evaluación final estará disponible al terminar el día 21.');
   const responses={};
   for(const q of ASSESS_ITEMS){const v=Number($('assess-'+q.key).value);if(!Number.isInteger(v)||v<1||v>5)return say('Contesta los ocho indicadores antes de guardar.');responses[q.key]=v;}
   const mode=PREV?assessMode:(!assessments.initial?'initial':'final');
