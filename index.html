@@ -622,7 +622,7 @@ function renderAssessmentComparison(){
   ${ASSESS_ITEMS.map(q=>{const x=Number(a[q.key])||0,y=Number(b[q.key])||0,d=y-x;return `<div class="assess-result"><div class="row"><b>${q.title}</b><b>${d>0?'+':''}${d}</b></div><div class="assess-bars"><div class="assess-bar"><span>Inicio · ${x}/5</span><i><em style="width:${x*20}%"></em></i></div><div class="assess-bar"><span>Cierre · ${y}/5</span><i><em style="width:${y*20}%"></em></i></div></div></div>`;}).join('')}
   <p class="muted">Esta comparación describe cómo percibiste tu bienestar en dos momentos. No demuestra por sí sola que un cambio haya sido causado por el reto.</p></div>`;
 }
-async function saveAssessment(){
+async async function saveAssessment(){
   if(!PREV && !access) return say('Tu acceso terminó. Ya no es posible modificar evaluaciones.');
   if(!PREV && !assessments.initial && today>=1) return say('La evaluación inicial solo está disponible antes de comenzar el reto.');
   if(!PREV && assessments.initial && today<22) return say('La evaluación final estará disponible al terminar el día 21.');
