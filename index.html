@@ -242,6 +242,44 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 @media(max-width:900px){.home-grid{grid-template-columns:1fr 1fr}.home-plan-grid{grid-template-columns:1fr}.tracker-layout{grid-template-columns:1fr}.tracker-side{grid-template-columns:1fr 1fr}.tracker-side .tracker-panel:last-child{grid-column:1/-1}}
 @media(max-width:620px){.home-grid{grid-template-columns:1fr}.home-welcome{padding:24px 21px}.home-welcome h1{font-size:36px}.home-photo{min-height:210px}.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.home-food{grid-template-columns:1fr}.home-food img{height:155px}.home-plan-grid{grid-template-columns:1fr}.tracker-side{grid-template-columns:1fr}.tracker-side .tracker-panel:last-child{grid-column:auto}.tracker-panel{padding:16px}.energy-scale{gap:2px}.energy-level{padding:7px 0!important}.mood-scale{gap:4px}.mood-level{padding:6px 1px!important}.save-tracker-row{align-items:stretch;flex-direction:column}.save-tracker-row button{width:100%}}
 
+
+/* Revisión visual integral: navegación, biblioteca y recursos audiovisuales */
+#tabs button{display:flex;align-items:center;gap:9px}
+#tabs .menu-icon{width:25px;height:25px;display:inline-grid;place-items:center;flex:none;border-radius:8px;background:#f0e8dd;color:#806f61}
+#tabs .menu-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#tabs button.on .menu-icon{background:#e4e9dc;color:#617257}
+.admin-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin:0 0 18px;border-radius:14px;background:linear-gradient(100deg,#e6ebdf,#f3e7dc);font-size:12px;color:var(--ink)}
+.admin-preview-bar a{color:#66745e;font-weight:700;text-decoration:none}
+.library-switch,.affirmation-stages,.meditation-stages{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.library-switch button,.affirmation-stages button,.meditation-stages button{border:1px solid var(--line);background:#fffdf9;color:var(--olive);padding:9px 14px;border-radius:99px;font-size:12px}
+.library-switch button.active,.affirmation-stages button.active,.meditation-stages button.active{background:var(--sage-soft);border-color:#a5b095;color:#4f6249}
+.library-switch button:disabled,.affirmation-stages button:disabled,.meditation-stages button:disabled{opacity:.4;cursor:not-allowed}
+.library-intro{margin-bottom:16px}
+.guide-detail-image{object-fit:contain!important;object-position:center!important;background:#f5f0e8;padding:8px}
+.guide-card-image{object-fit:cover!important;object-position:center 45%!important;background:#f5f0e8}
+.affirmation-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:16px;align-items:start}
+.affirmation-column{display:grid;gap:14px}
+.affirmation-photo{background-image:url('assets/guias/pausa-y-descanso.webp')!important;background-position:center 52%!important;min-height:340px}
+.affirmation-choices h2{margin-bottom:6px}
+.affirmation-list{display:grid;gap:7px;margin-top:14px}
+.affirmation-option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;font-size:13px;cursor:pointer}
+.affirmation-option input{margin:3px 0 0;accent-color:var(--sage);flex:none}
+.affirmation-option.selected{border-color:#9ca98f;background:#eef1e9}
+.affirmation-audio .audio{margin-top:10px}
+.affirmation-audio audio,.meditation-audio-card audio{width:100%;margin-top:8px}
+.meditation-hero img{height:230px;object-fit:cover!important;object-position:center 48%!important}
+.meditation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.meditation-audio-card{min-width:0}
+.meditation-audio-card h2{font-size:22px}
+.movement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.movement-feature{padding:0;overflow:hidden}
+.movement-photo{width:100%;height:220px;display:block;object-fit:cover;object-position:center 50%;background:#eee8de}
+.movement-copy{padding:20px}
+.movement-video{position:relative;aspect-ratio:16/9;margin:0 18px 18px;border-radius:14px;overflow:hidden;background:#e9e3d9}
+.movement-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.movement-live{margin-top:16px;background:linear-gradient(105deg,#e7ebdf,#f3e6dc);border:0}
+@media(max-width:760px){.affirmation-layout,.movement-grid,.meditation-grid{grid-template-columns:1fr}.affirmation-photo{min-height:280px}.movement-photo{height:185px}.admin-preview-bar{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -366,9 +404,9 @@ const TOOL_DEFS = [
  ['pausa-consciente','Una pausa consciente','Regálate unos minutos para respirar y volver al presente.','Bienestar'],
  ['plan-dias','Mi plan para esos días','Prepara una estrategia sencilla para los días complicados.','Bienestar']
 ];
-let boxView='library', selectedGuide='', selectedTool='';
+let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', PREV=false, assessMode='initial';
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='';
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -409,9 +447,10 @@ function fmt(source){
 }
 const link = x => '<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(x.body?'<details><summary>Leer</summary><div class="body">'+fmt(x.body)+'</div></details>':'')+(https(x.url)&&aud(x.url)?'<audio controls preload="none" style="width:100%;margin-top:12px" src="'+esc(x.url)+'">Tu navegador no puede reproducir este audio.</audio>':'')+(https(x.url)&&!aud(x.url)?'<p><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.kind==='live'?'Unirme':'Abrir')+'</a></p>':'')+'</div>';
 
-const NAV_TABS = [['hoy','Hoy'],['mov','Movimiento'],['guias','Guías'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['box','Caja de herramientas'],['diario','Diario'],['prog','Progreso']];
-$('tabs').innerHTML = NAV_TABS.map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
-$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';} if(tab==='guias'){selectedGuide='';} draw(); });
+const NAV_TABS = [['hoy','Hoy'],['mov','Movimiento'],['box','Guías y herramientas'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['diario','Diario'],['prog','Progreso']];
+const NAV_ICONS = {hoy:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',mov:'<path d="M3 12h18M6 8v8m12-8v8M9 6v12m6-12v12"/>',box:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',afirmaciones:'<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>',meditaciones:'<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>',diario:'<path d="M5 4h14v16H7a2 2 0 0 1-2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',prog:'<path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>'};
+$('tabs').innerHTML = NAV_TABS.map(([t,n]) => `<button data-t="${t}"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[t]}</svg></span><span>${n}</span></button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab=b.dataset.t; if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';libraryTab='guides';} draw(); });
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
 $('auth-submit').onclick = submitAuth;
 $('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 'signup'; renderAuth(); };
@@ -467,7 +506,7 @@ function vWelcome(){
     ['Journal', 'Este será un espacio para explorar lo que sucede dentro de ti. A través de preguntas y actividades podrás reflexionar, conocerte mejor, conectar con tus deseos, ideas y emociones, y descubrir cosas nuevas sobre ti.\n\nNo hay respuestas correctas. Escribe con libertad y sin juzgarte.'],
     ['Caja de herramientas', 'Aquí encontrarás una biblioteca de guías prácticas y herramientas interactivas para llevar tus hábitos a la práctica: organizar tu alimentación, construir comidas equilibradas, encontrar formas de moverte y cuidar tu bienestar.']
   ];
-  return `<div class="card welcome-intro"><img class="welcome-hero" src="https://yogaconximena.github.io/registro/portada-retomando-talleres.webp" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido" fetchpriority="high">
+  return `<div class="card welcome-intro"><img class="welcome-hero" src="assets/guias/portada-inicio.webp" onerror="this.onerror=null;this.src='assets/guias/pausa-y-descanso.webp'" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido" fetchpriority="high">
     <div class="muted">DÍA 0 · TU PUNTO DE PARTIDA</div>
     <h2 style="margin-top:6px">¡Bienvenida a RETOmando nuevos hábitos!</h2>
     <p>¡Qué emoción que estés aquí! Hoy comienza una experiencia de 21 días para hacer una pausa, reconectar contigo y darle un nuevo espacio a esos hábitos que te ayudan a sentirte bien.</p>
@@ -520,7 +559,7 @@ function vHoyRedesigned(){
     ['afirmaciones','Afirmaciones','Una frase para hoy','<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>'],
     ['meditaciones','Meditaciones','Pausa y descanso','<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>']
   ];
-  const shortcutHtml=shortcuts.map(x=>'<button class="home-shortcut" data-go="'+x[0]+'"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[3]+'</svg></span><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('');
+  const shortcutHtml=shortcuts.map(x=>'<button class="home-shortcut" data-go="'+(x[0]==='guias'?'box':x[0])+'"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[3]+'</svg></span><b>'+(x[0]==='guias'?'Guías y herramientas':x[1])+'</b><small>'+x[2]+'</small></button>').join('');
   const habitHtml=CHK.map(([key,label])=>'<label class="habit-row '+(r[key]?'done':'')+'"><input type="checkbox" data-k="'+key+'" '+(r[key]?'checked':'')+'><span class="habit-icon" aria-hidden="true">'+
     (key==='strength'?'<svg viewBox="0 0 24 24"><path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12"/></svg>':
     key==='base_plate'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M12 6v12"/></svg>':
@@ -590,7 +629,7 @@ function vMin(){
 function vMov(){
  const ios='https://apps.apple.com/mx/app/avena-health/id1161252999',android='https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX';
  const week=PREV?3:Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));
- return '<div class="card"><div class="muted">TU ENTRENAMIENTO</div><h2 style="margin:4px 0">Rutinas de fuerza en AVENA</h2><p>Tus rutinas están disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="'+android+'" target="_blank" rel="noopener">Abrir app · Android</a></div></div><div class="card"><div class="muted">PRÁCTICA GUIADA</div><h2 style="margin:4px 0">Yoga</h2><p>Encuentra sesiones para acompañar tu movilidad, fuerza y descanso.</p><div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#e5d8cc"><iframe src="https://www.youtube-nocookie.com/embed/iBiDWjlrUCU" title="Práctica de yoga" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div><div class="card"><div class="muted">CADA LUNES · 7:00 P. M. · SEMANA '+week+'</div><h3>Yoga en vivo</h3><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(week)+'" target="_blank" rel="noopener">Ver sesión en vivo</a></div>';
+ return '<div class="movement-grid"><section class="card movement-feature"><img class="movement-photo" src="assets/guias/mi-kit-de-movimiento.webp" alt="Material para una rutina de fuerza" loading="lazy"><div class="movement-copy"><div class="muted">FUERZA · TU ENTRENAMIENTO</div><h2 style="margin:4px 0">Rutinas de fuerza</h2><p>Tus rutinas están disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn secondary" href="'+android+'" target="_blank" rel="noopener">Abrir app · Android</a></div></div></section><section class="card movement-feature"><div class="movement-copy"><div class="muted">PRÁCTICA GUIADA</div><h2 style="margin:4px 0">Yoga</h2><p>Prácticas para moverte, respirar y recuperar energía.</p></div><div class="movement-video"><iframe src="https://www.youtube-nocookie.com/embed/iBiDWjlrUCU" title="Práctica de yoga" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></section></div><section class="card movement-live"><div class="muted">PRÁCTICA EN COMUNIDAD · SEMANA '+week+'</div><h2>Yoga en vivo · Lunes 6:30 p. m.</h2><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(week)+'" target="_blank" rel="noopener">Ver sesión en vivo</a></section>';
 }
 
 function guideImage(title){
@@ -629,23 +668,29 @@ function toolMark(id){
  return '<span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(paths[id]||'<circle cx="12" cy="12" r="8"/>')+'</svg></span>';
 }
 function vBox(){
-  const tool=TOOL_DEFS.find(x=>x[0]===selectedTool);
-  if(boxView==='tool'&&tool)return vTool(tool);
-  const toolCards=TOOL_DEFS.map((t)=>'<button class="library-card tool-library-card" data-open-tool="'+t[0]+'">'+toolMark(t[0])+'<span class="library-copy"><b>'+t[1]+'</b><span class="muted">'+t[2]+'</span></span><span class="muted">Abrir herramienta ↗</span></button>').join('');
-  return '<div class="card"><div class="muted">RECURSOS PARA FACILITARTE EL CAMINO</div><h2 style="margin:5px 0">Lleva tus hábitos a la práctica</h2><p class="muted">Pequeños recursos para organizarte, tomar decisiones y cuidar de ti.</p></div><div class="library-grid">'+toolCards+'</div>';
+ if(boxView==='guide'&&selectedGuide)return vGuias();
+ const tool=TOOL_DEFS.find(x=>x[0]===selectedTool);if(boxView==='tool'&&tool)return vTool(tool);
+ const toolCards=TOOL_DEFS.map(t=>'<button class="library-card tool-library-card" data-open-tool="'+t[0]+'">'+toolMark(t[0])+'<span class="library-copy"><b>'+t[1]+'</b><span class="muted">'+t[2]+'</span></span><span class="muted">Abrir herramienta ↗</span></button>').join('');
+ return '<div class="card library-intro"><div class="muted">RECURSOS PARA ACOMPAÑARTE</div><h2 style="margin:5px 0">Guías y herramientas</h2><p class="muted">Información práctica y recursos para llevar tus hábitos a la vida cotidiana.</p><div class="library-switch"><button class="'+(libraryTab==='guides'?'active':'')+'" data-library-tab="guides">Guías</button><button class="'+(libraryTab==='tools'?'active':'')+'" data-library-tab="tools">Herramientas</button></div></div>'+(libraryTab==='guides'?vGuias():'<div class="library-grid">'+toolCards+'</div>');
 }
 function vAfirmaciones(){
-  const w=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,sel)))));
-  const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
-  const descriptions=['Da el primer paso y construye una relación de confianza contigo.','Reconoce tu esfuerzo y fortalece la constancia que estás creando.','Integra lo aprendido y reconoce todo lo que has construido.'];
-  const audios=items.filter(x=>x.kind==='affirmation'&&x.week===w+1);
-  return '<div class="card affirmation-hero"><div class="affirmation-photo" role="img" aria-label="Un espacio tranquilo para escribir y reflexionar"><div class="affirmation-overlay"><div class="muted">UNA PRÁCTICA PARA ACOMPAÑARTE</div><h2>'+weekNames[w]+'</h2><div class="quote">“'+esc(AF[w][(Math.max(1,sel)-1)%AF[w].length])+'”</div></div></div><p class="muted">'+descriptions[w]+' Elige una frase, léela con calma y vuelve a ella durante el día.</p></div><h2>Afirmaciones de esta etapa</h2><div class="library-grid">'+AF[w].map((x,i)=>'<div class="card"><span class="muted">0'+(i+1)+'</span><p class="quote" style="font-size:18px;margin:8px 0 0">“'+esc(x)+'”</p></div>').join('')+'</div>'+audios.map(x=>link(x)).join('');
+ const w=PREV?affirmWeekSel:Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,sel)))));affirmWeekSel=w;
+ const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
+ const descriptions=['Da el primer paso y construye una relación de confianza contigo.','Reconoce tu esfuerzo y fortalece la constancia que estás creando.','Integra lo aprendido y reconoce todo lo que has construido.'];
+ if(!AF[w].includes(selectedAffirmation))selectedAffirmation=AF[w][0];
+ const start=w*7+1,end=start+6;
+ const audioItems=items.filter(x=>x.kind==='affirmation'&&(Number(x.week)===w+1||(!x.week&&Number(x.day)>=start&&Number(x.day)<=end)));
+ const audioHtml=audioItems.length?audioItems.map(x=>'<div class="card soft affirmation-audio"><div class="eyebrow">AUDIO DE LA ETAPA</div><h3>'+esc(x.title||'Afirmaciones · '+weekNames[w])+'</h3>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+link(x)+'</div>').join(''):'<div class="card soft affirmation-audio"><div class="eyebrow">AUDIO DE LA ETAPA</div><h3>Afirmaciones · '+weekNames[w]+'</h3><p class="muted">El audio de esta etapa aparecerá aquí cuando esté vinculado al contenido.</p></div>';
+ return '<div class="affirmation-layout"><section class="card affirmation-hero"><div class="affirmation-photo" role="img" aria-label="Paisaje sereno para acompañar la afirmación del día"><div class="affirmation-overlay"><div class="muted">TU AFIRMACIÓN ELEGIDA</div><h2>'+weekNames[w]+'</h2><div class="quote">“'+esc(selectedAffirmation)+'”</div></div></div><p class="muted">'+descriptions[w]+'</p></section><div class="affirmation-column">'+audioHtml+'<section class="card affirmation-choices"><div class="eyebrow">ELIGE TU FRASE</div><h2 style="font-size:22px">¿Qué afirmación quieres llevar contigo?</h2><p class="muted">Selecciona la frase que más resuene contigo hoy.</p><div class="affirmation-list">'+AF[w].map((x,i)=>'<label class="affirmation-option '+(selectedAffirmation===x?'selected':'')+'"><input type="radio" name="daily-affirmation" data-affirm-choice="'+esc(x)+'" '+(selectedAffirmation===x?'checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div></section></div></div><div class="affirmation-stages">'+weekNames.map((n,i)=>'<button class="'+(w===i?'active':'')+'" data-affirm-week="'+i+'" '+(!PREV&&i>wk(Math.min(21,Math.max(1,today)))?'disabled':'')+'>'+n+'</button>').join('')+'</div>';
 }
 function vMeditaciones(){
-  const day=Math.max(1,Math.min(21,sel)), w=wk(day);
-  const daily=items.filter(x=>x.kind==='meditation'&&x.day===day);
-  const weekNames=['INICIA','FORTALECE','INTEGRA'];
-  return '<div class="card meditation-hero"><img src="assets/guias/pausa-y-descanso.webp" alt="Un espacio sereno para descansar" loading="lazy"><div class="muted">UN MOMENTO PARA TI · '+weekNames[w]+'</div><h2>Haz espacio para descansar</h2><p class="muted">Prácticas para bajar el ritmo, soltar tensiones y reconectar contigo.</p></div><div class="card"><div class="muted">DÍA '+day+'</div><h2>'+esc(MED[day-1])+'</h2><p class="muted">Busca un lugar cómodo y permite que este sea tu momento.</p>'+daily.map(x=>link(x)).join('')+'</div><h2>También puedes volver a estas prácticas</h2><div class="library-grid">'+items.filter(x=>x.kind==='meditation'&&x.day!==day).slice(0,6).map(x=>'<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(https(x.url)?'<a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">Escuchar</a>':'')+'</div>').join('')+'</div>';
+ const w=PREV?medWeekSel:Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,sel)))));medWeekSel=w;
+ const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
+ const start=w*7+1,end=start+6;
+ let medItems=items.filter(x=>x.kind==='meditation'&&(Number(x.week)===w+1||(!x.week&&Number(x.day)>=start&&Number(x.day)<=end)));
+ medItems=medItems.sort((a,b)=>(a.sort||0)-(b.sort||0)).slice(0,2);
+ const cards=medItems.map((x,i)=>'<article class="card meditation-audio-card"><div class="eyebrow">'+(i===0?'ENTRE SEMANA':'FIN DE SEMANA')+'</div><h2>'+esc(x.title||'Meditación guiada')+'</h2>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'<p class="muted">Una práctica guiada para acompañar esta etapa de tu recorrido.</p>')+link(x)+'</article>').join('');
+ return '<section class="card meditation-hero"><img src="assets/guias/pausa-y-descanso.webp" alt="Un espacio sereno para descansar" loading="lazy"><div class="muted">ACOMPAÑARME · '+weekNames[w]+'</div><h2>Un momento para hacer una pausa</h2><p class="muted">Audios guiados para soltar el día, descansar y conectar contigo.</p></section><div class="meditation-stages">'+weekNames.map((n,i)=>'<button class="'+(w===i?'active':'')+'" data-med-week="'+i+'" '+(!PREV&&i>wk(Math.min(21,Math.max(1,today)))?'disabled':'')+'>'+n+'</button>').join('')+'</div><div class="meditation-grid">'+(cards||'<div class="card"><p class="muted">Los audios de esta etapa aparecerán aquí cuando estén vinculados al contenido.</p></div>')+'</div>';
 }
 function vCierre(){
   if(today<22&&!PREV)return '<div class="card"><div class="muted">TU RECORRIDO</div><h2>Mi cierre</h2><p>Al terminar los 21 días podrás volver aquí para completar tu evaluación final y comparar tu punto de partida con lo que has construido.</p><div class="progress"><i style="width:'+Math.min(100,Math.max(0,today)/21*100)+'%"></i></div><p class="muted">'+Math.max(0,today)+' de 21 días</p></div>';
@@ -791,7 +836,7 @@ async function saveJ(m){
 }
 
 function drawDays(){
-  $('days').classList.toggle('hidden', ['box','mov','guias','afirmaciones','meditaciones','assess','prog'].includes(tab) || (tab==='hoy' && (today<1 || today>=22)));
+  $('days').classList.toggle('hidden', ['box','mov','afirmaciones','meditaciones','assess','prog'].includes(tab) || (tab==='hoy' && (today<1 || today>=22)));
   const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
   $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
     return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
@@ -800,9 +845,9 @@ function drawDays(){
 function draw(){
   $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab || (tab==='assess' && b.dataset.t==='hoy')));
   drawDays();
-  $('v').innerHTML = (PREV ? '<div class="card"><b>Vista previa de administradora</b><br><span class="muted">Ves los 21 días y todo el contenido desbloqueado. Las participantes lo verán semana por semana.</span></div>' : '')
+  $('v').innerHTML = (isAdmin ? '<div class="admin-preview-bar"><span><b>Vista administradora</b> · '+(PREV?'Contenido completo desbloqueado':'Vista de participante')+'</span><a href="'+(PREV?'./':'?preview=1')+'">'+(PREV?'Salir de vista completa':'Ver todo el reto')+'</a></div>' : '')
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
-    + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, mov:vMov, guias:vGuias, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
+    + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
   if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
@@ -810,6 +855,10 @@ function draw(){
   document.querySelectorAll('[data-open-tool]').forEach(b=>b.onclick=()=>{selectedTool=b.dataset.openTool;boxView='tool';draw();});
   document.querySelectorAll('[data-box-back]').forEach(b=>b.onclick=()=>{boxView='library';selectedGuide='';selectedTool='';draw();});
   if($('tool-build'))$('tool-build').onclick=buildToolResult;
+  document.querySelectorAll('[data-library-tab]').forEach(b=>b.onclick=()=>{libraryTab=b.dataset.libraryTab;boxView='library';draw();});
+  document.querySelectorAll('[data-affirm-week]').forEach(b=>b.onclick=()=>{affirmWeekSel=Number(b.dataset.affirmWeek);selectedAffirmation=AF[affirmWeekSel][0];draw();});
+  document.querySelectorAll('[data-affirm-choice]').forEach(b=>b.onchange=()=>{selectedAffirmation=b.dataset.affirmChoice;draw();});
+  document.querySelectorAll('[data-med-week]').forEach(b=>b.onclick=()=>{medWeekSel=Number(b.dataset.medWeek);draw();});
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
   if ($('mn')) $('mn').onclick = async () => { const r = hb[sel] || {}; if (await saveRow({minimum: !r.minimum})) { tab = 'hoy'; draw(); } };
@@ -842,7 +891,7 @@ async function run(){
   if (pr.error) return say('No se pudieron cargar las preguntas: '+pr.error.message);
   if (jo.error) return say('No se pudo cargar el diario: '+jo.error.message);
   if (wa.error) return say('No se pudieron cargar las evaluaciones: '+wa.error.message);
-  const isAdmin = !!adm.data;
+  isAdmin = !!adm.data;
   const granted = !!en.data && en.data.status === 'active' && Date.parse(en.data.granted_at) <= Date.now();
   enrolled = granted;
   const localDate = new Date().toLocaleDateString('en-CA',{timeZone:TZ});
