@@ -465,7 +465,7 @@ function vMeditaciones(){
   return '<div class="card"><div class="muted">UN MOMENTO PARA TI · '+weekNames[w]+'</div><h2>Haz espacio para descansar</h2><p class="muted">Prácticas para bajar el ritmo, soltar tensiones y reconectar contigo.</p><div class="quote">“Regálate unos minutos para volver a ti.”</div></div><div class="card"><div class="muted">DÍA '+day+'</div><h2>'+esc(MED[day-1])+'</h2><p class="muted">Busca un lugar cómodo y permite que este sea tu momento.</p>'+daily.map(x=>link(x)).join('')+'</div><h2>También puedes volver a estas prácticas</h2><div class="library-grid">'+items.filter(x=>x.kind==='meditation'&&x.day!==day).slice(0,6).map(x=>'<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(https(x.url)?'<a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">Escuchar</a>':'')+'</div>').join('')+'</div>';
 }
 function vCierre(){
-  if(today<21&&!PREV)return '<div class="card"><div class="muted">TU RECORRIDO</div><h2>Mi cierre</h2><p>Al terminar los 21 días podrás volver aquí para completar tu evaluación final y comparar tu punto de partida con lo que has construido.</p><div class="progress"><i style="width:'+Math.min(100,Math.max(0,today)/21*100)+'%"></i></div><p class="muted">'+Math.max(0,today)+' de 21 días</p></div>';
+  if(today<22&&!PREV)return '<div class="card"><div class="muted">TU RECORRIDO</div><h2>Mi cierre</h2><p>Al terminar los 21 días podrás volver aquí para completar tu evaluación final y comparar tu punto de partida con lo que has construido.</p><div class="progress"><i style="width:'+Math.min(100,Math.max(0,today)/21*100)+'%"></i></div><p class="muted">'+Math.max(0,today)+' de 21 días</p></div>';
   return '<div class="card"><div class="muted">INTEGRA · DÍA 21</div><h2>Lo que construiste continúa contigo</h2><p class="muted">Registra cómo te sientes hoy y compara tus respuestas con las del inicio.</p></div>'+vAssess();
 }
 function vTool(tool){
@@ -511,7 +511,7 @@ const ASSESS_ITEMS = [
 ];
 function vAssess(){
   const initial=assessments.initial, final=assessments.final;
-  const mode=PREV ? assessMode : (!initial ? 'initial' : (!final && today>=21 ? 'final' : (final ? 'completed' : 'waiting')));
+  const mode=PREV ? assessMode : (!initial ? 'initial' : (!final && today>=22 ? 'final' : (final ? 'completed' : 'waiting')));
   const intro='<p class="muted">Responde pensando en las últimas dos semanas. No hay respuestas correctas o incorrectas: es una herramienta de autoobservación, no una evaluación médica ni un diagnóstico.</p>';
   const form = m => {
     const saved=assessments[m], values=saved?.responses||{};
