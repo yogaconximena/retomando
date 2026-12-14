@@ -449,7 +449,7 @@ async function saveWelcome(){
 }
 function vHoy(){
   if (today < 1) { return vWelcome() + (assessments.initial ? '<div class="card"><b>Tu evaluación inicial</b><p class="muted">Tu punto de partida ya quedó guardado. Puedes consultarlo desde aquí.</p><button data-go="assess">Consultar evaluación</button></div>' : '<div class="card"><h2>Tu punto de partida</h2><p class="muted">Completa esta evaluación para registrar cómo te sientes antes de comenzar.</p><button data-go="assess">Completar evaluación inicial</button></div>'); }
-  if (today >= 22 && !PREV) { return '<div class="card"><div class="muted">RETO COMPLETADO</div><h2>Lo que construiste continúa contigo</h2><p>Este espacio reúne tu evaluación final y la comparación con tu punto de partida.</p></div>' + vAssess(); }
+  if (today >= 22 && !PREV) { return vCierre(); }
   const i = sel-1, w = wk(sel), d = i%7;
   const live = items.filter(x => x.kind==='live' && x.week===w+1), af = items.filter(x => x.kind==='affirmation' && x.week===w+1);
   const nm = items.filter(x => x.kind==='meditation' && x.day===sel);
