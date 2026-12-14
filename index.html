@@ -230,7 +230,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 function say(t){ const m=$('msg'); m.textContent=t; m.classList.toggle('hidden',!t); if(t) setTimeout(()=>m.classList.add('hidden'),6000); }
 function celebrate(t){ const c=document.createElement('div'); c.className='cel'; c.textContent=t; document.body.appendChild(c); setTimeout(()=>c.remove(),2600); }
 
-const WEEKS = ['Encuentra tu ritmo','Gana ritmo','Hazlo tuyo'];
+const WEEKS = ['INICIA','FORTALECE','INTEGRA'];
 const MINI = ['Caminata de 20 min','Sin bebidas azucaradas','Ritual de sueño completo'];
 const RITUAL = ['Hora fija de despertar mañana','Ritual de 20 minutos antes de dormir','Pantallas fuera 30 minutos antes de dormir'];
 const FUERZA = ['Fuerza A','Caminata de 20 min','Fuerza B','Caminata de 20 min','Fuerza C','Actividad libre','Descanso'];
