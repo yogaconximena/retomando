@@ -511,8 +511,6 @@ function vHoyRedesigned(){
   const i=sel-1, w=wk(sel), d=i%7, r=hb[sel]||{};
   const name=esc(user?.user_metadata?.name || user?.email?.split('@')[0] || '');
   const stage=WEEKS[w];
-  const live=items.filter(x=>x.kind==='live'&&x.week===w+1);
-  const af=items.filter(x=>x.kind==='affirmation'&&x.week===w+1);
   const nm=items.filter(x=>x.kind==='meditation'&&x.day===sel);
   const ph=[0,1,2].map(k=>AF[w][(i*3+k)%AF[w].length]);
   const mover=FUERZA[d]+(sel===1?' y test de fuerza':sel===19?' y retest de fuerza':'');
@@ -535,7 +533,6 @@ function vHoyRedesigned(){
   const moods=moodLabels.map((label,j)=>'<button type="button" class="mood-level '+(Number(r.mood)===j+1?'selected':'')+'" data-mood="'+(j+1)+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/><path d="'+mouthPaths[j]+'"/></svg><small>'+(j+1)+'</small></button>').join('');
   const dailyPlan='<section class="home-plan card"><div class="eyebrow">TU PLAN DE HOY · DÍA '+sel+'</div><div class="home-plan-grid"><div><h2>Un día a la vez.</h2><p class="muted">Tu foco de hoy: <b>'+FOCO[i]+'</b></p><div class="home-affirmation">'+ph[0]+'</div><p><b>Movimiento:</b> '+mover+'</p><p><b>Yoga:</b> '+YOGA[w][d]+'</p><p><b>Mini reto:</b> '+MINI[w]+'</p><button class="alt" data-go="diario">Abrir mi diario</button></div><div class="home-plan-note"><span class="eyebrow">PARA RECORDAR</span><p>'+ph[1]+'</p><p class="muted">La pregunta de la mañana</p><p>'+esc(promptText(sel,'morning'))+'</p><button class="alt" data-go="diario">Responder en mi diario</button></div></div></section>';
   const water=Number(r.water_ml)||0;
-  const waterProgress=0;
   const initialCard=!assessments.initial?'<div class="card"><b>Tu punto de partida</b><p class="muted">Completa tu evaluación inicial para registrar cómo te sientes antes de comenzar.</p><button data-go="assess">Ir a evaluación inicial</button></div>':'';
   return initialCard+
   '<div class="home-grid"><section class="home-welcome"><div class="eyebrow">TU ESPACIO · DÍA '+sel+' DE 21</div><h1>Hola'+(name?', '+name:'')+'.<br>Qué gusto tenerte aquí.</h1><p>Hoy es una nueva oportunidad para cuidarte, conectar contigo y construir hábitos que te hagan bien.</p><div class="home-daypill"><span class="home-leaf">✦</span><b>'+stage+'</b><span>·</span> '+(w===0?'Tu primer paso':w===1?'Fortalece lo que estás construyendo':'Integra lo que has aprendido')+'</div><div class="home-phase"><span class="home-phase-icon"><svg viewBox="0 0 24 24"><path d="M12 21v-9m0 3C5 15 4 9 4 5c5 0 9 2 9 8m-1-1c0-5 4-8 9-9 0 5-1 10-9 12"/></svg></span><span><b>Tu plan de hoy</b><small>Pequeños pasos, un día a la vez.</small></span></div></section>'+
