@@ -280,6 +280,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .movement-live{margin-top:16px;background:linear-gradient(105deg,#e7ebdf,#f3e6dc);border:0}
 @media(max-width:760px){.affirmation-layout,.movement-grid,.meditation-grid{grid-template-columns:1fr}.affirmation-photo{min-height:280px}.movement-photo{height:185px}.admin-preview-bar{align-items:flex-start;flex-direction:column}}
 
+.admin-preview-bar nav{display:flex;gap:14px;flex-wrap:wrap}.admin-preview-bar nav a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -545,7 +546,7 @@ function vHoyRedesigned(){
       ? '<div class="card"><b>Tu evaluación inicial</b><p class="muted">Tu punto de partida ya quedó guardado. Puedes consultarlo desde aquí.</p><button data-go="assess">Consultar evaluación</button></div>'
       : '<div class="card"><h2>Tu punto de partida</h2><p class="muted">Completa esta evaluación para registrar cómo te sientes antes de comenzar.</p><button data-go="assess">Completar evaluación inicial</button></div>');
   }
-  if (today >= 22 && !PREV) return vCierre();
+  if (today >= 22) return vCierre();
 
   const i=sel-1, w=wk(sel), d=i%7, r=hb[sel]||{};
   const name=esc(user?.user_metadata?.name || user?.email?.split('@')[0] || '');
@@ -845,7 +846,7 @@ function drawDays(){
 function draw(){
   $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab || (tab==='assess' && b.dataset.t==='hoy')));
   drawDays();
-  $('v').innerHTML = (isAdmin ? '<div class="admin-preview-bar"><span><b>Vista administradora</b> · '+(PREV?'Contenido completo desbloqueado':'Vista de participante')+'</span><a href="'+(PREV?'./':'?preview=1')+'">'+(PREV?'Salir de vista completa':'Ver todo el reto')+'</a></div>' : '')
+  $('v').innerHTML = (isAdmin ? '<div class="admin-preview-bar"><span><b>Vista administradora</b> · '+(PREV?'Contenido completo desbloqueado':'Vista de participante')+'</span>'+(PREV?'<nav><a href="?preview=1&day=0">Día 0 · Bienvenida</a><a href="?preview=1&day=22">Día 22 · Cierre</a><a href="./">Salir</a></nav>':'<a href="?preview=1">Ver todo el reto</a>')+'</div>' : '')
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
     + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
@@ -900,7 +901,7 @@ async function run(){
   (jo.data||[]).forEach(r => (jr[r.day] = jr[r.day] || {})[r.moment] = r.answer);
   (hl.data||[]).forEach(r => hb[r.day] = r);
   PREV = isAdmin && new URLSearchParams(location.search).get('preview')==='1';
-  today = PREV ? 21 : dayNum(); sel = PREV ? 1 : (today < 1 ? 1 : Math.min(today, 21));
+  today = PREV ? (new URLSearchParams(location.search).has('day') ? Number(new URLSearchParams(location.search).get('day')) : 21) : dayNum(); sel = PREV ? (today>=22?21:Math.max(1,today)) : (today < 1 ? 1 : Math.min(today, 21));
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
   $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
