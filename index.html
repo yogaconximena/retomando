@@ -321,6 +321,12 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .weekly-live p{font-family:Georgia,serif;font-size:20px;margin:5px 0 12px}
 .home-food{background:linear-gradient(110deg,#fffdf8,#edf0e8)}
 @media(max-width:600px){.guide-card-image{min-height:130px}.guide-detail-image{max-height:220px}.daily-activity{grid-template-columns:30px minmax(0,1fr)}.daily-activity .alt{grid-column:2}.affirmation-photo{min-height:290px!important}}
+
+/* Encuadre horizontal: conservar el motivo completo en las fotos de movimiento */
+.guide-card-image[src*="mi-kit-de-movimiento"]{object-position:center bottom!important}
+.guide-detail-image[src*="mi-kit-de-movimiento"]{object-position:center bottom!important}
+.movement-photo{object-position:center bottom!important}
+@media(max-width:760px){.movement-photo{object-position:center bottom!important}}
 </style>
 </head>
 <body>
@@ -684,7 +690,7 @@ function guideImage(title){
     'Mi ritual de sueño':'ritual-de-sueno.webp',
     'Planeación flexible de comidas':'planeacion-flexible-comidas.webp',
     'Comer fuera sin complicaciones':'comer-fuera.webp',
-    'Mi plan: Hoy me costó':'ritual-de-escritura.webp','Cómo usar las afirmaciones':'ritual-de-escritura.webp'
+    'Mi plan: Hoy me costó':'pausa-y-descanso.webp','Cómo usar las afirmaciones':'ritual-de-escritura.webp'
   };
   return 'assets/guias/'+(map[title]||'portada-inicio.webp');
 }
