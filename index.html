@@ -642,7 +642,7 @@ function vProg(){
  const active=n=>act(hb[n]||{}),activeDays=Object.keys(hb).filter(n=>active(Number(n))).length;
  const sum=(arr)=>arr.reduce((x,y)=>x+y,0),fmt=n=>Math.round(n).toLocaleString('es-MX');
  const dailyHabits=n=>{const r=hb[n]||{};return CHK.reduce((v,[k])=>v+(r[k]?1:0),0);};
- const week=Array.from({length:7},(_,i)=>start+i).filter(n=>n<=last);
+ const week=day===0?[]:Array.from({length:7},(_,i)=>start+i).filter(n=>n<=last);
  const habitCount=week.reduce((v,n)=>v+dailyHabits(n),0),possible=week.length*CHK.length;
  const waters=week.map(n=>Number(hb[n]?.water_ml)||0),waterDays=waters.filter(v=>v>0),waterAvg=waterDays.length?Math.round(sum(waterDays)/waterDays.length):0;
  const journalDays=Object.keys(jr).filter(n=>Number(n)>=start&&Number(n)<=last&&Object.values(jr[n]||{}).some(v=>String(v||'').trim())).length;
@@ -651,8 +651,8 @@ function vProg(){
  const dayCaption=day===0?'Tu recorrido comienza cuando inicies el reto.':day>=22?'Has llegado al cierre de tu recorrido.':day+' días recorridos · '+(21-day)+' por delante';
  const pct=day>=21?100:Math.round(day/21*100);
  const metrics=[['Hábitos registrados',habitCount,'de '+possible+' oportunidades · últimos '+week.length+' días'],['Agua simple',waterAvg?fmt(waterAvg)+' ml':'—','promedio en días con registro'],['Días que escribiste',journalDays,'días con reflexión guardada']];
- const bars=week.map((n,i)=>{const count=dailyHabits(n),height=CHK.length?count/CHK.length*100:0;return '<div class="week-column"><div class="week-track"><div class="week-fill" style="height:'+height+'%"></div></div><b>Día '+n+'</b><span>'+count+'/'+CHK.length+' hábitos</span></div>';}).join('');
- const waterMax=Math.max(1,...waters),waterBars=week.map((n,i)=>{const v=waters[i]||0;return '<div class="water-column"><span class="water-value">'+(v?fmt(v):'')+'</span><div class="water-track"><div class="water-fill" style="height:'+(v?Math.max(3,v/waterMax*100):0)+'%"></div></div><span class="chart-bar-label">'+n+'</span></div>';}).join('');
+ const bars=week.length?week.map((n,i)=>{const count=dailyHabits(n),height=CHK.length?count/CHK.length*100:0;return '<div class="week-column"><div class="week-track"><div class="week-fill" style="height:'+height+'%"></div></div><b>Día '+n+'</b><span>'+count+'/'+CHK.length+' hábitos</span></div>';}).join(''):'<p class="muted">Tus registros aparecerán aquí cuando comience el reto.</p>';
+ const waterMax=Math.max(1,...waters),waterBars=week.length?week.map((n,i)=>{const v=waters[i]||0;return '<div class="water-column"><span class="water-value">'+(v?fmt(v):'')+'</span><div class="water-track"><div class="water-fill" style="height:'+(v?Math.max(3,v/waterMax*100):0)+'%"></div></div><span class="chart-bar-label">'+n+'</span></div>';}).join(''):'<p class="muted">Tu registro de hidratación aparecerá aquí cuando comience el reto.</p>';
  const spark=(key)=>{const vals=week.map(n=>Number(hb[n]?.[key])||0),valid=vals.filter(v=>v>0);if(!valid.length)return '<div class="trendnote">Aún no hay registros suficientes para mostrar esta tendencia.</div>';const points=vals.map((v,i)=>{const x=4+(i*212/Math.max(1,vals.length-1)),y=v?52-(v/10*44):56;return x.toFixed(1)+','+y.toFixed(1)}).join(' ');const avg=(sum(valid)/valid.length).toFixed(1);return '<svg class="spark" viewBox="0 0 220 58" preserveAspectRatio="none" role="img" aria-label="Tendencia de los últimos días"><path class="base" d="M2 54H218"/><polyline points="'+points+'" fill="none" stroke="#87917b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="trendnote">Promedio de los días registrados: '+avg+' / 10</div>';};
  const trends=[['Energía','energy'],['Estado de ánimo','mood'],['Estrés','stress']];
  const badges=[['✧','Primer paso','Primer registro',activeDays>=1],['⌁','Constancia','5 días registrados',activeDays>=5],['◇','Mi compromiso','15 días registrados',activeDays>=15]];
