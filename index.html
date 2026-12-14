@@ -146,6 +146,49 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .energy-scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 14px}.energy-level{padding:7px 2px!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:9px!important;box-shadow:none!important;display:grid;place-items:center;min-width:0}.energy-level.selected{background:var(--sage-soft)!important;border-color:var(--sage)!important}.battery{position:relative;width:18px;height:11px;border:1.4px solid #8a9185;border-radius:3px;padding:1px;display:block}.battery:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;border-radius:0 2px 2px 0;background:#8a9185}.battery i{display:block;height:100%;background:var(--sage);border-radius:1px}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}@media(max-width:380px){.energy-scale{gap:2px}.energy-level{padding:7px 0!important}.battery{width:15px;height:10px}}
 
 .mood-scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 14px}.mood-level{padding:5px 2px!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:9px!important;box-shadow:none!important;display:grid;place-items:center;min-width:0}.mood-level svg{width:22px;height:22px;fill:none;stroke:#858b7f;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.mood-level.selected{background:var(--terracotta-soft)!important;border-color:var(--terracotta)!important}.mood-level.selected svg{stroke:var(--terracotta)}@media(max-width:380px){.mood-scale{gap:2px}.mood-level{padding:5px 0!important}.mood-level svg{width:19px;height:19px}}
+
+/* Panel Mi progreso · adaptación visual del prototipo aprobado */
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);font-weight:700}
+.sub{color:var(--olive);max-width:680px;margin:5px 0 24px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:26px 0 12px}
+.sectionhead h2{font:400 25px Georgia,serif;margin:0}
+.sectionhead p,.chartsub{font-size:12px;color:var(--olive);margin:0}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.metric{padding:17px}.metric .label{font-size:12px;color:var(--olive)}.metric .value{font:400 27px Georgia,serif;margin:7px 0 2px;color:var(--ink);overflow-wrap:anywhere}.metric .detail{font-size:11px;color:var(--olive)}
+.journey-grid{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:5px;margin:15px 0 9px}
+.journey-day{height:32px;border-radius:8px;background:#eee8de;display:grid;place-items:center;font-size:10px;color:#99968b}
+.journey-day.done{background:#dce5d5;color:#53634b}.journey-day.current{background:var(--terracotta);color:white;box-shadow:0 2px 7px #b8755b55}
+.legend{display:flex;justify-content:flex-start;gap:16px;flex-wrap:wrap;margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--olive)}
+.key{width:8px;height:8px;border-radius:3px;background:#dce5d5}.key.now{background:var(--terracotta)}.key.future{background:#eee8de}
+.charts{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}
+.charttitle{font:400 21px Georgia,serif;margin:0 0 4px}
+.week-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;align-items:end;padding:12px 2px}
+.week-column{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:11px;min-width:0}
+.week-column b{font-size:10px;font-weight:500}.week-column span{font-size:9px;color:var(--olive)}
+.week-track{height:105px;width:100%;max-width:28px;background:#e8e1d6;border-radius:8px;display:flex;align-items:end;overflow:hidden}
+.week-fill{width:100%;background:linear-gradient(180deg,#aeb9a2,#87917b);border-radius:8px 8px 2px 2px}
+.water-chart{display:flex;align-items:end;gap:7px;height:145px;padding:12px 0 0;overflow:hidden}
+.water-column{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}
+.water-value{font-size:8px;color:var(--olive);height:10px}.water-track{height:100px;width:100%;max-width:20px;background:#e9e2d6;border-radius:8px;display:flex;align-items:end;overflow:hidden}
+.water-fill{width:100%;background:#b8c5b0;border-radius:8px}
+.chartfoot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:11px;color:var(--olive)}
+.trend-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trendcard{padding:17px}.trendcard h3{font:400 19px Georgia,serif;margin:0 0 4px}.trendcard p{font-size:11px;color:var(--olive);margin:0}
+.spark{width:100%;height:58px;margin-top:10px}.spark .base{stroke:#e7e0d5;stroke-width:1}
+.trendnote{font-size:11px;color:var(--olive);margin-top:5px}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:16px}
+.rowline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border:0}.rowline b{font-weight:600}
+.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:var(--sage-soft);color:#64705d;white-space:nowrap}.pill.warm{background:var(--terracotta-soft);color:#9c604a}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.badgecard{background:#faf6ef;border:1px solid var(--line);border-radius:14px;padding:13px 8px;text-align:center}
+.badgeicon{width:38px;height:38px;margin:0 auto 7px;border-radius:50%;background:var(--sage-soft);display:grid;place-items:center;color:#68745f}
+.badgecard strong{display:block;font-size:12px}.badgecard span{font-size:10px;color:var(--olive)}
+.badgecard.locked{opacity:.48;filter:grayscale(.65)}
+.note{margin-top:18px;padding:15px 17px;border-radius:14px;background:var(--sage-soft);color:#596351;font-size:13px}
+@media(max-width:720px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-grid .metric:last-child{grid-column:span 2}.charts,.lower{grid-template-columns:1fr}.trend-stack{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.journey-grid{gap:3px}.journey-day{height:27px;font-size:9px}.week-bars{gap:5px}.week-column span{font-size:8px}.badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
