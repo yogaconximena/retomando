@@ -94,6 +94,26 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 @media(min-width:900px){main{padding:36px 38px 80px}#app> .row{margin:0 0 18px}#main{max-width:100%}}
 @media(max-width:600px){main{padding:22px 15px 56px}h1{font-size:30px}.card{padding:17px}.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}.days{gap:4px}.days button{font-size:12px}}
 
+
+/* Navegación lateral inspirada en el prototipo integral */
+@media(min-width:901px){
+  body:has(#app:not(.hidden)) main{max-width:none;padding:28px 34px 70px 282px}
+  #app>#main{margin-left:0}
+  #tabs{position:fixed;left:0;top:0;bottom:0;width:248px;margin:0;padding:96px 18px 24px;border:0;border-right:1px solid var(--line);border-radius:0;background:#f1ece3;display:flex;flex-direction:column;align-items:stretch;gap:5px;z-index:8}
+  #tabs:before{content:"RETOmando";position:absolute;top:27px;left:30px;font:29px Georgia,serif;letter-spacing:.03em;color:var(--ink)}
+  #tabs:after{content:"N U E V O S   H Á B I T O S";position:absolute;top:61px;left:31px;font:9px Inter, sans-serif;letter-spacing:.13em;color:var(--olive)}
+  #tabs button{width:100%;text-align:left;justify-content:flex-start;padding:12px 14px;border-radius:12px}
+  #days{max-width:760px}
+  #app>.row{margin:0 0 20px}
+  #main #v{max-width:1050px}
+}
+@media(max-width:900px){
+  #tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);border-radius:0;background:rgba(255,253,249,.97);z-index:12;display:flex;justify-content:space-around;flex-wrap:nowrap;overflow-x:auto;backdrop-filter:blur(12px)}
+  #tabs button{flex:1 0 auto;padding:9px 11px;font-size:11px}
+  body:has(#app:not(.hidden)) main{padding-bottom:90px}
+  #days{margin-bottom:16px}
+}
+
 </style>
 </head>
 <body>
