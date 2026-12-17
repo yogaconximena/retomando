@@ -139,7 +139,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 @media(max-width:900px){#v .library-grid{grid-template-columns:1fr}}
 
 /* Fotografía editorial integrada desde los recursos del proyecto */
-.guide-card-image{width:100%;height:138px;object-fit:cover;border-radius:12px;display:block;flex:0 0 auto}.guide-library-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:11px!important;padding:11px!important}.guide-library-card .library-copy{padding:0 3px 3px}.guide-detail-image{display:block;width:calc(100% + 42px);height:230px;object-fit:cover;margin:-21px -21px 18px;border-radius:20px 20px 0 0}.food-plan-card{overflow:hidden}.food-plan-image{display:block;width:calc(100% + 42px);height:190px;object-fit:cover;margin:-21px -21px 18px}.affirmation-hero{padding:0;overflow:hidden}.affirmation-photo{min-height:300px;background:url('assets/guias/ritual-de-escritura.webp') center 48%/cover no-repeat;display:flex;align-items:end;border-radius:20px;overflow:hidden}.affirmation-overlay{width:100%;padding:24px;background:linear-gradient(180deg,rgba(28,30,25,.08),rgba(28,30,25,.76));color:#fff}.affirmation-overlay .muted,.affirmation-overlay h2,.affirmation-overlay .quote{color:#fff}.affirmation-overlay h2{margin:7px 0 14px}.affirmation-overlay .quote{font-size:24px;line-height:1.35}.affirmation-hero>p{padding:0 21px 16px}.meditation-hero{padding:0 0 18px;overflow:hidden}.meditation-hero img{display:block;width:calc(100% + 42px);height:205px;object-fit:cover;margin:-21px -21px 17px}.meditation-hero>.muted,.meditation-hero>h2,.meditation-hero>p{margin-left:21px;margin-right:21px}@media(max-width:600px){.guide-card-image{height:120px}.guide-detail-image{height:190px}.affirmation-photo{min-height:270px}.affirmation-overlay .quote{font-size:21px}}
+.guide-card-image{width:100%;height:138px;object-fit:cover;object-position:center center;border-radius:12px;display:block;flex:0 0 auto}.guide-library-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:11px!important;padding:11px!important}.guide-library-card .library-copy{padding:0 3px 3px}.guide-detail-image{display:block;width:calc(100% + 42px);height:230px;object-fit:cover;object-position:center center;margin:-21px -21px 18px;border-radius:20px 20px 0 0}.food-plan-card{overflow:hidden}.food-plan-image{display:block;width:calc(100% + 42px);height:190px;object-fit:cover;margin:-21px -21px 18px}.affirmation-hero{padding:0;overflow:hidden}.affirmation-photo{min-height:300px;background:url('assets/guias/ritual-de-escritura.webp') center 48%/cover no-repeat;display:flex;align-items:end;border-radius:20px;overflow:hidden}.affirmation-overlay{width:100%;padding:24px;background:linear-gradient(180deg,rgba(28,30,25,.08),rgba(28,30,25,.76));color:#fff}.affirmation-overlay .muted,.affirmation-overlay h2,.affirmation-overlay .quote{color:#fff}.affirmation-overlay h2{margin:7px 0 14px}.affirmation-overlay .quote{font-size:24px;line-height:1.35}.affirmation-hero>p{padding:0 21px 16px}.meditation-hero{padding:0 0 18px;overflow:hidden}.meditation-hero img{display:block;width:calc(100% + 42px);height:205px;object-fit:cover;margin:-21px -21px 17px}.meditation-hero>.muted,.meditation-hero>h2,.meditation-hero>p{margin-left:21px;margin-right:21px}@media(max-width:600px){.guide-card-image{height:120px}.guide-detail-image{height:190px}.affirmation-photo{min-height:270px}.affirmation-overlay .quote{font-size:21px}}
 
 .tool-library-card{display:flex!important;align-items:center!important;gap:14px!important;min-height:112px}.tool-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:var(--sage-soft);color:#687a61;display:grid;place-items:center}.tool-icon svg{width:25px;height:25px}.tool-library-card .library-copy{display:grid;gap:4px}
 
@@ -242,6 +242,93 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 @media(max-width:900px){.home-grid{grid-template-columns:1fr 1fr}.home-plan-grid{grid-template-columns:1fr}.tracker-layout{grid-template-columns:1fr}.tracker-side{grid-template-columns:1fr 1fr}.tracker-side .tracker-panel:last-child{grid-column:1/-1}}
 @media(max-width:620px){.home-grid{grid-template-columns:1fr}.home-welcome{padding:24px 21px}.home-welcome h1{font-size:36px}.home-photo{min-height:210px}.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.home-food{grid-template-columns:1fr}.home-food img{height:155px}.home-plan-grid{grid-template-columns:1fr}.tracker-side{grid-template-columns:1fr}.tracker-side .tracker-panel:last-child{grid-column:auto}.tracker-panel{padding:16px}.energy-scale{gap:2px}.energy-level{padding:7px 0!important}.mood-scale{gap:4px}.mood-level{padding:6px 1px!important}.save-tracker-row{align-items:stretch;flex-direction:column}.save-tracker-row button{width:100%}}
 
+
+/* Revisión visual integral: navegación, biblioteca y recursos audiovisuales */
+#tabs button{display:flex;align-items:center;gap:9px}
+#tabs .menu-icon{width:25px;height:25px;display:inline-grid;place-items:center;flex:none;border-radius:8px;background:#f0e8dd;color:#806f61}
+#tabs .menu-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#tabs button.on .menu-icon{background:#e4e9dc;color:#617257}
+.admin-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin:0 0 18px;border-radius:14px;background:linear-gradient(100deg,#e6ebdf,#f3e7dc);font-size:12px;color:var(--ink)}
+.admin-preview-bar a{color:#66745e;font-weight:700;text-decoration:none}
+.library-switch,.affirmation-stages,.meditation-stages{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.library-switch button,.affirmation-stages button,.meditation-stages button{border:1px solid var(--line);background:#fffdf9;color:var(--olive);padding:9px 14px;border-radius:99px;font-size:12px}
+.library-switch button.active,.affirmation-stages button.active,.meditation-stages button.active{background:var(--sage-soft);border-color:#a5b095;color:#4f6249}
+.library-switch button:disabled,.affirmation-stages button:disabled,.meditation-stages button:disabled{opacity:.4;cursor:not-allowed}
+.library-intro{margin-bottom:16px}
+.guide-detail-image{object-fit:contain!important;object-position:center!important;background:#f5f0e8;padding:8px}
+.guide-card-image{object-fit:cover!important;object-position:center 45%!important;background:#f5f0e8}
+.affirmation-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:16px;align-items:start}
+.affirmation-column{display:grid;gap:14px}
+.affirmation-photo{background-image:url('assets/guias/pausa-y-descanso.webp')!important;background-position:center 52%!important;min-height:340px}
+.affirmation-choices h2{margin-bottom:6px}
+.affirmation-list{display:grid;gap:7px;margin-top:14px}
+.affirmation-option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;font-size:13px;cursor:pointer}
+.affirmation-option input{margin:3px 0 0;accent-color:var(--sage);flex:none}
+.affirmation-option.selected{border-color:#9ca98f;background:#eef1e9}
+.affirmation-audio .audio{margin-top:10px}
+.affirmation-audio audio,.meditation-audio-card audio{width:100%;margin-top:8px}
+.meditation-hero img{height:230px;object-fit:cover!important;object-position:center 48%!important}
+.meditation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.meditation-audio-card{min-width:0}
+.meditation-audio-card h2{font-size:22px}
+.movement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.movement-feature{padding:0;overflow:hidden}
+.movement-photo{width:100%;height:220px;display:block;object-fit:cover;object-position:center 50%;background:#eee8de}
+.movement-copy{padding:20px}
+.movement-video{position:relative;aspect-ratio:16/9;margin:0 18px 18px;border-radius:14px;overflow:hidden;background:#e9e3d9}
+.movement-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.movement-live{margin-top:16px;background:linear-gradient(105deg,#e7ebdf,#f3e6dc);border:0}
+@media(max-width:760px){.affirmation-layout,.movement-grid,.meditation-grid{grid-template-columns:1fr}.affirmation-photo{min-height:280px}.movement-photo{height:185px}.admin-preview-bar{align-items:flex-start;flex-direction:column}}
+
+.admin-preview-bar nav{display:flex;gap:14px;flex-wrap:wrap}.admin-preview-bar nav a{white-space:nowrap}
+.audio-placeholder{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8f5ef;color:var(--olive)}.play-placeholder{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#a4ae99;color:white;font-size:13px}.audio-placeholder b,.audio-placeholder small{display:block}.audio-placeholder b{font-size:12px}.audio-placeholder small{font-size:11px;margin-top:2px}
+
+/* Ajustes de revisión solicitados */
+.guide-card-image,.guide-detail-image{object-position:center center!important}
+.affirmation-stages{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.affirmation-stages button{flex:1 1 150px;min-width:0;white-space:normal;line-height:1.3}
+.affirmation-layout,.affirmation-column,.affirmation-choices,.affirmation-list{min-width:0;max-width:100%}
+.affirmation-option{display:flex!important;align-items:flex-start;gap:10px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:12px 14px}
+.affirmation-option input{flex:0 0 18px;width:18px;max-width:18px;margin:3px 0 0}
+.affirmation-option span{display:block;flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.45}
+.journal-prompt,.special-prompt{font-size:15px;line-height:1.75;margin:14px 0 18px;color:var(--ink)}
+.journal-prompt p,.special-prompt p{margin:0 0 13px}
+.journal-prompt h2,.journal-prompt h3,.special-prompt h2,.special-prompt h3{margin:18px 0 9px}
+.journal-prompt ul,.journal-prompt ol,.special-prompt ul,.special-prompt ol{padding-left:23px;margin:10px 0 16px}
+.journal-prompt li,.special-prompt li{padding-left:3px;margin:0 0 9px}
+.special-prompt hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.joker-summary .metric-grid{margin:12px 0 0}
+@media(max-width:600px){.affirmation-stages button{flex:1 1 100%}.affirmation-photo{min-width:0}}
+
+/* Correcciones visuales basadas en el prototipo integral */
+.guide-card-image{width:100%!important;aspect-ratio:16/9;height:auto!important;min-height:150px;max-height:190px;object-fit:cover!important;object-position:center center!important}
+.guide-detail-image{width:calc(100% + 42px)!important;height:auto!important;aspect-ratio:16/9;max-height:330px;object-fit:cover!important;object-position:center center!important}
+.guide-library-card{overflow:hidden}
+.tool-library-card{background:linear-gradient(118deg,#fffdf8 0%,#edf0e8 58%,#f3e5dc 100%)!important;border:0!important;box-shadow:0 8px 24px rgba(65,54,42,.07)!important;min-height:124px}
+.tool-library-card:nth-child(3n+2){background:linear-gradient(118deg,#fffdf8 0%,#f2e6df 58%,#e9eee5 100%)!important}
+.tool-library-card:nth-child(3n){background:linear-gradient(118deg,#f7f1e8 0%,#e8ece3 60%,#f7e9df 100%)!important}
+.tool-library-card .tool-icon{background:linear-gradient(145deg,#fffdf8,#dfe7d9)!important;color:#65765e!important}
+.tool-library-card:nth-child(3n+2) .tool-icon{background:linear-gradient(145deg,#fffaf5,#efd9ce)!important;color:#a56b54!important}
+.affirmation-photo{background-size:cover!important;background-position:center 48%!important;min-height:320px!important}
+.affirmation-overlay{background:linear-gradient(180deg,rgba(25,29,23,.12),rgba(25,29,23,.82))!important;text-shadow:0 2px 10px rgba(0,0,0,.42)}
+.affirmation-overlay .quote{font-size:clamp(23px,2.3vw,30px)!important;line-height:1.32!important;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.72)!important;max-width:620px}
+.affirmation-overlay h2,.affirmation-overlay .muted{color:#fff!important;text-shadow:0 2px 9px rgba(0,0,0,.65)}
+.daily-activities{display:grid;gap:10px;margin-top:16px}
+.daily-activity{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:start;gap:11px;padding:13px 14px;border-radius:15px;background:linear-gradient(105deg,#f8f5ef,#edf0e8)}
+.daily-activity-mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#e4eadf,#f2dfd5);display:grid;place-items:center;color:#7b806f;font-size:10px;font-weight:700}
+.daily-activity b{display:block;margin:1px 0 3px}.daily-activity p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}.daily-activity .alt{grid-column:2/-1;justify-self:start;margin-top:4px}
+.weekly-live{margin-top:20px;padding:17px;border-radius:15px;background:linear-gradient(125deg,#e8ece3,#f4e4da)}
+.weekly-live p{font-family:Georgia,serif;font-size:20px;margin:5px 0 12px}
+.home-food{background:linear-gradient(110deg,#fffdf8,#edf0e8)}
+@media(max-width:600px){.guide-card-image{min-height:130px}.guide-detail-image{max-height:220px}.daily-activity{grid-template-columns:30px minmax(0,1fr)}.daily-activity .alt{grid-column:2}.affirmation-photo{min-height:290px!important}}
+
+/* Encuadre horizontal: conservar el motivo completo en las fotos de movimiento */
+.guide-card-image[src*="mi-kit-de-movimiento"]{object-position:center bottom!important}
+.guide-detail-image[src*="mi-kit-de-movimiento"]{object-position:center bottom!important}
+.movement-photo{object-position:center bottom!important}
+@media(max-width:760px){.movement-photo{object-position:center bottom!important}}
+
+.yoga-library-card{overflow:hidden}.yoga-library-content{padding:0 18px 18px}.yoga-library-empty{min-height:210px;border:1px dashed var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#f4f1e9,#e8ece3)}.yoga-library-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e5eadd;color:var(--sage);font:22px Georgia,serif;margin-bottom:12px}.yoga-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.yoga-video-card{margin:0;padding:15px;box-shadow:none}.yoga-video-card h3{margin:8px 0}.meditation-card-image{width:100%;height:150px;object-fit:cover;border-radius:13px;margin-bottom:14px}.meditation-hero>img{width:100%;height:210px;object-fit:cover;border-radius:15px;margin-bottom:16px}@media(max-width:760px){.yoga-video-grid{grid-template-columns:1fr}.meditation-card-image{height:185px}}
 </style>
 </head>
 <body>
@@ -366,9 +453,9 @@ const TOOL_DEFS = [
  ['pausa-consciente','Una pausa consciente','Regálate unos minutos para respirar y volver al presente.','Bienestar'],
  ['plan-dias','Mi plan para esos días','Prepara una estrategia sencilla para los días complicados.','Bienestar']
 ];
-let boxView='library', selectedGuide='', selectedTool='';
+let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', PREV=false, assessMode='initial';
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='';
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -409,9 +496,10 @@ function fmt(source){
 }
 const link = x => '<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(x.body?'<details><summary>Leer</summary><div class="body">'+fmt(x.body)+'</div></details>':'')+(https(x.url)&&aud(x.url)?'<audio controls preload="none" style="width:100%;margin-top:12px" src="'+esc(x.url)+'">Tu navegador no puede reproducir este audio.</audio>':'')+(https(x.url)&&!aud(x.url)?'<p><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.kind==='live'?'Unirme':'Abrir')+'</a></p>':'')+'</div>';
 
-const NAV_TABS = [['hoy','Hoy'],['mov','Movimiento'],['guias','Guías'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['box','Caja de herramientas'],['diario','Diario'],['prog','Progreso']];
-$('tabs').innerHTML = NAV_TABS.map(([t,n]) => `<button data-t="${t}">${n}</button>`).join('');
-$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';} if(tab==='guias'){selectedGuide='';} draw(); });
+const NAV_TABS = [['hoy','Hoy'],['mov','Movimiento'],['box','Guías y herramientas'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['diario','Diario'],['prog','Progreso']];
+const NAV_ICONS = {hoy:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',mov:'<path d="M3 12h18M6 8v8m12-8v8M9 6v12m6-12v12"/>',box:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',afirmaciones:'<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>',meditaciones:'<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>',diario:'<path d="M5 4h14v16H7a2 2 0 0 1-2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',prog:'<path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>'};
+$('tabs').innerHTML = NAV_TABS.map(([t,n]) => `<button data-t="${t}"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[t]}</svg></span><span>${n}</span></button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab=b.dataset.t; if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';libraryTab='guides';} if(tab==='afirmaciones'){affirmWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today>=22?21:today)))));selectedAffirmation=AF[affirmWeekSel][0];} if(tab==='meditaciones'&&!PREV)medWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today))))); draw(); });
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
 $('auth-submit').onclick = submitAuth;
 $('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 'signup'; renderAuth(); };
@@ -467,7 +555,7 @@ function vWelcome(){
     ['Journal', 'Este será un espacio para explorar lo que sucede dentro de ti. A través de preguntas y actividades podrás reflexionar, conocerte mejor, conectar con tus deseos, ideas y emociones, y descubrir cosas nuevas sobre ti.\n\nNo hay respuestas correctas. Escribe con libertad y sin juzgarte.'],
     ['Caja de herramientas', 'Aquí encontrarás una biblioteca de guías prácticas y herramientas interactivas para llevar tus hábitos a la práctica: organizar tu alimentación, construir comidas equilibradas, encontrar formas de moverte y cuidar tu bienestar.']
   ];
-  return `<div class="card welcome-intro"><img class="welcome-hero" src="https://yogaconximena.github.io/registro/portada-retomando-talleres.webp" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido" fetchpriority="high">
+  return `<div class="card welcome-intro"><img class="welcome-hero" src="assets/guias/portada-inicio.webp" onerror="this.onerror=null;this.src='assets/guias/pausa-y-descanso.webp'" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido" fetchpriority="high">
     <div class="muted">DÍA 0 · TU PUNTO DE PARTIDA</div>
     <h2 style="margin-top:6px">¡Bienvenida a RETOmando nuevos hábitos!</h2>
     <p>¡Qué emoción que estés aquí! Hoy comienza una experiencia de 21 días para hacer una pausa, reconectar contigo y darle un nuevo espacio a esos hábitos que te ayudan a sentirte bien.</p>
@@ -506,7 +594,7 @@ function vHoyRedesigned(){
       ? '<div class="card"><b>Tu evaluación inicial</b><p class="muted">Tu punto de partida ya quedó guardado. Puedes consultarlo desde aquí.</p><button data-go="assess">Consultar evaluación</button></div>'
       : '<div class="card"><h2>Tu punto de partida</h2><p class="muted">Completa esta evaluación para registrar cómo te sientes antes de comenzar.</p><button data-go="assess">Completar evaluación inicial</button></div>');
   }
-  if (today >= 22 && !PREV) return vCierre();
+  
 
   const i=sel-1, w=wk(sel), d=i%7, r=hb[sel]||{};
   const name=esc(user?.user_metadata?.name || user?.email?.split('@')[0] || '');
@@ -520,7 +608,7 @@ function vHoyRedesigned(){
     ['afirmaciones','Afirmaciones','Una frase para hoy','<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>'],
     ['meditaciones','Meditaciones','Pausa y descanso','<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>']
   ];
-  const shortcutHtml=shortcuts.map(x=>'<button class="home-shortcut" data-go="'+x[0]+'"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[3]+'</svg></span><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('');
+  const shortcutHtml=shortcuts.map(x=>'<button class="home-shortcut" data-go="'+(x[0]==='guias'?'box':x[0])+'"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[3]+'</svg></span><b>'+(x[0]==='guias'?'Guías y herramientas':x[1])+'</b><small>'+x[2]+'</small></button>').join('');
   const habitHtml=CHK.map(([key,label])=>'<label class="habit-row '+(r[key]?'done':'')+'"><input type="checkbox" data-k="'+key+'" '+(r[key]?'checked':'')+'><span class="habit-icon" aria-hidden="true">'+
     (key==='strength'?'<svg viewBox="0 0 24 24"><path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12"/></svg>':
     key==='base_plate'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M12 6v12"/></svg>':
@@ -531,12 +619,13 @@ function vHoyRedesigned(){
   const moodLabels=['Muy bajo','Bajo','Algo bajo','Regular','Neutral','Aceptable','Bien','Muy bien','Excelente','Pleno'];
   const mouthPaths=['M7 17 Q12 10 17 17','M7 16 Q12 11 17 16','M7 15 Q12 12 17 15','M7 14.5 Q12 13 17 14.5','M7 14 Q12 14 17 14','M7 14 Q12 15 17 14','M7 14 Q12 17 17 14','M7 13 Q12 18 17 13','M7 12 Q12 19 17 12','M7 11 Q12 20 17 11'];
   const moods=moodLabels.map((label,j)=>'<button type="button" class="mood-level '+(Number(r.mood)===j+1?'selected':'')+'" data-mood="'+(j+1)+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/><path d="'+mouthPaths[j]+'"/></svg><small>'+(j+1)+'</small></button>').join('');
-  const dailyPlan='<section class="home-plan card"><div class="eyebrow">TU PLAN DE HOY · DÍA '+sel+'</div><div class="home-plan-grid"><div><h2>Un día a la vez.</h2><p class="muted">Tu foco de hoy: <b>'+FOCO[i]+'</b></p><div class="home-affirmation">'+ph[0]+'</div><p><b>Movimiento:</b> '+mover+'</p><p><b>Yoga:</b> '+YOGA[w][d]+'</p><p><b>Mini reto:</b> '+MINI[w]+'</p><button class="alt" data-go="diario">Abrir mi diario</button></div><div class="home-plan-note"><span class="eyebrow">PARA RECORDAR</span><p>'+ph[1]+'</p><p class="muted">La pregunta de la mañana</p><p>'+esc(promptText(sel,'morning'))+'</p><button class="alt" data-go="diario">Responder en mi diario</button></div></div></section>';
+  const liveCard=items.filter(x=>x.kind==='live'&&Number(x.week)===w+1).map(x=>'<div class="activity-link">'+link(x)+'</div>').join('');
+  const dailyPlan='<section class="home-plan card"><div class="eyebrow">TU PLAN DE HOY · DÍA '+sel+'</div><div class="home-plan-grid"><div><h2>Un día a la vez.</h2><p class="muted">Tu foco de hoy: <b>'+FOCO[i]+'</b></p><div class="home-affirmation">'+ph[0]+'</div><div class="daily-activities"><div class="daily-activity"><span class="daily-activity-mark">01</span><div><b>Movimiento y fuerza</b><p>'+mover+'</p></div><button class="alt" data-go="mov">Ver rutina</button></div><div class="daily-activity"><span class="daily-activity-mark">02</span><div><b>Yoga</b><p>'+YOGA[w][d]+'</p></div><button class="alt" data-go="mov">Ver práctica</button></div><div class="daily-activity"><span class="daily-activity-mark">03</span><div><b>Afirmación</b><p>'+ph[1]+'</p></div><button class="alt" data-go="afirmaciones">Ver afirmaciones</button></div><div class="daily-activity"><span class="daily-activity-mark">04</span><div><b>Mini reto de la semana</b><p>'+MINI[w]+'</p></div></div><div class="daily-activity"><span class="daily-activity-mark">05</span><div><b>Diario · mañana</b><p>'+esc(promptText(sel,'morning'))+'</p><button class="alt" data-go="diario">Responder</button></div></div><div class="daily-activity"><span class="daily-activity-mark">06</span><div><b>Diario · noche y descanso</b><p>'+esc(MED[i])+'</p><button class="alt" data-go="meditaciones">Ver meditaciones</button><button class="alt" data-go="diario">Abrir diario</button></div></div></div></div><div class="home-plan-note"><span class="eyebrow">PARA RECORDAR</span><p>'+ph[2]+'</p><div class="weekly-live"><span class="eyebrow">CLASE EN VIVO · SEMANA '+(w+1)+'</span><p>Yoga en vivo · Lunes 6:30 p. m.</p><a class="btn secondary" href="'+liveLink(w+1)+'" target="_blank" rel="noopener">Entrar a la clase</a>'+liveCard+'</div></div></div></section>';
   const water=Number(r.water_ml)||0;
   const initialCard=!assessments.initial?'<div class="card"><b>Tu punto de partida</b><p class="muted">Completa tu evaluación inicial para registrar cómo te sientes antes de comenzar.</p><button data-go="assess">Ir a evaluación inicial</button></div>':'';
   return initialCard+
   '<div class="home-grid"><section class="home-welcome"><div class="eyebrow">TU ESPACIO · DÍA '+sel+' DE 21</div><h1>Hola'+(name?', '+name:'')+'.<br>Qué gusto tenerte aquí.</h1><p>Hoy es una nueva oportunidad para cuidarte, conectar contigo y construir hábitos que te hagan bien.</p><div class="home-daypill"><span class="home-leaf">✦</span><b>'+stage+'</b><span>·</span> '+(w===0?'Tu primer paso':w===1?'Fortalece lo que estás construyendo':'Integra lo que has aprendido')+'</div><div class="home-phase"><span class="home-phase-icon"><svg viewBox="0 0 24 24"><path d="M12 21v-9m0 3C5 15 4 9 4 5c5 0 9 2 9 8m-1-1c0-5 4-8 9-9 0 5-1 10-9 12"/></svg></span><span><b>Tu plan de hoy</b><small>Pequeños pasos, un día a la vez.</small></span></div></section>'+
-  '<div class="home-photo"><img src="https://yogaconximena.github.io/registro/portada-retomando-talleres.webp" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido"><div class="home-photo-caption">Cuida tu cuerpo,<br>conecta contigo.</div></div></div>'+
+  '<div class="home-photo"><img src="assets/guias/portada-inicio.webp" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido"><div class="home-photo-caption">Cuida tu cuerpo,<br>conecta contigo.</div></div></div>'+
   '<div class="sectionhead"><div><h2>Tu día en un vistazo</h2><p>Accesos rápidos para acompañar tu proceso.</p></div></div><div class="home-shortcuts">'+shortcutHtml+'</div>'+
   '<div class="sectionhead"><div><h2>Tu alimentación</h2><p>Consulta tu plan y encuentra inspiración para tus comidas.</p></div></div>'+
   '<section class="home-food card"><img src="assets/guias/mi-plato-base.webp" alt="Comida equilibrada con alimentos variados" loading="lazy"><div><div class="eyebrow">PLAN ALIMENTARIO</div><h3>Tu plan en AVENA</h3><p>Consulta el plan de alimentación que Ximena preparó para ti desde la app de AVENA.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn" href="https://apps.apple.com/mx/app/avena-health/id1161252999" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX" target="_blank" rel="noopener">Abrir app · Android</a></div></div></section>'+
@@ -550,7 +639,7 @@ function vHoyRedesigned(){
   '<section class="tracker-panel card"><div class="eyebrow">ESTRÉS</div><h3>¿Qué tanto estrés sentiste?</h3><p class="muted">1 · Muy poco &nbsp; · &nbsp; 10 · Mucho</p><select id="stress">'+opt(r.stress)+'</select></section></div></section>'+
   '<div class="save-tracker-row"><p class="muted">Tus registros son privados y puedes consultarlos en Mi progreso.</p><button id="sv">Guardar mi día</button></div>'+
   '<section class="home-evening card"><div><div class="eyebrow">PARA CERRAR EL DÍA</div><h3>'+esc(MED[i])+'</h3><p class="muted">Regálate unos minutos para bajar el ritmo y reconectar contigo.</p></div>'+nm.map(x=>link(x)).join('')+'<button class="alt" data-go="meditaciones">Ver meditaciones</button><button class="alt" data-go="diario">Responder mi pregunta de la noche</button></section>'+
-  '<div class="card home-minimum"><b>¿Hoy te costó?</b><p class="muted">Puedes recurrir a una acción mínima o a uno de tus comodines cuando lo necesites.</p><button class="alt" data-go="min">Ver mi versión mínima</button></div>';
+  '<div class="card home-minimum"><b>¿Hoy te costó?</b><p class="muted">Puedes recurrir a una acción mínima o a uno de tus comodines cuando lo necesites.</p><button class="alt" data-go="min">Ver mi versión mínima</button></div>'+(today>=22?vCierre():'');
 }
 
 function vHoy(){
@@ -590,7 +679,9 @@ function vMin(){
 function vMov(){
  const ios='https://apps.apple.com/mx/app/avena-health/id1161252999',android='https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX';
  const week=PREV?3:Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));
- return '<div class="card"><div class="muted">TU ENTRENAMIENTO</div><h2 style="margin:4px 0">Rutinas de fuerza en AVENA</h2><p>Tus rutinas están disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="'+android+'" target="_blank" rel="noopener">Abrir app · Android</a></div></div><div class="card"><div class="muted">PRÁCTICA GUIADA</div><h2 style="margin:4px 0">Yoga</h2><p>Encuentra sesiones para acompañar tu movilidad, fuerza y descanso.</p><div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#e5d8cc"><iframe src="https://www.youtube-nocookie.com/embed/iBiDWjlrUCU" title="Práctica de yoga" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div><div class="card"><div class="muted">CADA LUNES · 7:00 P. M. · SEMANA '+week+'</div><h3>Yoga en vivo</h3><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(week)+'" target="_blank" rel="noopener">Ver sesión en vivo</a></div>';
+ const yogaItems=items.filter(x=>['yoga','yoga_video','video_yoga'].includes(String(x.kind||'').toLowerCase())||(['video'].includes(String(x.kind||'').toLowerCase())&&String(x.category||'').toLowerCase()==='yoga')).sort((a,b)=>(a.sort||0)-(b.sort||0));
+ const yogaLibrary=yogaItems.length?'<div class="yoga-video-grid">'+yogaItems.map((x,i)=>'<article class="card yoga-video-card"><div class="muted">BIBLIOTECA DE YOGA · '+(x.week?'SEMANA '+esc(x.week):'DISPONIBLE')+'</div><h3>'+esc(x.title||'Práctica de yoga '+(i+1))+'</h3>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+link(x)+'</article>').join('')+'</div>':'<div class="yoga-library-empty"><div class="yoga-library-mark">Y</div><h3>Tu biblioteca de yoga</h3><p class="muted">Aquí encontrarás todas las prácticas guiadas del reto. Podrás verlas desde el inicio y volver a ellas cuando quieras.</p><span class="muted">Próximamente · videos por agregar</span></div>';
+ return '<div class="movement-grid"><section class="card movement-feature"><img class="movement-photo" src="assets/guias/mi-kit-de-movimiento.webp" alt="Material para una rutina de fuerza" loading="lazy"><div class="movement-copy"><div class="muted">FUERZA · TU ENTRENAMIENTO</div><h2 style="margin:4px 0">Rutinas de fuerza</h2><p>Tus rutinas están disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn secondary" href="'+android+'" target="_blank" rel="noopener">Abrir app · Android</a></div></div></section><section class="card movement-feature yoga-library-card"><div class="movement-copy"><div class="muted">BIBLIOTECA DE PRÁCTICAS</div><h2 style="margin:4px 0">Yoga</h2><p>Una colección de prácticas para moverte, respirar y recuperar energía. Puedes elegir cualquiera y repetirla cuando quieras.</p></div><div class="yoga-library-content">'+yogaLibrary+'</div></section></div><section class="card movement-live"><div class="muted">PRÁCTICA EN COMUNIDAD · SEMANA '+week+'</div><h2>Yoga en vivo · Lunes 6:30 p. m.</h2><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(week)+'" target="_blank" rel="noopener">Ver sesión en vivo</a></section>';
 }
 
 function guideImage(title){
@@ -603,7 +694,7 @@ function guideImage(title){
     'Mi ritual de sueño':'ritual-de-sueno.webp',
     'Planeación flexible de comidas':'planeacion-flexible-comidas.webp',
     'Comer fuera sin complicaciones':'comer-fuera.webp',
-    'Mi plan: Hoy me costó':'ritual-de-escritura.webp','Cómo usar las afirmaciones':'ritual-de-escritura.webp'
+    'Mi plan: Hoy me costó':'pausa-y-descanso.webp','Cómo usar las afirmaciones':'ritual-de-escritura.webp'
   };
   return 'assets/guias/'+(map[title]||'portada-inicio.webp');
 }
@@ -620,7 +711,7 @@ function vGuias(){
 function toolMark(id){
  const paths={
   'organiza-semana':'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4M17 2v4M3 9h18M7 13h3M7 17h6"/>',
-  'lista-super':'<path d="M4 8h16l-1.5 13h-13L4 8Z"/><path d="M8 8a4 4 0 0 1 8 0M8 12v5M12 12v5M16 12v5"/>',
+  'lista-super':'<path d="M12 8c-3-2-7-.2-7 4.5 0 4.5 4 8.5 7 8.5s7-4 7-8.5C19 7.8 15 6 12 8Z"/><path d="M12 8c-1-3-3-4-5-4 0 2 2 4 5 4Zm0 0c1-3 3-4 5-4 0 2-2 4-5 4Z"',
   'construye-plato':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M12 6v12M6 12h12"/>',
   'encuentra-movimiento':'<circle cx="12" cy="4" r="2"/><path d="m9 22 2-7-4-3 3-5 4 3 3 1M11 15l5 2 2 4M7 12l-4 2"/>',
   'pausa-consciente':'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 4v16M11 9h5M11 13h5"/>',
@@ -629,23 +720,33 @@ function toolMark(id){
  return '<span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(paths[id]||'<circle cx="12" cy="12" r="8"/>')+'</svg></span>';
 }
 function vBox(){
-  const tool=TOOL_DEFS.find(x=>x[0]===selectedTool);
-  if(boxView==='tool'&&tool)return vTool(tool);
-  const toolCards=TOOL_DEFS.map((t)=>'<button class="library-card tool-library-card" data-open-tool="'+t[0]+'">'+toolMark(t[0])+'<span class="library-copy"><b>'+t[1]+'</b><span class="muted">'+t[2]+'</span></span><span class="muted">Abrir herramienta ↗</span></button>').join('');
-  return '<div class="card"><div class="muted">RECURSOS PARA FACILITARTE EL CAMINO</div><h2 style="margin:5px 0">Lleva tus hábitos a la práctica</h2><p class="muted">Pequeños recursos para organizarte, tomar decisiones y cuidar de ti.</p></div><div class="library-grid">'+toolCards+'</div>';
+ if(boxView==='guide'&&selectedGuide)return vGuias();
+ const tool=TOOL_DEFS.find(x=>x[0]===selectedTool);if(boxView==='tool'&&tool)return vTool(tool);
+ const toolCards=TOOL_DEFS.map(t=>'<button class="library-card tool-library-card" data-open-tool="'+t[0]+'">'+toolMark(t[0])+'<span class="library-copy"><b>'+t[1]+'</b><span class="muted">'+t[2]+'</span></span><span class="muted">Abrir herramienta ↗</span></button>').join('');
+ return '<div class="card library-intro"><div class="muted">RECURSOS PARA ACOMPAÑARTE</div><h2 style="margin:5px 0">Guías y herramientas</h2><p class="muted">Información práctica y recursos para llevar tus hábitos a la vida cotidiana.</p><div class="library-switch"><button class="'+(libraryTab==='guides'?'active':'')+'" data-library-tab="guides">Guías</button><button class="'+(libraryTab==='tools'?'active':'')+'" data-library-tab="tools">Herramientas</button></div></div>'+(libraryTab==='guides'?vGuias():'<div class="library-grid">'+toolCards+'</div>');
 }
 function vAfirmaciones(){
-  const w=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,sel)))));
-  const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
-  const descriptions=['Da el primer paso y construye una relación de confianza contigo.','Reconoce tu esfuerzo y fortalece la constancia que estás creando.','Integra lo aprendido y reconoce todo lo que has construido.'];
-  const audios=items.filter(x=>x.kind==='affirmation'&&x.week===w+1);
-  return '<div class="card affirmation-hero"><div class="affirmation-photo" role="img" aria-label="Un espacio tranquilo para escribir y reflexionar"><div class="affirmation-overlay"><div class="muted">UNA PRÁCTICA PARA ACOMPAÑARTE</div><h2>'+weekNames[w]+'</h2><div class="quote">“'+esc(AF[w][(Math.max(1,sel)-1)%AF[w].length])+'”</div></div></div><p class="muted">'+descriptions[w]+' Elige una frase, léela con calma y vuelve a ella durante el día.</p></div><h2>Afirmaciones de esta etapa</h2><div class="library-grid">'+AF[w].map((x,i)=>'<div class="card"><span class="muted">0'+(i+1)+'</span><p class="quote" style="font-size:18px;margin:8px 0 0">“'+esc(x)+'”</p></div>').join('')+'</div>'+audios.map(x=>link(x)).join('');
+ const w=Math.max(0,Math.min(2,affirmWeekSel));affirmWeekSel=w;
+ const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
+ const descriptions=['Da el primer paso y construye una relación de confianza contigo.','Reconoce tu esfuerzo y fortalece la constancia que estás creando.','Integra lo aprendido y reconoce todo lo que has construido.'];
+ if(!AF[w].includes(selectedAffirmation))selectedAffirmation=AF[w][0];
+ const start=w*7+1,end=start+6;
+ const audioItems=items.filter(x=>x.kind==='affirmation'&&(Number(x.week)===w+1||(!x.week&&Number(x.day)>=start&&Number(x.day)<=end)));
+ const audioHtml=audioItems.length?audioItems.map(x=>'<div class="card soft affirmation-audio"><div class="eyebrow">AUDIO DE LA ETAPA</div><h3>'+esc(x.title||'Afirmaciones · '+weekNames[w])+'</h3>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+link(x)+'</div>').join(''):'<div class="card soft affirmation-audio"><div class="eyebrow">AUDIO DE LA ETAPA</div><h3>Afirmaciones · '+weekNames[w]+'</h3><div class="audio-placeholder"><span class="play-placeholder">▶</span><span><b>Audio de afirmaciones</b><small>Grabación pendiente de vincular</small></span></div></div>';
+ const weekImages=['afirmaciones-semana-1.webp','afirmaciones-semana-2.webp','afirmaciones-semana-3.webp'];
+ const stages='<div class="affirmation-stages">'+weekNames.map((n,i)=>'<button class="'+(w===i?'active':'')+'" data-affirm-week="'+i+'" '+(!PREV&&i>wk(Math.min(21,Math.max(1,today)))?'disabled':'')+'>'+n+'</button>').join('')+'</div>';
+ return stages+'<div class="affirmation-layout"><section class="card affirmation-hero"><div class="affirmation-photo" style="background-image:linear-gradient(180deg,rgba(24,29,23,.22),rgba(24,29,23,.68)),url(assets/guias/'+weekImages[w]+')" role="img" aria-label="Paisaje de la semana para acompañar la afirmación"><div class="affirmation-overlay"><div class="muted">TU AFIRMACIÓN ELEGIDA</div><h2>'+weekNames[w]+'</h2><div class="quote">“'+esc(selectedAffirmation)+'”</div></div></div><p class="muted">'+descriptions[w]+'</p></section><div class="affirmation-column">'+audioHtml+'<section class="card affirmation-choices"><div class="eyebrow">ELIGE TU FRASE</div><h2 style="font-size:22px">¿Qué afirmación quieres llevar contigo?</h2><p class="muted">Selecciona la frase que más resuene contigo hoy.</p><div class="affirmation-list">'+AF[w].map(x=>'<label class="affirmation-option '+(selectedAffirmation===x?'selected':'')+'"><input type="radio" name="daily-affirmation" data-affirm-choice="'+esc(x)+'" '+(selectedAffirmation===x?'checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div></section></div></div>';
 }
 function vMeditaciones(){
-  const day=Math.max(1,Math.min(21,sel)), w=wk(day);
-  const daily=items.filter(x=>x.kind==='meditation'&&x.day===day);
-  const weekNames=['INICIA','FORTALECE','INTEGRA'];
-  return '<div class="card meditation-hero"><img src="assets/guias/pausa-y-descanso.webp" alt="Un espacio sereno para descansar" loading="lazy"><div class="muted">UN MOMENTO PARA TI · '+weekNames[w]+'</div><h2>Haz espacio para descansar</h2><p class="muted">Prácticas para bajar el ritmo, soltar tensiones y reconectar contigo.</p></div><div class="card"><div class="muted">DÍA '+day+'</div><h2>'+esc(MED[day-1])+'</h2><p class="muted">Busca un lugar cómodo y permite que este sea tu momento.</p>'+daily.map(x=>link(x)).join('')+'</div><h2>También puedes volver a estas prácticas</h2><div class="library-grid">'+items.filter(x=>x.kind==='meditation'&&x.day!==day).slice(0,6).map(x=>'<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(https(x.url)?'<a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">Escuchar</a>':'')+'</div>').join('')+'</div>';
+ const w=Math.max(0,Math.min(2,medWeekSel));medWeekSel=w;
+ const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
+ const start=w*7+1,end=start+6;
+ let medItems=items.filter(x=>x.kind==='meditation'&&(Number(x.week)===w+1||(!x.week&&Number(x.day)>=start&&Number(x.day)<=end)));
+ medItems=medItems.sort((a,b)=>(a.sort||0)-(b.sort||0)).slice(0,2);
+ const medNames=[['Suelto lo que hoy no necesito cargar','Me permito descansar sin culpa'],['Reconozco todo lo que estoy haciendo','Confío en mi propio camino'],['Habito mi cuerpo con amor','Me abro a todo lo bueno que estoy construyendo']];
+ const medDescriptions=[['Respiración consciente y visualización para liberar pensamientos y tensiones.','Reconocer el cansancio, conectar con los sentidos y recordar que el descanso también es necesario.'],['Gratitud hacia una misma y reconocimiento de los pequeños avances.','Una práctica para reconocer tus capacidades y confiar en tu propio camino.'],['Una práctica para habitar tu cuerpo con presencia y amabilidad.','Abrirte a lo bueno que estás construyendo y llevarlo a tu vida cotidiana.']];
+ const cards=[0,1].map(i=>{const x=medItems[i],photo='meditacion-semana-'+(w+1)+'-'+(i===0?'entre-semana':'fin-de-semana')+'.webp';return '<article class="card meditation-audio-card"><img class="meditation-card-image" src="assets/guias/'+photo+'" alt="" loading="lazy"><div class="eyebrow">'+(i===0?'ENTRE SEMANA':'FIN DE SEMANA')+'</div><h2>'+esc(x?.title||medNames[w][i])+'</h2><p class="muted">'+esc(x?.description||medDescriptions[w][i])+'</p>'+(x?link(x):'<div class="audio-placeholder"><span class="play-placeholder">▶</span><span><b>Audio de meditación</b><small>Grabación pendiente de vincular</small></span></div>')+'</article>';}).join('');
+ return '<section class="card meditation-hero"><img src="assets/guias/meditacion-semana-'+(w+1)+'-entre-semana.webp" alt="Un espacio sereno para descansar" loading="lazy"><div class="muted">ACOMPAÑARME · '+weekNames[w]+'</div><h2>Un momento para hacer una pausa</h2><p class="muted">Audios guiados para soltar el día, descansar y conectar contigo.</p></section><div class="meditation-stages">'+weekNames.map((n,i)=>'<button class="'+(w===i?'active':'')+'" data-med-week="'+i+'" '+(!PREV&&i>wk(Math.min(21,Math.max(1,today)))?'disabled':'')+'>'+n+'</button>').join('')+'</div><div class="meditation-grid">'+cards+'</div>';
 }
 function vCierre(){
   if(today<22&&!PREV)return '<div class="card"><div class="muted">TU RECORRIDO</div><h2>Mi cierre</h2><p>Al terminar los 21 días podrás volver aquí para completar tu evaluación final y comparar tu punto de partida con lo que has construido.</p><div class="progress"><i style="width:'+Math.min(100,Math.max(0,today)/21*100)+'%"></i></div><p class="muted">'+Math.max(0,today)+' de 21 días</p></div>';
@@ -655,9 +756,19 @@ function vTool(tool){
   const head='<button class="alt detail-back" data-box-back>← Volver a la biblioteca</button><div class="card"><div class="muted">'+esc(tool[3])+'</div><h2 class="detail-title">'+esc(tool[1])+'</h2><p class="detail-description muted">'+esc(tool[2])+'</p>';
   const end='<div id="tool-result" class="tool-result hidden" aria-live="polite"></div></div>';
   if(tool[0]==='organiza-semana')return head+'<p>Completa los espacios con las opciones que te gustaría tener disponibles esta semana.</p><div class="tool-field"><label for="tw-protein">Mis proteínas</label><textarea id="tw-protein" rows="2"></textarea></div><div class="tool-field"><label for="tw-carb">Mis carbohidratos</label><textarea id="tw-carb" rows="2"></textarea></div><div class="tool-field"><label for="tw-veg">Mis verduras y frutas</label><textarea id="tw-veg" rows="2"></textarea></div><div class="tool-field"><label for="tw-prep">Preparaciones que quiero adelantar</label><textarea id="tw-prep" rows="2"></textarea></div><div class="tool-field"><label for="tw-quick">Una comida sencilla para un día ocupado</label><textarea id="tw-quick" rows="2"></textarea></div><button id="tool-build">Crear mi plan semanal</button>'+end;
-  if(tool[0]==='lista-super')return head+'<p>Marca lo que necesitas y agrega cualquier otro ingrediente a tu lista.</p><b>Proteínas</b>'+['Huevo','Pollo','Pescado','Atún','Yogur natural','Frijoles o lentejas'].map(x=>'<label class="chk"><input type="checkbox" value="'+x+'" class="shop-item">'+x+'</label>').join('')+'<b>Frutas y verduras</b>'+['Verduras de hoja','Jitomate','Zanahoria','Brócoli','Fruta de temporada','Aguacate'].map(x=>'<label class="chk"><input type="checkbox" value="'+x+'" class="shop-item">'+x+'</label>').join('')+'<b>Cereales y otros</b>'+['Avena','Arroz','Tortillas','Pan','Aceite de oliva','Nueces o semillas'].map(x=>'<label class="chk"><input type="checkbox" value="'+x+'" class="shop-item">'+x+'</label>').join('')+'<label for="shop-extra">Otros ingredientes</label><textarea id="shop-extra" rows="3"></textarea><button id="tool-build">Crear mi lista</button>'+end;
-  if(tool[0]==='construye-plato')return head+'<p>Elige una opción de cada grupo y construye una comida.</p><label for="plate-veg">Verduras</label><select id="plate-veg"><option>Brócoli y zanahoria</option><option>Ensalada de hojas verdes</option><option>Calabacita y champiñones</option><option>Pico de gallo</option></select><label for="plate-protein">Proteína</label><select id="plate-protein"><option>Pollo</option><option>Pescado</option><option>Huevo</option><option>Frijoles o lentejas</option><option>Tofu</option></select><label for="plate-carb">Carbohidrato</label><select id="plate-carb"><option>Arroz</option><option>Tortillas de maíz</option><option>Papa o camote</option><option>Quinoa</option><option>Pasta</option></select><label for="plate-fat">Grasa o complemento</label><select id="plate-fat"><option>Aguacate</option><option>Aceite de oliva</option><option>Nueces o semillas</option></select><button id="tool-build">Construir mi plato</button>'+end;
-  if(tool[0]==='encuentra-movimiento')return head+'<p>Elige cuánto tiempo tienes y cómo te sientes hoy.</p><label for="move-time">Tiempo disponible</label><select id="move-time"><option value="5">5 a 10 minutos</option><option value="15">15 a 20 minutos</option><option value="30">30 minutos o más</option></select><label for="move-energy">Mi energía hoy</label><select id="move-energy"><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option></select><label for="move-type">¿Qué te gustaría?</label><select id="move-type"><option value="suave">Movilidad y estiramientos</option><option value="caminar">Caminar al aire libre</option><option value="yoga">Yoga</option><option value="fuerza">Fuerza con tu propio peso</option></select><button id="tool-build">Encontrar mi movimiento</button>'+end;
+  if(tool[0]==='lista-super'){
+    const groups=[
+      ['Proteínas y lácteos',['Huevo','Pollo','Salmón','Atún fresco','Atún en lata','Camarón','Res magra','Pescado','Edamames congelados','Frijoles','Lentejas','Garbanzos','Tofu','Yogur natural','Queso panela o cottage','Leche']],
+      ['Verduras y hortalizas',['Espinaca','Lechuga','Brócoli','Coliflor','Zanahoria','Jitomate','Tomate verde','Pepino','Jícama','Cebolla','Espárragos','Apio','Nopal','Champiñones','Palmitos','Calabacita','Pimiento','Aguacate']],
+      ['Frutas',['Manzana','Pera','Plátano','Papaya','Mango','Piña','Fresas','Frutos rojos','Cítricos','Dátil']],
+      ['Cereales, panes y tubérculos',['Avena','Arroz','Quinoa','Pasta','Tortillas','Pan integral','Pan pita','Galletas de arroz inflado','Tostadas deshidratadas','Papa','Camote','Elote','Palomitas naturales']],
+      ['Grasas, semillas y complementos',['Aceite de oliva','Nueces','Almendras','Pistaches','Semillas de chía','Linaza','Semillas de calabaza','Crema de cacahuate','Hummus']],
+      ['Alacena y sabor',['Frijoles o leguminosas cocidas','Salsa mexicana','Tomate triturado','Limón','Ajo','Especias','Vinagre','Mostaza']]
+    ];
+    return head+'<p>Selecciona lo que necesitas reponer. Puedes elegir alimentos frescos, congelados o de alacena, según lo que acostumbres consumir.</p>'+groups.map(([name,foods])=>'<div class="tool-field"><h3>'+name+'</h3>'+foods.map(x=>'<label class="chk"><input type="checkbox" value="'+x+'" class="shop-item">'+x+'</label>').join('')+'</div>').join('')+'<label for="shop-extra">Otros ingredientes o cantidades que quieras recordar</label><textarea id="shop-extra" rows="3" placeholder="Ej. 2 paquetes de tortillas, 1 kg de jitomate…"></textarea><button id="tool-build">Crear mi lista</button>'+end;
+  }
+  if(tool[0]==='construye-plato')return head+'<p>Combina los grupos que forman parte de una comida completa. Puedes adaptar las opciones a tus gustos, horarios y necesidades.</p><div class="tool-field"><label for="plate-veg">Verduras</label><select id="plate-veg"><option>Brócoli y zanahoria</option><option>Ensalada de hojas verdes, pepino y jitomate</option><option>Calabacita y champiñones</option><option>Espárragos y apio</option><option>Nopal con cebolla y tomate</option><option>Verduras salteadas o congeladas</option><option>Jícama y pepino</option><option>Palmitos y hojas verdes</option></select></div><div class="tool-field"><label for="plate-protein">Proteína</label><select id="plate-protein"><option>Pollo</option><option>Salmón</option><option>Atún fresco</option><option>Atún en lata</option><option>Camarón</option><option>Res magra</option><option>Huevo</option><option>Yogur o queso cottage</option><option>Edamames</option><option>Frijoles, lentejas o garbanzos</option><option>Tofu</option></select></div><div class="tool-field"><label for="plate-carb">Carbohidrato</label><select id="plate-carb"><option>Arroz</option><option>Tortillas de maíz</option><option>Papa o camote</option><option>Quinoa</option><option>Pasta</option><option>Pan pita</option><option>Pan integral</option><option>Tostadas deshidratadas</option><option>Elote</option><option>Galletas de arroz inflado</option></select></div><div class="tool-field"><label for="plate-fat">Grasa o complemento</label><select id="plate-fat"><option>Aguacate</option><option>Aceite de oliva</option><option>Nueces o almendras</option><option>Semillas</option><option>Crema de cacahuate o almendra</option><option>Aderezo de yogur natural</option></select></div><div class="tool-field"><label for="plate-extra">Algo más que quiero agregar (opcional)</label><select id="plate-extra"><option>Ninguno</option><option>Fruta fresca</option><option>Yogur natural</option><option>Palomitas naturales</option><option>Dátiles</option><option>Leche</option></select></div><button id="tool-build">Construir mi plato</button>'+end;
+  if(tool[0]==='encuentra-movimiento')return head+'<p>Elige cuánto tiempo tienes, cómo te sientes y qué actividad te gustaría hacer. La mejor opción es la que se adapta a tu momento y puedes disfrutar.</p><label for="move-time">Tiempo disponible</label><select id="move-time"><option value="5">5 a 10 minutos</option><option value="15">15 a 20 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">Una hora o más</option></select><label for="move-energy">Mi energía hoy</label><select id="move-energy"><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option></select><label for="move-type">¿Qué te gustaría hacer?</label><select id="move-type"><option value="suave">Movilidad y estiramientos</option><option value="caminar">Caminar al aire libre</option><option value="correr">Correr o trotar</option><option value="yoga">Yoga</option><option value="fuerza">Entrenamiento de fuerza</option><option value="funcional">Clase funcional</option><option value="baile">Clase de baile</option><option value="bici">Bicicleta o spinning</option><option value="pilates">Pilates</option><option value="natacion">Natación</option><option value="deporte">Practicar algún deporte</option></select><button id="tool-build">Encontrar mi movimiento</button>'+end;
   if(tool[0]==='pausa-consciente')return head+'<p>Haz una pausa de dos minutos. No necesitas cambiar nada; solo regalarte atención.</p><ol><li>Apoya ambos pies en el suelo y nota los puntos de contacto.</li><li>Relaja hombros y mandíbula.</li><li>Inhala suavemente y deja que la exhalación sea un poco más larga, sin forzar.</li><li>Observa qué necesitas en este momento.</li><li>Elige una pequeña acción que te ayude a cuidarte.</li></ol><label for="pause-word">¿Qué necesitas en este momento?</label><input id="pause-word" placeholder="Calma, claridad, descanso…"><button id="tool-build">Cerrar mi pausa</button>'+end;
   return head+'<p>Piensa en un día que suele complicarse y prepara una respuesta concreta para acompañarte.</p><label for="plan-situation">Cuando suele complicarse mi día es cuando…</label><textarea id="plan-situation" rows="2"></textarea><label for="plan-need">Lo que normalmente necesito en ese momento es…</label><textarea id="plan-need" rows="2"></textarea><label for="plan-min">Mi acción mínima para ese día será…</label><textarea id="plan-min" rows="2"></textarea><label for="plan-support">¿A quién o a qué puedo recurrir?</label><input id="plan-support"><button id="tool-build">Crear mi plan de apoyo</button>'+end;
 }
@@ -665,8 +776,8 @@ function buildToolResult(){
   const get=id=>document.getElementById(id)?.value?.trim()||'';let title='',body='';
   if(selectedTool==='organiza-semana'){title='Mi organización de la semana';body=[['Proteínas',get('tw-protein')],['Carbohidratos',get('tw-carb')],['Frutas y verduras',get('tw-veg')],['Preparaciones',get('tw-prep')],['Comida práctica',get('tw-quick')]].filter(x=>x[1]).map(x=>'<p><b>'+x[0]+':</b> '+esc(x[1])+'</p>').join('');}
   if(selectedTool==='lista-super'){const chosen=[...document.querySelectorAll('.shop-item:checked')].map(x=>x.value),extra=get('shop-extra').split(',').map(x=>x.trim()).filter(Boolean);title='Mi lista del súper';body=[...chosen,...extra].length?'<ul>'+[...chosen,...extra].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'Aún no has seleccionado ingredientes.';}
-  if(selectedTool==='construye-plato'){title='Mi combinación';body='<p><b>Verduras:</b> '+esc(get('plate-veg'))+'</p><p><b>Proteína:</b> '+esc(get('plate-protein'))+'</p><p><b>Carbohidrato:</b> '+esc(get('plate-carb'))+'</p><p><b>Complemento:</b> '+esc(get('plate-fat'))+'</p>';}
-  if(selectedTool==='encuentra-movimiento'){const t=get('move-type'),suggestions={suave:'Haz movilidad articular, estiramientos cómodos y respiraciones lentas.',caminar:'Sal a caminar a un ritmo que te permita conversar y disfrutar el entorno.',yoga:'Elige una secuencia breve de yoga, conectando respiración y movimiento.',fuerza:'Realiza movimientos básicos con tu propio peso, descansando cuando lo necesites.'};title='Tu propuesta de movimiento';body='<p>Dispones de '+get('move-time')+' minutos y tu energía es '+get('move-energy')+'.</p><p>'+suggestions[t]+'</p><p>Adapta la intensidad a cómo te sientes y detente si aparece dolor o malestar.</p>';}
+  if(selectedTool==='construye-plato'){title='Mi combinación';body='<p><b>Verduras:</b> '+esc(get('plate-veg'))+'</p><p><b>Proteína:</b> '+esc(get('plate-protein'))+'</p><p><b>Carbohidrato:</b> '+esc(get('plate-carb'))+'</p><p><b>Grasa o complemento:</b> '+esc(get('plate-fat'))+'</p><p><b>Extra opcional:</b> '+esc(get('plate-extra')||'Ninguno')+'</p>'}
+  if(selectedTool==='encuentra-movimiento'){const t=get('move-type'),suggestions={suave:'Haz movilidad articular y estiramientos cómodos, sin forzar el rango de movimiento.',caminar:'Sal a caminar a un ritmo que te permita conversar y disfrutar el entorno.',correr:'Si ya corres habitualmente, elige un trote cómodo y ajusta la duración a tu condición actual.',yoga:'Elige una secuencia de yoga que corresponda a tu energía y experiencia.',fuerza:'Realiza ejercicios de fuerza con una carga adecuada y descansos suficientes.',funcional:'Busca una clase funcional que permita adaptar los ejercicios y la intensidad a tu nivel.',baile:'Elige una clase de baile que disfrutes; puedes regular la intensidad siguiendo tu propio ritmo.',bici:'Haz bicicleta o spinning a una intensidad que puedas sostener cómodamente.',pilates:'Prueba una clase de pilates enfocada en control, respiración y estabilidad.',natacion:'Nada a un ritmo cómodo, haciendo pausas cuando las necesites.',deporte:'Dedica el tiempo a practicar el deporte que disfrutas, adaptando el esfuerzo a tu condición.'};title='Tu propuesta de movimiento';body='<p>Dispones de '+get('move-time')+' minutos y tu energía es '+get('move-energy')+'.</p><p><b>Actividad:</b> '+esc(document.getElementById('move-type')?.selectedOptions?.[0]?.textContent||'')+'</p><p>'+suggestions[t]+'</p><p>Adapta la intensidad a cómo te sientes y detente si aparece dolor o malestar.</p>';}
   if(selectedTool==='pausa-consciente'){title='Mi pausa';body='<p>Hoy necesito: <b>'+esc(get('pause-word')||'darme un momento')+'</b>.</p><p>Regresa a esta sensación cuando necesites hacer una pausa.</p>';}
   if(selectedTool==='plan-dias'){title='Mi plan para esos días';body=[['Cuando…',get('plan-situation')],['Necesito…',get('plan-need')],['Mi acción mínima…',get('plan-min')],['Puedo recurrir a…',get('plan-support')]].filter(x=>x[1]).map(x=>'<p><b>'+x[0]+'</b> '+esc(x[1])+'</p>').join('');}
   const box=$('tool-result');if(box){box.innerHTML='<b>'+title+'</b>'+(body||'<p>Completa al menos un campo para crear tu recurso.</p>');box.classList.remove('hidden');}
@@ -675,9 +786,9 @@ function buildToolResult(){
 function vDia(){
   if (today < 1 && !PREV) return '<div class="card"><h2 style="margin-top:0">Tu diario comienza el 4 de enero</h2><p>Tu primera reflexión estará disponible cuando comience el reto. Mientras tanto, puedes completar tu evaluación inicial desde Hoy.</p><button data-go="hoy">Volver a Hoy</button></div>';
   const j = jr[sel] || {}, ro = !access || today >= 22;
-  const box = m => { const p=prompts.find(x=>x.day===sel && x.moment===m); if(!p) return ''; return `<div class="card"><div class="muted">Día ${sel}: ${m==='morning'?'mañana':'noche'}</div><h3>${esc(p.title)}</h3><p style="font-size:17px;margin:6px 0 10px">${esc(p.prompt)}</p><textarea id="t-${m}" rows="6" ${ro?'disabled':''} placeholder="Escribe aquí. Tus respuestas no son visibles para otras participantes.">${esc(j[m]||'')}</textarea>${ro ? '<p class="muted">Solo consulta: el periodo para responder terminó.</p>' : `<button data-sj="${m}">Guardar</button>`}</div>`; };
+  const box = m => { const p=prompts.find(x=>x.day===sel && x.moment===m); if(!p) return ''; return `<div class="card"><div class="muted">Día ${sel}: ${m==='morning'?'mañana':'noche'}</div><h3>${esc(p.title)}</h3><div class="journal-prompt">${fmt(p.prompt)}</div><textarea id="t-${m}" rows="6" ${ro?'disabled':''} placeholder="Escribe aquí. Tus respuestas no son visibles para otras participantes.">${esc(j[m]||'')}</textarea>${ro ? '<p class="muted">Solo consulta: el periodo para responder terminó.</p>' : `<button data-sj="${m}">Guardar</button>`}</div>`; };
   const special=prompts.find(x=>x.day===sel && x.moment==='special');
-  const extra=special?`<div class="card"><div class="muted">Día ${sel}: actividad especial</div><h3>${esc(special.title)}</h3><p>${esc(special.prompt)}</p><textarea id="t-special" rows="8" ${ro?'disabled':''} placeholder="Escribe aquí.">${esc(j.special||'')}</textarea>${ro?'<p class="muted">Solo consulta: el periodo para responder terminó.</p>':'<button data-sj="special">Guardar actividad</button>'}</div>`:'';
+  const extra=special?`<div class="card special-journal"><div class="muted">Día ${sel}: actividad especial</div><h3>${esc(special.title)}</h3><div class="special-prompt">${fmt(special.prompt)}</div><textarea id="t-special" rows="8" ${ro?'disabled':''} placeholder="Escribe aquí.">${esc(j.special||'')}</textarea>${ro?'<p class="muted">Solo consulta: el periodo para responder terminó.</p>':'<button data-sj="special">Guardar actividad</button>'}</div>`:'';
   return box('morning') + box('night') + extra;
 }
 const ring = (on, t) => `<div class="rg ${on?'on':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25"/></svg><span>${t}${on?' ✓':''}</span></div>`;
@@ -761,6 +872,7 @@ function vProg(){
  const waterMax=Math.max(1,...waters),waterBars=week.length?week.map((n,i)=>{const v=waters[i]||0;return '<div class="water-column"><span class="water-value">'+(v?fmt(v):'')+'</span><div class="water-track"><div class="water-fill" style="height:'+(v?Math.max(3,v/waterMax*100):0)+'%"></div></div><span class="chart-bar-label">'+n+'</span></div>';}).join(''):'<p class="muted">Tu registro de hidratación aparecerá aquí cuando comience el reto.</p>';
  const spark=(key)=>{const vals=week.map(n=>Number(hb[n]?.[key])||0),valid=vals.filter(v=>v>0);if(!valid.length)return '<div class="trendnote">Aún no hay registros suficientes para mostrar esta tendencia.</div>';const points=vals.map((v,i)=>{const x=4+(i*212/Math.max(1,vals.length-1)),y=v?52-(v/10*44):56;return x.toFixed(1)+','+y.toFixed(1)}).join(' ');const avg=(sum(valid)/valid.length).toFixed(1);return '<svg class="spark" viewBox="0 0 220 58" preserveAspectRatio="none" role="img" aria-label="Tendencia de los últimos días"><path class="base" d="M2 54H218"/><polyline points="'+points+'" fill="none" stroke="#87917b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="trendnote">Promedio de los días registrados: '+avg+' / 10</div>';};
  const trends=[['Energía','energy'],['Estado de ánimo','mood'],['Estrés','stress']];
+ const jokerDays=Object.keys(hb).filter(n=>hb[n]?.joker).map(Number).sort((a,b)=>a-b), minimumDays=Object.keys(hb).filter(n=>hb[n]?.minimum).map(Number).sort((a,b)=>a-b);
  const badges=[['✧','Primer paso','Primer registro',activeDays>=1],['⌁','Constancia','5 días registrados',activeDays>=5],['◇','Mi compromiso','15 días registrados',activeDays>=15]];
  const habitRows=[['Movimiento','strength'],['Alimentación','base_plate'],['Afirmaciones','affirmations'],['Meditación','meditation']];
  const habitSummary=habitRows.map(([label,key])=>{const count=Object.values(hb).filter(x=>x[key]).length;return '<div class="rowline"><div><b>'+label+'</b><div class="small">Días con registro</div></div><span class="pill">'+count+' días</span></div>';}).join('')+'<div class="rowline"><div><b>Diario</b><div class="small">Días con reflexión guardada</div></div><span class="pill warm">'+Object.values(jr).filter(x=>Object.values(x||{}).some(v=>String(v||'').trim())).length+' días</span></div>';
@@ -771,7 +883,7 @@ function vProg(){
  '<div class="sectionhead"><h2>Hábitos e hidratación</h2><p>Consulta tus registros de los últimos '+week.length+' días.</p></div><div class="charts"><section class="card"><h3 class="charttitle">Constancia en tus hábitos</h3><p class="chartsub">Cantidad de hábitos registrados cada día</p><div class="week-bars">'+bars+'</div><div class="chartfoot"><span><b>'+habitCount+' registros</b> en el periodo</span><span>De '+possible+' posibles</span></div></section><section class="card"><h3 class="charttitle">Agua simple</h3><p class="chartsub">Mililitros registrados por día</p><div class="water-chart">'+waterBars+'</div><div class="chartfoot"><span>Promedio: <b>'+fmt(waterAvg)+' ml</b></span><span>Solo días registrados</span></div></section></div>'+
  '<div class="sectionhead"><h2>Cómo te has sentido</h2><p>Tendencias personales, no calificaciones.</p></div><div class="trend-stack">'+trends.map(([label,key])=>'<section class="card trendcard"><h3>'+label+'</h3><p class="chartsub">Tu registro diario · escala de 1 a 10</p>'+spark(key)+'</section>').join('')+'</div>'+
  '<div class="lower"><section class="card"><div class="sectionhead" style="margin:0 0 5px"><h2 style="font-size:23px">Lo que has registrado</h2></div>'+habitSummary+'</section><section class="card"><div class="sectionhead" style="margin:0 0 5px"><h2 style="font-size:23px">Insignias</h2></div><p class="small">Pequeños reconocimientos por las acciones que has realizado.</p><div class="badges">'+badges.map(x=>'<div class="badgecard '+(x[3]?'':'locked')+'"><div class="badgeicon">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+(x[3]?'Conseguida':x[2])+'</span></div>').join('')+'</div></section></div>'+
- '<div class="note">Tu progreso te ayuda a reconocer patrones y avances; no es una calificación. Los gráficos muestran únicamente los registros que has guardado.</div>';
+ '<section class="card progress-section joker-summary"><h2>Cuando un día cuesta</h2><p class="muted">También forman parte del proceso los días en los que elegiste una versión mínima o utilizaste un comodín.</p><div class="metric-grid"><div class="metric"><div class="label">Días Hoy me costó</div><div class="value">'+minimumDays.length+'</div><div class="detail">'+(minimumDays.length?minimumDays.map(n=>'Día '+n).join(' · '):'Aún no has usado esta opción')+'</div></div><div class="metric"><div class="label">Comodines utilizados</div><div class="value">'+jokerDays.length+'</div><div class="detail">'+(jokerDays.length?jokerDays.map(n=>'Día '+n).join(' · '):'Aún no has utilizado comodines')+'</div></div></div></section><div class="note">Tu progreso te ayuda a reconocer patrones y avances; no es una calificación. Los gráficos muestran únicamente los registros que has guardado.</div>';
 }
 async function saveRow(p){
   const before = hb[sel], wasDone = done(before), wasWeek = actDays(wk(sel));
@@ -791,7 +903,7 @@ async function saveJ(m){
 }
 
 function drawDays(){
-  $('days').classList.toggle('hidden', ['box','mov','guias','afirmaciones','meditaciones','assess','prog'].includes(tab) || (tab==='hoy' && (today<1 || today>=22)));
+  $('days').classList.toggle('hidden', ['box','mov','afirmaciones','meditaciones','assess','prog'].includes(tab) || (tab==='hoy' && !PREV && (today<1 || today>=22)));
   const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
   $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
     return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
@@ -800,9 +912,9 @@ function drawDays(){
 function draw(){
   $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab || (tab==='assess' && b.dataset.t==='hoy')));
   drawDays();
-  $('v').innerHTML = (PREV ? '<div class="card"><b>Vista previa de administradora</b><br><span class="muted">Ves los 21 días y todo el contenido desbloqueado. Las participantes lo verán semana por semana.</span></div>' : '')
+  $('v').innerHTML = (isAdmin ? '<div class="admin-preview-bar"><span><b>Vista administradora</b> · '+(PREV?'Contenido completo desbloqueado':'Vista de participante')+'</span>'+(PREV?'<nav><a href="?preview=1&day=0">Día 0 · Bienvenida</a><a href="?preview=1&day=1">Día 1</a><a href="?preview=1&day=21">Día 21</a><a href="?preview=1&day=22">Día 22 · Cierre</a><a href="./">Salir</a></nav>':'<a href="?preview=1">Ver todo el reto</a>')+'</div>' : '')
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
-    + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, mov:vMov, guias:vGuias, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
+    + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
   if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
@@ -810,6 +922,10 @@ function draw(){
   document.querySelectorAll('[data-open-tool]').forEach(b=>b.onclick=()=>{selectedTool=b.dataset.openTool;boxView='tool';draw();});
   document.querySelectorAll('[data-box-back]').forEach(b=>b.onclick=()=>{boxView='library';selectedGuide='';selectedTool='';draw();});
   if($('tool-build'))$('tool-build').onclick=buildToolResult;
+  document.querySelectorAll('[data-library-tab]').forEach(b=>b.onclick=()=>{libraryTab=b.dataset.libraryTab;boxView='library';draw();});
+  document.querySelectorAll('[data-affirm-week]').forEach(b=>b.onclick=()=>{affirmWeekSel=Number(b.dataset.affirmWeek);selectedAffirmation=AF[affirmWeekSel][0];draw();});
+  document.querySelectorAll('[data-affirm-choice]').forEach(b=>b.onchange=()=>{selectedAffirmation=b.dataset.affirmChoice;draw();});
+  document.querySelectorAll('[data-med-week]').forEach(b=>b.onclick=()=>{medWeekSel=Number(b.dataset.medWeek);draw();});
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
   if ($('mn')) $('mn').onclick = async () => { const r = hb[sel] || {}; if (await saveRow({minimum: !r.minimum})) { tab = 'hoy'; draw(); } };
@@ -842,7 +958,7 @@ async function run(){
   if (pr.error) return say('No se pudieron cargar las preguntas: '+pr.error.message);
   if (jo.error) return say('No se pudo cargar el diario: '+jo.error.message);
   if (wa.error) return say('No se pudieron cargar las evaluaciones: '+wa.error.message);
-  const isAdmin = !!adm.data;
+  isAdmin = !!adm.data;
   const granted = !!en.data && en.data.status === 'active' && Date.parse(en.data.granted_at) <= Date.now();
   enrolled = granted;
   const localDate = new Date().toLocaleDateString('en-CA',{timeZone:TZ});
@@ -851,7 +967,7 @@ async function run(){
   (jo.data||[]).forEach(r => (jr[r.day] = jr[r.day] || {})[r.moment] = r.answer);
   (hl.data||[]).forEach(r => hb[r.day] = r);
   PREV = isAdmin && new URLSearchParams(location.search).get('preview')==='1';
-  today = PREV ? 21 : dayNum(); sel = PREV ? 1 : (today < 1 ? 1 : Math.min(today, 21));
+  today = PREV ? (new URLSearchParams(location.search).has('day') ? Number(new URLSearchParams(location.search).get('day')) : 1) : dayNum(); sel = PREV ? (today>=22?21:Math.max(1,today)) : (today < 1 ? 1 : Math.min(today, 21));
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
   $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
