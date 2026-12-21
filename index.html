@@ -547,7 +547,7 @@ function vWelcome(){
   const saved = jr[0]?.special || '';
   const sections = [
     ['Tu objetivo y plan de alimentación en app AVENA', 'Al comenzar, podrás elegir el objetivo que mejor representa lo que buscas en esta etapa. A partir de él, tendrás acceso a tu plan de alimentación y recomendaciones para acompañar tu proceso en la app de AVENA.\n\n'],
-    ['Tu seguimiento diario', 'Este será tu espacio para registrar cómo vas cada día. Encontrarás una lista de hábitos para marcar, como movimiento, alimentación, afirmaciones, meditación, tu pequeño momento para ti y el mini reto semanal.\n\nTambién podrás registrar tus horas de sueño, nivel de energía y estado de ánimo. No se trata de evaluarte ni de obtener una calificación, sino de observar cómo te sientes y reconocer tus avances.\n\nTendrás también tres comodines para esos días en los que la vida se complica y no puedas completar tu registro. ¡Úsalos sin culpa!'],
+    ['Tu seguimiento diario', 'Este será tu espacio para registrar cómo vas cada día. Encontrarás una lista de hábitos para marcar, como movimiento, alimentación, afirmaciones, meditación, tu pequeño momento para ti y el mini reto semanal.\n\nTambién podrás registrar tus horas de sueño, nivel de energía y estado de ánimo. No se trata de evaluarte ni de obtener una calificación, sino de observar cómo te sientes y reconocer tus avances.\n\nTendrás también dos comodines para esos días en los que la vida se complica y no puedas completar tu registro. ¡Úsalos sin culpa!'],
     ['Mini retos semanales', 'Cada semana podrás elegir un hábito concreto para practicar durante siete días. La idea es enfocarte en un pequeño cambio a la vez, ponerlo en práctica y descubrir cómo se integra en tu rutina.\n\nNo necesitas elegir el más difícil, sino aquel que realmente te gustaría trabajar.'],
     ['Movimiento', 'Encontrarás propuestas para acompañar tu actividad física, incluyendo sesiones de fuerza y yoga. Puedes realizarlas a tu ritmo o complementarlas con la actividad que ya acostumbras hacer.\n\nLo importante es encontrar formas de moverte que disfrutes y que puedas mantener.'],
     ['Afirmaciones', 'Cada semana tendrás una afirmación que te acompañará durante esta etapa. Escucha el audio y regresa a ella cada día. Permítete conectar con su mensaje y con la intención que hay detrás de sus palabras.'],
@@ -668,12 +668,16 @@ function vHoy(){
 }
 function vMin(){
   const r = hb[sel] || {}, w = wk(sel), used = Object.keys(hb).filter(n => wk(+n)===w && hb[n].minimum).length;
-  const blocked = !access || (used >= 2 && !r.minimum);
+  const resourceDays = Object.keys(hb).filter(n=>hb[n]?.minimum||hb[n]?.joker).map(Number);
+  const adjacent = resourceDays.some(n=>Math.abs(n-sel)===1);
+  const occupied = !!(r.minimum||r.joker);
+  const blocked = !access || !!r.minimum || !!r.joker || used>=1 || adjacent;
+  const reason = r.minimum ? 'Ya utilizaste “Hoy me costó” este día. El registro queda consumido.' : r.joker ? 'Ya utilizaste un comodín este día.' : used>=1 ? 'Ya utilizaste tu único “Hoy me costó” de esta semana.' : adjacent ? 'No se puede usar en días consecutivos con otro recurso. Deja un día completo entre usos.' : '';
   return `<div class="card"><h3>Hoy me costó</h3><p>Hay días que cuestan, y está bien. Elige una tarjeta y hazla completa, con cronómetro y sin negociar.</p>
-   <p class="muted">El modo mínimo se puede usar 2 veces por semana. Esta semana llevas ${used}. Cuenta para tu racha, pero no llena tus anillos. Al día siguiente vuelves al plan completo.</p>
+   <p class="muted">Puedes usarlo una vez por semana (3 veces como máximo durante el reto). Cuenta para tu racha, pero no llena tus anillos. Una vez utilizado, no se puede deshacer ni recuperar.</p>
    <ol>${MIN.map(m => `<li>${m}</li>`).join('')}</ol>
-   <button id="mn" ${blocked?'disabled':''}>${r.minimum ? 'Quitar el modo mínimo de hoy' : 'Hice mi tarjeta completa'}</button>
-   ${blocked && !r.minimum && access ? '<p class="muted">Ya usaste tus 2 días mínimos de esta semana. Haz tu plan completo o usa un comodín.</p>' : ''}</div>
+   <button id="mn" ${blocked?'disabled':''}>Hice mi tarjeta completa</button>
+   ${reason?'<p class="muted">'+reason+'</p>':''}</div>
    <button class="alt" data-go="hoy">Volver a Hoy</button>`;
 }
 function vMov(){
@@ -887,6 +891,31 @@ function vProg(){
 }
 async function saveRow(p){
   const before = hb[sel], wasDone = done(before), wasWeek = actDays(wk(sel));
+  const addingMinimum = p.minimum === true && !before?.minimum;
+  const addingJoker = p.joker === true && !before?.joker;
+  const minimumDays = Object.keys(hb).filter(n=>hb[n]?.minimum).map(Number);
+  const jokerDays = Object.keys(hb).filter(n=>hb[n]?.joker).map(Number);
+  const resourceDays = [...minimumDays,...jokerDays];
+  if ((addingMinimum || addingJoker) && (before?.minimum || before?.joker)) {
+    say('Este día ya tiene un recurso registrado. No se puede combinar ni cambiar.');
+    return false;
+  }
+  if ((addingMinimum || addingJoker) && resourceDays.some(n=>Math.abs(n-sel)===1)) {
+    say('No puedes usar “Hoy me costó” y un comodín en días consecutivos. Deja al menos un día completo entre ellos.');
+    return false;
+  }
+  if (addingMinimum && minimumDays.filter(n=>wk(n)===wk(sel)).length>=1) {
+    say('Ya utilizaste tu “Hoy me costó” de esta semana.');
+    return false;
+  }
+  if (addingJoker && jokerDays.length>=2) {
+    say('Ya utilizaste tus 2 comodines del reto.');
+    return false;
+  }
+  if ((before?.minimum && p.minimum===false) || (before?.joker && p.joker===false)) {
+    say('Una vez utilizado, este recurso queda consumido y no se puede recuperar.');
+    return false;
+  }
   const r = {...(before||{}), ...p, user_id:user.id, program_id:PID, day:sel, updated_at:new Date().toISOString()};
   const {error} = await sb.from('habit_logs').upsert(r, {onConflict:'user_id,program_id,day'});
   if (error) { say('No se pudo guardar: ' + error.message); return false; }
@@ -928,7 +957,7 @@ function draw(){
   document.querySelectorAll('[data-med-week]').forEach(b=>b.onclick=()=>{medWeekSel=Number(b.dataset.medWeek);draw();});
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
-  if ($('mn')) $('mn').onclick = async () => { const r = hb[sel] || {}; if (await saveRow({minimum: !r.minimum})) { tab = 'hoy'; draw(); } };
+  if ($('mn')) $('mn').onclick = async () => { if (await saveRow({minimum: true})) { tab = 'hoy'; draw(); } };
   if ($('jk')) $('jk').onclick = () => saveRow({joker: !(hb[sel]||{}).joker});
   document.querySelectorAll('[data-energy]').forEach(b=>b.onclick=()=>{const select=$('en');if(!select)return;select.value=b.dataset.energy;document.querySelectorAll('[data-energy]').forEach(x=>x.classList.toggle('selected',x===b));});
   document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{const select=$('mo');if(!select)return;select.value=b.dataset.mood;document.querySelectorAll('[data-mood]').forEach(x=>x.classList.toggle('selected',x===b));});
