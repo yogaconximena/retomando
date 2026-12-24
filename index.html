@@ -759,13 +759,16 @@ function vAlimentacion(){
  const renderMenuItem=item=>{
   const code=item[0],label=mealLabels[code.split('-')[0]]||'Comida',recipe=recipeData[code];
   if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b></div>';
-  const ingredients=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0])).map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
+  const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
+  const ingredients=sourceRows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
+  const incomplete=sourceRows.filter(row=>/\\bde$/.test(String(row[levelIndex]||''))).map(row=>row[0]);
+  const incompleteNote=incomplete.length?'<p class="muted">La guía no completa la unidad de: '+esc(incomplete.join(', '))+'. No añadimos una cantidad por suposición.</p>':'';
   let noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\s*/i,'');
   if(nutritionAssignment.goal==='be'&&code==='D-4'&&!/fresas/i.test(noteText))noteText+=' fresas.';
   if(nutritionAssignment.goal==='ae'&&code==='D-5')noteText+='; chorrito de leche; topping: 1 cda de yogurt griego o natural sin azúcar mezclado con 1 cda de crema de cacahuate.';
   const noAmount=noteText?'<p class="muted"><b>Sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
   const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
-  return '<details class="nutrition-recipe"><summary><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b><small>Ver ingredientes y preparación</small></summary><div class="nutrition-recipe-body"><p><b>Ingredientes</b></p><ul>'+ingredients+'</ul>'+noAmount+'<p><b>Preparación</b></p>'+fmt(steps)+'</div></details>';
+  return '<details class="nutrition-recipe"><summary><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b><small>Ver ingredientes y preparación</small></summary><div class="nutrition-recipe-body"><p><b>Ingredientes</b></p><ul>'+ingredients+'</ul>'+incompleteNote+noAmount+'<p><b>Preparación</b></p>'+fmt(steps)+'</div></details>';
  };
  const menuCard=menuDays?'<section class="card"><h2>Tu menú · Semana 1</h2><p class="muted">Las cantidades se muestran de acuerdo con el plan que te fue asignado.</p>'+menuDays.map((day,i)=>'<details class="nutrition-day" '+(i===0?'open':'')+'><summary>'+dayNames[i]+'</summary>'+day.map(renderMenuItem).join('')+'</details>').join('')+'</section>':''; 
  const shoppingData=assigned?(nutritionAssignment.goal==='be'?nutritionShoppingBe:nutritionAssignment.goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
