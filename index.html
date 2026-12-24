@@ -816,12 +816,16 @@ function vAlimentacion(){
   const photoSets={ae:{desayuno:'mi-plato-base.webp',colacion:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion.webp',cena:'extra-alimentacion-2.webp'},be:{desayuno:'extra-alimentacion-2.webp',colacion:'mi-plato-base.webp',comida:'extra-alimentacion-3.webp',cena:'extra-alimentacion.webp'},cc:{desayuno:'extra-alimentacion-3.webp',colacion:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion-2.webp',cena:'mi-plato-base.webp'}};
   const photoHtml='<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
   if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="muted">Consulta la receta en tu guía semanal.</span></div></article>';
-  const ingredients=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
-  const ingredientHtml=ingredients.map(row=>{
+  const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
+  const ingredientHtml=sourceRows.map(row=>{
    const name=goal==='be'&&code==='D-4'&&/^Pechuga de pavo horneada$/i.test(row[0])?'Pechuga de pavo rostizada':row[0];
    return '<div class="recipe-ingredient"><span>'+esc(name)+'</span><b>'+esc(row[levelIndex]||'—')+'</b></div>';
   }).join('');
-  const noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\s*/i,'');
+  const incomplete=sourceRows.filter(row=>/\bde$/.test(String(row[levelIndex]||''))).map(row=>row[0]);
+  const incompleteNote=incomplete.length?'<p class="recipe-note">La guía no completa la unidad de: '+esc(incomplete.join(', '))+'. No añadimos una cantidad por suposición.</p>':'';
+  let noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\s*/i,'');
+  if(goal==='be'&&code==='D-4'&&!/fresas/i.test(noteText))noteText+=' fresas.';
+  if(goal==='ae'&&code==='D-5')noteText+='; chorrito de leche; topping: 1 cda de yogurt griego o natural sin azúcar mezclado con 1 cda de crema de cacahuate.';
   const noAmount=noteText?'<p class="recipe-note"><b>Ingredientes sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
   const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
   const turkeyNote=goal==='be'&&code==='D-4'?'<p class="recipe-note">Utiliza pechuga de pavo rostizada. Porción de la guía: 2 rebanadas delgadas en los niveles de 1,400 y 1,600; 3 en 1,800 y 2,000.</p>':'';
