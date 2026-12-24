@@ -705,6 +705,9 @@ function calcNutrition(x){
  if(x.pregnancy==='yes'||x.lactation==='yes'||x.condition==='yes'||x.ed_history==='yes')return {status:'pending_review',reason:'Requiere valoración profesional antes de asignar un plan.'};
  const bmr=10*weight+6.25*height-5*age+(x.equation_sex==='male'?5:-161),tdee=bmr*activity,deficit=x.goal==='cc'?12:0,target=tdee*(1-deficit/100),levels=[1400,1600,1800,2000],chosen=levels.reduce((p,n)=>Math.abs(n-target)<Math.abs(p-target)?n:p);
  if(target<1350||target>2050)return {status:'needs_new_plan',reason:'El requerimiento estimado queda fuera de los planes disponibles.',bmr,tdee,target,deficit};
+ const actualDeficit=(tdee-chosen)/tdee*100;
+ if(x.goal==='cc'&&(actualDeficit<10||actualDeficit>15))return {status:'needs_new_plan',reason:'Los niveles disponibles no permiten mantener el déficit moderado previsto.',bmr,tdee,target,deficit,chosen};
+ if(x.goal!=='cc'&&Math.abs(chosen-tdee)/tdee>.07)return {status:'needs_new_plan',reason:'Los niveles disponibles no se aproximan suficientemente al mantenimiento.',bmr,tdee,target,deficit,chosen};
  return {status:'pending_review',reason:'Cálculo preliminar listo; requiere validación profesional antes de liberar el menú.',bmr,tdee,target,deficit,chosen};
 }
 function vAlimentacion(){
