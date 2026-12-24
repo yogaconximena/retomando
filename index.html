@@ -806,7 +806,9 @@ function vAlimentacion(){
  const menuDays=assigned?nutritionMenus?.plans?.[goal]?.[kcal]?.days:null;
  const dayNames=nutritionMenus?.weekdays||['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
  const recipeData=assigned?nutritionRecipes?.[goal]?.recipes||{}:{};
- const mealCols=[['D','Desayuno'],['C1','Colación 1'],['M','Comida'],['C2','Colación 2'],['N','Cena']];
+ const allMealCols=[['D','Desayuno'],['C1','Colación 1'],['M','Comida'],['C2','Colación 2'],['N','Cena']];
+ const presentMeals=new Set((menuDays||[]).flatMap(day=>day.map(item=>item[0].split('-')[0])));
+ const mealCols=allMealCols.filter(m=>presentMeals.has(m[0]));
  const renderMeal=item=>{
   if(!item)return '<div class="nutrition-empty-meal">—</div>';
   const code=item[0],recipe=recipeData[code]||null;
