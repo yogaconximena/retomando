@@ -337,7 +337,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .nutrition-safety label{font-weight:500}
 .nutrition-review{border-top:1px solid var(--line);padding:14px 0}
 @media(max-width:600px){.nutrition-fields{grid-template-columns:1fr}}
-</style>
+ .nutrition-equivalence-wrap{overflow-x:auto;margin-top:12px}.nutrition-equivalence{width:100%;border-collapse:collapse;font-size:13px}.nutrition-equivalence th,.nutrition-equivalence td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.nutrition-equivalence th:first-child{text-align:left}.nutrition-equivalence thead th{color:var(--brown);font-weight:600}.nutrition-equivalence td{font-variant-numeric:tabular-nums}</style>
 </head>
 <body>
 <main>
@@ -463,7 +463,7 @@ const TOOL_DEFS = [
 ];
 let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[];
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null;
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -714,10 +714,14 @@ function vAlimentacion(){
  const x=nutritionIntake||{},g=x.goal||nutritionGoal;
  const goals=NUTRITION_GOALS.map(o=>'<option value="'+o.id+'" '+(g===o.id?'selected':'')+'>'+o.name+'</option>').join('');
  const assigned=nutritionAssignment?.status==='assigned';
+ const kcal=String(nutritionAssignment?.energy_target_kcal||'');
+ const eq=assigned&&nutritionEquivalences?.[nutritionAssignment.goal]?.[kcal]?.equivalents;
+ const mealNames={desayuno:'Desayuno',colacion1:'Colación 1',comida:'Comida',colacion2:'Colación 2',cena:'Cena'};
+ const eqCard=eq?'<section class="card"><h2>Tus equivalentes diarios</h2><p class="muted">Distribución de equivalentes de tu plan asignado. Consulta las porciones de cada alimento en el recetario.</p><div class="nutrition-equivalence-wrap"><table class="nutrition-equivalence"><thead><tr><th>Grupo</th>'+Object.keys(eq[Object.keys(eq)[0]]).map(k=>'<th>'+mealNames[k]+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+Object.entries(eq).map(([name,vals])=>'<tr><th>'+name+'</th>'+Object.values(vals).map(v=>'<td>'+(v===0?'—':v)+'</td>').join('')+'<td><b>'+Object.values(vals).reduce((a,b)=>a+b,0)+'</b></td></tr>').join('')+'</tbody></table></div></section>':'';
  let admin='';
  if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada de administración. Los cálculos no se muestran a participantes.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
  return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+
- (assigned?'<section class="card"><div class="section-kicker">TU PLAN</div><h2>'+NUTRITION_GOALS.find(o=>o.id===nutritionAssignment.goal)?.name+'</h2><p>Tu plan está asignado. Aquí encontrarás menú, porciones, recetas y equivalencias.</p><div class="nutrition-coming">Estamos integrando el contenido de tu semana.</div></section>':'<section class="card"><h2>Tu plan de alimentación</h2><p>Completa tu valoración para que podamos revisar qué planeación corresponde a tus necesidades.</p><p class="muted">No necesitas elegir cantidades ni calcular calorías.</p>'+(nutritionAssignment?'<div class="nutrition-coming">Tu valoración está pendiente de revisión profesional.</div>':'')+'</section>')+
+ (assigned?'<section class="card"><div class="section-kicker">TU PLAN</div><h2>'+NUTRITION_GOALS.find(o=>o.id===nutritionAssignment.goal)?.name+'</h2><p>Tu plan está asignado. Aquí encontrarás menú, porciones, recetas y equivalencias.</p>'+eqCard+'<div class="nutrition-coming">El menú semanal y las recetas con cantidades están en integración.</div></section>':'<section class="card"><h2>Tu plan de alimentación</h2><p>Completa tu valoración para que podamos revisar qué planeación corresponde a tus necesidades.</p><p class="muted">No necesitas elegir cantidades ni calcular calorías.</p>'+(nutritionAssignment?'<div class="nutrition-coming">Tu valoración está pendiente de revisión profesional.</div>':'')+'</section>')+
  '<section class="card"><h2>Tu valoración nutricional</h2><p class="muted">Tus datos son privados. La estimación es orientativa y no sustituye una valoración profesional.</p><form id="nutrition-intake-form"><label>¿Qué te gustaría trabajar?<select id="ni-goal" required>'+goals+'</select></label><div class="nutrition-fields">'+
  '<label>Edad<input id="ni-age" type="number" min="18" max="100" required value="'+esc(x.age||'')+'"></label>'+
  '<label>Sexo para la ecuación<select id="ni-sex" required><option value="">Selecciona</option><option value="female" '+(x.equation_sex==='female'?'selected':'')+'>Mujer</option><option value="male" '+(x.equation_sex==='male'?'selected':'')+'>Hombre</option></select></label>'+
@@ -749,6 +753,7 @@ async function saveNutritionAssignment(id,goal){
  if(error)return say(error.message);say('Plan asignado.');await loadNutritionData();draw();
 }
 async function loadNutritionData(){
+ if(!nutritionEquivalences){try{const nr=await fetch('data/nutrition-week1-equivalents.json');if(nr.ok)nutritionEquivalences=await nr.json();}catch(e){console.warn('No se pudieron cargar equivalencias',e);}}
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
  nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
  if(isAdmin){const all=await sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID);if(!all.error)adminNutritionRows=all.data||[];}
