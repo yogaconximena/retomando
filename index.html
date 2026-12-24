@@ -761,7 +761,7 @@ function vAlimentacion(){
   if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b></div>';
   const ingredients=(recipe.ingredients||[]).map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
   const noAmount=recipe.no_amount?'<p class="muted"><b>Sin cantidad especificada en la guía:</b> '+esc(recipe.no_amount)+'</p>':'';
-  const steps=String(recipe.preparation||'').replace(/\\s+(?=\\d+\\.\\s)/g,'\n');
+  const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
   return '<details class="nutrition-recipe"><summary><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b><small>Ver ingredientes y preparación</small></summary><div class="nutrition-recipe-body"><p><b>Ingredientes</b></p><ul>'+ingredients+'</ul>'+noAmount+'<p><b>Preparación</b></p>'+fmt(steps)+'</div></details>';
  };
  const menuCard=menuDays?'<section class="card"><h2>Tu menú · Semana 1</h2><p class="muted">Las cantidades se muestran de acuerdo con el plan que te fue asignado.</p>'+menuDays.map((day,i)=>'<details class="nutrition-day" '+(i===0?'open':'')+'><summary>'+dayNames[i]+'</summary>'+day.map(renderMenuItem).join('')+'</details>').join('')+'</section>':''; 
