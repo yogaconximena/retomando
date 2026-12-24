@@ -612,7 +612,8 @@ function vHoyRedesigned(){
   const ph=[0,1,2].map(k=>AF[w][(i*3+k)%AF[w].length]);
   const mover=FUERZA[d]+(sel===1?' y test de fuerza':sel===19?' y retest de fuerza':'');
   const shortcuts=[
-    ['alimentacion','Alimentación','Tu plan y recetas','<path d="M4 3v7m4-7v7M6 3v18M17 3c-2 3-2 7 0 9h3V3M18.5 12v9"/>'],\n    ['guias','Guías','Ideas prácticas','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 6h13M8 8h8M8 12h7"/>'],
+    ['alimentacion','Alimentación','Tu plan y recetas','<path d="M4 3v7m4-7v7M6 3v18M17 3c-2 3-2 7 0 9h3V3M18.5 12v9"/>'],
+    ['guias','Guías','Ideas prácticas','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 6h13M8 8h8M8 12h7"/>'],
     ['mov','Movimiento','Fuerza y yoga','<circle cx="12" cy="4" r="2"/><path d="m9 22 2-7-4-3 3-5 4 3 3 1m-5 4 5 2 2 4"/>'],
     ['afirmaciones','Afirmaciones','Una frase para hoy','<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>'],
     ['meditaciones','Meditaciones','Pausa y descanso','<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>']
@@ -1123,7 +1124,8 @@ function draw(){
   document.querySelectorAll('[data-affirm-week]').forEach(b=>b.onclick=()=>{affirmWeekSel=Number(b.dataset.affirmWeek);selectedAffirmation=AF[affirmWeekSel][0];draw();});
   document.querySelectorAll('[data-affirm-choice]').forEach(b=>b.onchange=()=>{selectedAffirmation=b.dataset.affirmChoice;draw();});
   document.querySelectorAll('[data-med-week]').forEach(b=>b.onclick=()=>{medWeekSel=Number(b.dataset.medWeek);draw();});
-  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });\n  document.querySelectorAll('[data-nutrition-goal]').forEach(b=>b.onclick=()=>{nutritionGoal=b.dataset.nutritionGoal;draw();});
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
+  document.querySelectorAll('[data-nutrition-goal]').forEach(b=>b.onclick=()=>{nutritionGoal=b.dataset.nutritionGoal;draw();});
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
   if ($('mn')) $('mn').onclick = async () => { if (await saveRow({minimum: true})) { tab = 'hoy'; draw(); } };
   if ($('jk')) $('jk').onclick = async () => { if (await saveRow({joker:true})) draw(); };
