@@ -502,7 +502,7 @@ const TOOL_DEFS = [
 ];
 let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null, nutritionMenus=null, nutritionShoppingBe=null, nutritionShoppingAe=null, nutritionShoppingCc=null, nutritionCatalog=null, nutritionGuidance=null, nutritionRecipes={};
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null, nutritionMenus=null, nutritionShoppingBe=null, nutritionShoppingAe=null, nutritionShoppingCc=null, nutritionCatalog=null, nutritionGuidance=null, nutritionRecipeErrors={}, nutritionRecipes={};
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -782,7 +782,7 @@ function vAlimentacion(){
    cc:{desayuno:'extra-alimentacion-3.webp',colacion1:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion-2.webp',colacion2:'mi-despensa-base.webp',cena:'mi-plato-base.webp'}
   };
   const photoHtml='<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
-  if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="muted">Consulta la receta en tu guía semanal.</span></div></article>';
+  if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="recipe-note">'+esc(nutritionRecipeErrors[goal]?'No se pudo cargar el recetario: '+nutritionRecipeErrors[goal]:'No encontramos la receta vinculada a este platillo. Requiere revisión.')+'</span></div></article>';
   const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
   const ingredientHtml=sourceRows.map(row=>{
    const name=goal==='be'&&code==='D-4'&&/^Pechuga de pavo horneada$/i.test(row[0])?'Pechuga de pavo rostizada':row[0];
@@ -821,7 +821,7 @@ function vAlimentacion(){
  const mealLabels={breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'};
  let guidance='';
  if(pdfGuidance){
-  guidance='<div class="guidance-grid">'+Object.entries(pdfGuidance.mealTimes||{}).map(([key,items])=>'<article><span>'+esc(mealLabels[key]||key)+'</span><div><b>Recomendaciones</b><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></article>').join('')+'</div><div class="nutrition-guidance-general"><h3>Recomendaciones generales</h3><ul>'+((pdfGuidance.general||[]).map(t=>'<li>'+esc(t)+'</li>').join(''))+'</ul></div>';
+  guidance='<div class="guidance-grid">'+Object.entries(pdfGuidance.mealTimes||{}).map(([key,items])=>'<article><span>'+esc(mealLabels[key]||key)+'</span><div><b>Recomendaciones</b><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></article>').join('')+'</div><div class="nutrition-guidance-general"><h3>Recomendaciones generales</h3><ul>'+((pdfGuidance.general||[]).map(t=>'<li>'+esc(String(t).replace(/^[-•]\\s*/,''))+'</li>').join(''))+'</ul></div>';
  }
  const guidanceCard=assigned?'<section class="card nutrition-guidance-card"><div class="section-kicker">PARA ACOMPAÑARTE</div><h2>Recomendaciones para tu objetivo</h2>'+guidance+'</section>':'';
  let admin='';
@@ -874,7 +874,7 @@ async function loadNutritionData(){
      if(cream){cream[3]='1 1/2 cucharada';cream[4]='1 1/2 cucharada';}
     }
     nutritionRecipes[goal]=data;
-   }catch(e){console.warn('No se pudo cargar el recetario '+goal,e);}
+   }catch(e){nutritionRecipeErrors[goal]=e?.message||String(e);console.warn('No se pudo cargar el recetario '+goal,e);}
   }));
  }
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
