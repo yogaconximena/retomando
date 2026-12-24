@@ -455,7 +455,7 @@ const TOOL_DEFS = [
 ];
 let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='';
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[];
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -690,14 +690,57 @@ const NUTRITION_GOALS=[
  {id:'cc',name:'COMPOSICIÓN CORPORAL',desc:'Reducir grasa corporal y cuidar la masa muscular mediante alimentación y hábitos que acompañen tu actividad física.',focus:'Equilibrio energético, proteína suficiente, calidad de alimentos y conservación de masa muscular.'},
  {id:'be',name:'BIENESTAR Y ENERGÍA',desc:'Favorecer tu bienestar general, apoyar tu digestión y sentir mayor vitalidad durante el día.',focus:'Alimentos frescos y variados, fibra, hidratación, grasas saludables y moderar azúcares añadidos y sodio.'}
 ];
+function calcNutrition(x){
+ const age=+x.age, weight=+x.weight, height=+x.height, activity=+x.activity;
+ if(!age||!weight||!height||!activity||!x.equation_sex)return {status:'pending_review',reason:'Faltan datos para estimar requerimientos.'};
+ if(age<18||age>65)return {status:'pending_review',reason:'Edad fuera del rango de asignación automática.'};
+ if(x.pregnancy==='yes'||x.lactation==='yes'||x.condition==='yes'||x.ed_history==='yes')return {status:'pending_review',reason:'Requiere valoración profesional antes de asignar un plan.'};
+ const bmr=10*weight+6.25*height-5*age+(x.equation_sex==='male'?5:-161),tdee=bmr*activity,deficit=x.goal==='cc'?12:0,target=tdee*(1-deficit/100),levels=[1400,1600,1800,2000],chosen=levels.reduce((p,n)=>Math.abs(n-target)<Math.abs(p-target)?n:p);
+ if(target<1350||target>2050)return {status:'needs_new_plan',reason:'El requerimiento estimado queda fuera de los planes disponibles.',bmr,tdee,target,deficit};
+ return {status:'pending_review',reason:'Cálculo preliminar listo; requiere validación profesional antes de liberar el menú.',bmr,tdee,target,deficit,chosen};
+}
 function vAlimentacion(){
- const goal=NUTRITION_GOALS.find(x=>x.id===nutritionGoal)||NUTRITION_GOALS[0];
- return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Una guía para llevar tus hábitos a la práctica, con estructura y flexibilidad.</p>'+
- '<section class="card nutrition-intro"><div class="section-kicker">TU OBJETIVO</div><h2>'+goal.name+'</h2><p>'+goal.desc+'</p><div class="tool-result"><b>Enfoque nutricional</b><p>'+goal.focus+'</p></div><p class="muted">El objetivo y el nivel energético de tu plan deben asignarse a partir de tu valoración nutricional. No elijas un nivel calórico por tu cuenta.</p></section>'+
- '<section class="card"><div class="sectionhead"><h2>Objetivo nutricional</h2><p>Consulta los enfoques que forman parte de RETOmando.</p></div><div class="nutrition-goals">'+NUTRITION_GOALS.map(g=>'<button class="nutrition-goal '+(g.id===goal.id?'on':'')+'" data-nutrition-goal="'+g.id+'"><b>'+g.name+'</b><span>'+g.desc+'</span></button>').join('')+'</div></section>'+
- '<section class="card"><div class="sectionhead"><h2>Tu plan semanal</h2><p>Los planes de la primera semana contemplan cuatro niveles de energía: 1,400, 1,600, 1,800 y 2,000 kcal. La asignación depende de tu valoración individual.</p></div><div class="nutrition-levels"><span>1,400 kcal</span><span>1,600 kcal</span><span>1,800 kcal</span><span>2,000 kcal</span></div><p class="muted">La planeación, las porciones y equivalencias deben consultarse siempre en la columna correspondiente a tu plan asignado.</p></section>'+
- '<section class="card"><h2>Recetario y equivalencias</h2><p>Este espacio reunirá las recetas identificadas por código, sus ingredientes y preparaciones, además de las equivalencias para realizar sustituciones dentro de tu plan.</p><div class="nutrition-coming">La integración del recetario y las tablas de equivalencias continúa en preparación. No se muestran sustituciones ni porciones incompletas.</div></section>'+
- '<section class="card"><h2>Cómo usar tu plan</h2><ol><li>Identifica el objetivo nutricional asignado.</li><li>Consulta el menú de cada día y el código de cada platillo.</li><li>Utiliza las cantidades de tu nivel calórico asignado.</li><li>Al hacer cambios, conserva el grupo de equivalentes y las porciones indicadas.</li></ol></section>';
+ const x=nutritionIntake||{},g=x.goal||nutritionGoal;
+ const goals=NUTRITION_GOALS.map(o=>'<option value="'+o.id+'" '+(g===o.id?'selected':'')+'>'+o.name+'</option>').join('');
+ const assigned=nutritionAssignment?.status==='assigned';
+ let admin='';
+ if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada de administración. Los cálculos no se muestran a participantes.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
+ return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+
+ (assigned?'<section class="card"><div class="section-kicker">TU PLAN</div><h2>'+NUTRITION_GOALS.find(o=>o.id===nutritionAssignment.goal)?.name+'</h2><p>Tu plan está asignado. Aquí encontrarás menú, porciones, recetas y equivalencias.</p><div class="nutrition-coming">Estamos integrando el contenido de tu semana.</div></section>':'<section class="card"><h2>Tu plan de alimentación</h2><p>Completa tu valoración para que podamos revisar qué planeación corresponde a tus necesidades.</p><p class="muted">No necesitas elegir cantidades ni calcular calorías.</p>'+(nutritionAssignment?'<div class="nutrition-coming">Tu valoración está pendiente de revisión profesional.</div>':'')+'</section>')+
+ '<section class="card"><h2>Tu valoración nutricional</h2><p class="muted">Tus datos son privados. La estimación es orientativa y no sustituye una valoración profesional.</p><form id="nutrition-intake-form"><label>¿Qué te gustaría trabajar?<select id="ni-goal" required>'+goals+'</select></label><div class="nutrition-fields">'+
+ '<label>Edad<input id="ni-age" type="number" min="18" max="100" required value="'+esc(x.age||'')+'"></label>'+
+ '<label>Sexo para la ecuación<select id="ni-sex" required><option value="">Selecciona</option><option value="female" '+(x.equation_sex==='female'?'selected':'')+'>Mujer</option><option value="male" '+(x.equation_sex==='male'?'selected':'')+'>Hombre</option></select></label>'+
+ '<label>Peso actual (kg)<input id="ni-weight" type="number" min="30" max="300" step=".1" required value="'+esc(x.weight||'')+'"></label>'+
+ '<label>Estatura (cm)<input id="ni-height" type="number" min="120" max="220" required value="'+esc(x.height||'')+'"></label>'+
+ '<label>Actividad habitual<select id="ni-activity" required><option value="">Selecciona</option>'+[['1.2','Sedentaria'],['1.375','Ligera (1–3 días/semana)'],['1.55','Moderada (3–5 días/semana)'],['1.725','Alta (6–7 días/semana)'],['1.9','Muy alta']].map(o=>'<option value="'+o[0]+'" '+(+x.activity===+o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'+
+ '<label>Patrón de alimentación<select id="ni-pattern"><option value="omnivore">Omnívoro</option><option value="vegetarian">Vegetariano</option><option value="vegan">Vegano</option><option value="other">Otro</option></select></label></div>'+
+ '<label>Alergias o intolerancias<textarea id="ni-allergies" rows="2">'+esc(x.allergies||'')+'</textarea></label><label>Alimentos que prefieres evitar<textarea id="ni-avoid" rows="2">'+esc(x.avoid||'')+'</textarea></label>'+
+ '<div class="nutrition-safety"><b>Antes de asignar un plan</b>'+
+ '<label>¿Estás embarazada?<select id="ni-preg"><option value="no">No</option><option value="yes" '+(x.pregnancy==='yes'?'selected':'')+'>Sí</option></select></label>'+
+ '<label>¿Estás lactando?<select id="ni-lact"><option value="no">No</option><option value="yes" '+(x.lactation==='yes'?'selected':'')+'>Sí</option></select></label>'+
+ '<label>¿Tienes una condición médica que influya en tu alimentación?<select id="ni-condition"><option value="no">No</option><option value="yes" '+(x.condition==='yes'?'selected':'')+'>Sí</option></select></label>'+
+ '<label>¿Tomas medicamentos que debamos considerar?<textarea id="ni-meds" rows="2">'+esc(x.medications||'')+'</textarea></label>'+
+ '<label>¿Has tenido dificultades importantes con tu relación con la comida o un TCA?<select id="ni-ed"><option value="no">No</option><option value="yes" '+(x.ed_history==='yes'?'selected':'')+'>Sí / prefiero hablarlo en privado</option></select></label></div><button type="submit">Guardar mi valoración</button></form></section>'+admin;
+}
+async function saveNutritionIntake(ev){
+ ev.preventDefault();const val=id=>document.getElementById('ni-'+id)?.value||'',goal=val('goal');
+ const intake={goal,age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
+ const {error}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(error)return say('No se pudo guardar tu valoración: '+error.message);
+ const q=calcNutrition(intake);
+ const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(e)return say('Valoración guardada; error al crear revisión: '+e.message);
+ nutritionIntake=intake;nutritionAssignment={...q,goal};say('Valoración guardada. Tu plan queda pendiente de revisión profesional.');draw();
+}
+async function saveNutritionAssignment(id,goal){
+ const kcal=Number(document.querySelector('[data-plan-user="'+id+'"]')?.value);if(!kcal)return say('Selecciona un plan.');
+ const {error}=await sb.from('nutrition_assignments').upsert({user_id:id,program_id:PID,goal,plan_code:goal+'-'+kcal,energy_target_kcal:kcal,status:'assigned',assigned_by:user.id,assigned_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(error)return say(error.message);say('Plan asignado.');await loadNutritionData();draw();
+}
+async function loadNutritionData(){
+ const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
+ nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
+ if(isAdmin){const all=await sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID);if(!all.error)adminNutritionRows=all.data||[];}
 }
 function vMov(){
 
@@ -964,6 +1007,8 @@ function draw(){
     + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, alimentacion:vAlimentacion, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
   if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
+  const nf=$('nutrition-intake-form'); if(nf) nf.onsubmit=saveNutritionIntake;
+  document.querySelectorAll('[data-assign-user]').forEach(b=>b.onclick=()=>saveNutritionAssignment(b.dataset.assignUser,b.dataset.goal));
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
   document.querySelectorAll('[data-open-guide]').forEach(b=>b.onclick=()=>{selectedGuide=b.dataset.openGuide;boxView='guide';draw();});
   document.querySelectorAll('[data-open-tool]').forEach(b=>b.onclick=()=>{selectedTool=b.dataset.openTool;boxView='tool';draw();});
@@ -1018,7 +1063,7 @@ async function run(){
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
   $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
-  if (ok) draw();
+  if (ok) { await loadNutritionData(); draw(); }
 }
 start();
 </script>
