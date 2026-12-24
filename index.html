@@ -760,7 +760,7 @@ function vAlimentacion(){
  const renderMenuItem=item=>{
   const code=item[0],label=mealLabels[code.split('-')[0]]||'Comida',recipe=recipeData[code];
   let displayLabel=item[1];
-  if(nutritionAssignment.goal==='be'&&code==='D-4')displayLabel=displayLabel.replace(/pechuga de pavo/i,'pechuga de pavo rostizada');
+  if(nutritionAssignment.goal==='be'&&code==='D-4')displayLabel='Rollos de pechuga de pavo rostizada, rellenos de pollo y bañados en frijoles · enfrijoladas fingidas, ensalada y jugo de betabel';
   if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(displayLabel)+'</b></div>';
   const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
   const ingredients=sourceRows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
