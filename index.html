@@ -761,7 +761,7 @@ function vAlimentacion(){
   if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b></div>';
   const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
   const ingredients=sourceRows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
-  const incomplete=sourceRows.filter(row=>/\\bde$/.test(String(row[levelIndex]||''))).map(row=>row[0]);
+  const incomplete=sourceRows.filter(row=>/\bde$/.test(String(row[levelIndex]||''))).map(row=>row[0]);
   const incompleteNote=incomplete.length?'<p class="muted">La guía no completa la unidad de: '+esc(incomplete.join(', '))+'. No añadimos una cantidad por suposición.</p>':'';
   let noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\s*/i,'');
   if(nutritionAssignment.goal==='be'&&code==='D-4'&&!/fresas/i.test(noteText))noteText+=' fresas.';
