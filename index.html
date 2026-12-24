@@ -822,7 +822,20 @@ async function loadNutritionData(){
     const b64=(await rr.text()).trim();
     const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    nutritionRecipes[goal]=await new Response(stream).json();
+    const data=await new Response(stream).json();
+    Object.values(data.recipes||{}).forEach(recipe=>{
+     const rows=recipe.ingredients||[];
+     for(let i=1;i<rows.length;i++){
+      if(['azúcar','sin azúcar','picada/rallada','cherry','jitomate cherry'].includes(String(rows[i][0]).toLowerCase())&&rows[i].slice(1).join('|')===rows[i-1].slice(1).join('|')){
+       rows[i-1][0]+=' '+rows[i][0];rows.splice(i,1);i--;
+      }
+     }
+    });
+    if(goal==='cc'){
+     const cream=data.recipes?.['C2-1']?.ingredients?.find(row=>row[0]==='Crema de cacahuate natural');
+     if(cream){cream[3]='1 1/2 cucharada';cream[4]='1 1/2 cucharada';}
+    }
+    nutritionRecipes[goal]=data;
    }catch(e){console.warn('No se pudo cargar el recetario '+goal,e);}
   }));
  }
