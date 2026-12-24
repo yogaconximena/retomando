@@ -760,7 +760,7 @@ function vAlimentacion(){
   const code=item[0],label=mealLabels[code.split('-')[0]]||'Comida',recipe=recipeData[code];
   if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b></div>';
   const ingredients=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0])).map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
-  let noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\\s*/i,'');
+  let noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\s*/i,'');
   if(nutritionAssignment.goal==='be'&&code==='D-4'&&!/fresas/i.test(noteText))noteText+=' fresas.';
   if(nutritionAssignment.goal==='ae'&&code==='D-5')noteText+='; chorrito de leche; topping: 1 cda de yogurt griego o natural sin azúcar mezclado con 1 cda de crema de cacahuate.';
   const noAmount=noteText?'<p class="muted"><b>Sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
