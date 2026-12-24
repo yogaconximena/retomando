@@ -1,0 +1,1000 @@
+{
+  "ae": {
+    "Verduras": [
+      {
+        "food": "Acelga cruda 2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Cebollin picado 3 cucharadas",
+        "moderate": false
+      },
+      {
+        "food": "Ejote cocido 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Jitomate o tomate deshidratado 5 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Rábano crudo rebanado 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Alcachofa mediana 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Cebollita cambray 3 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Espárrago 6 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Lechuga 3 tazas",
+        "moderate": false
+      },
+      {
+        "food": "Sopa de verduras 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Apio 1 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Champiñon crudo 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Espinaca cruda picada 2 tazas",
+        "moderate": false
+      },
+      {
+        "food": "Mix de vegetales verdes 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Tomate / jitomate 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Arúgula cruda 4 tazas",
+        "moderate": false
+      },
+      {
+        "food": "Chayote 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Flor de calabaza cocida 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Nopal cocido 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Tomate cherry / jitomate cherry 4 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Berenjena picada cocida 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Chícharo cocido sin vaina 1/4 taza",
+        "moderate": false
+      },
+      {
+        "food": "Germen de alfalfa crudo 3 tazas",
+        "moderate": false
+      },
+      {
+        "food": "Nopal crudo 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Tomate verde 5 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Berro crudo 2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Chile poblano 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Germen de lenteja crudo 1/4 taza",
+        "moderate": false
+      },
+      {
+        "food": "Palmito enlatado 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Verdolaga cruda 2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Betabel crudo 1/4 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Col cruda 2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Germen de soya cocido 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Pepinillo 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Verduras picadas 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Brócoli cocido 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Col de bruselas 63 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Haba verde 4 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Pepino rebanado 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Zanahoria cruda picada/rallada 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Calabacita 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Col morada cruda picada 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Hongo portobello crudo 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Pimiento de color 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Zanahoria miniatura cruda 4 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Calabaza de castilla cocida 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Col rizada 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Huitlacoche cocido 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Puerro crudo 1/4 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Cebolla morada/blanca 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Coliflor cocida 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Jicama picada 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Puré de tomate 1/4 taza",
+        "moderate": false
+      }
+    ],
+    "Frutas": [
+      {
+        "food": "Acaí 4 cucharadas",
+        "moderate": false
+      },
+      {
+        "food": "Ciruela pasa deshuesada 7 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Lima 3 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Melón picado 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Plátano macho 1/4 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Agua de coco 1 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Dátil seco 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Limón 4 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Moras 3/4 taza",
+        "moderate": false
+      },
+      {
+        "food": "Pulpa de tamarindo sin azúcar 8 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Arándano azul 3/4 taza",
+        "moderate": false
+      },
+      {
+        "food": "Durazno amarillo 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Mamey 1/3 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Naranja 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Sandía picada 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Arándano deshidratado 2 cucharadas",
+        "moderate": false
+      },
+      {
+        "food": "Frambuesa 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Mandarina 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Papaya picada 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Test 1 cucharada",
+        "moderate": false
+      },
+      {
+        "food": "Carambolo 1 1/2 pieza mediana",
+        "moderate": false
+      },
+      {
+        "food": "Fresa rebanada 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Mango ataúlfo 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Pasitas 10 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Toronja 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Cereza 20 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Granada roja 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Mango manila 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Pera 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Tuna 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Chabacano 4 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Guanábana 1 pieza pequeña",
+        "moderate": false
+      },
+      {
+        "food": "Mango petacón 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Piña picada 3/4 taza",
+        "moderate": false
+      },
+      {
+        "food": "Uva 18 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Ciruela amarilla 3 pieza pequeña",
+        "moderate": false
+      },
+      {
+        "food": "Guayaba 3 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Mango picado 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Pitahaya 2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Yaca 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Ciruela criolla roja o amarilla 3 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Higo 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Manzana 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Plátano 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Zarzamora 1 taza",
+        "moderate": false
+      },
+      {
+        "food": "Ciruela negra 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Kiwi 1 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Maracuya 3 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Plátano dominico 3 piezas",
+        "moderate": false
+      }
+    ],
+    "Cereales": [
+      {
+        "food": "Amaranto natural 1/4 taza",
+        "moderate": false
+      },
+      {
+        "food": "Croissant 1/2 pieza mediana",
+        "moderate": true
+      },
+      {
+        "food": "Harina de avena 2 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Pan de masa madre 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Sémola de maíz 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Arroz cocido 1/4 taza",
+        "moderate": false
+      },
+      {
+        "food": "Croutones 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Harina de maiz 2 1/2 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Pan integral 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Sope de maíz 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Arroz integral cocido 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Cuernitos 1/2 pieza mediana",
+        "moderate": false
+      },
+      {
+        "food": "Harina de maiz precocido 1 1/2 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Pan integral tostado 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Tapioca 1 cucharada",
+        "moderate": false
+      },
+      {
+        "food": "Arroz salvaje cocido 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Elote 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Harina de tapioca 2 1/2 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Pan molido 1 cucharada",
+        "moderate": false
+      },
+      {
+        "food": "Tortilla de harina 1/2 pieza",
+        "moderate": true
+      },
+      {
+        "food": "Avena en hojuela cruda 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Elote amarillo desgranado 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Harina de trigo 2 1/2 cucharada",
+        "moderate": true
+      },
+      {
+        "food": "Pan pita taquero 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Tortilla de harina integral 1 pieza",
+        "moderate": true
+      },
+      {
+        "food": "Baguette integral chico 1/3 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Fécula de maíz 2 cucharadas",
+        "moderate": false
+      },
+      {
+        "food": "Harina de yuca 2 cucharada",
+        "moderate": true
+      },
+      {
+        "food": "Pan thin integral 1 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Tortilla de maíz 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Barra de avena frutos rojos 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Fideo cocido 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Harina gluten free 2 1/2 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Papa cambray 5 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Tortilla de nopal 3 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Barra de avena integral 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Fideos chinos de arroz 20 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Harina integral 2 1/2 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Papa cocida 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Tortitas de arroz 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Barra de granola 3/4 pieza",
+        "moderate": true
+      },
+      {
+        "food": "Galleta de avena 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Hojas crudas de lasagna 20 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Papel de arroz comestible 5 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Tortitas de arroz inflado integral 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Bisquet 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Galleta salma 1 paquete",
+        "moderate": false
+      },
+      {
+        "food": "Maiz pozolero 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Pasta cocida 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Tostadas horneadas 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Bolillo/birote sin migajón 1/3 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Galletas gluten free tipo maría 5 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Nature valley 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Pasta de quinoa 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Totopos horneados 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Camote al horno 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Galletas habaneras 4 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Palomitas naturales 2 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Pasta integral cocida 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Waffle sin azúcar 1 pieza",
+        "moderate": true
+      },
+      {
+        "food": "Camote cocido 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Galletas saladas 4 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Pan árabe integral 1/3 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Pretzel 6 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Wafle integral 1 pieza pequeña",
+        "moderate": false
+      },
+      {
+        "food": "Cebada 20 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Germen de trigo 1 cucharada",
+        "moderate": false
+      },
+      {
+        "food": "Pan de hamburguesa 1/3 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Quinoa cruda 20 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Yuca 1/4 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Couscous cocido 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Granola 3 cucharadas",
+        "moderate": true
+      },
+      {
+        "food": "Pan de hotdog 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Seitán (gluten de trigo) 30 gramos",
+        "moderate": false
+      }
+    ],
+    "Leguminosas": [
+      {
+        "food": "Alubia cocida 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Edamame 27 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Frijoles refritos caseros 1/3 taza",
+        "moderate": false
+      },
+      {
+        "food": "Lenteja cocida 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Tempeh (soya fermentada) 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Bebida vegetal de soya sin azúcar y sin endulzar 1",
+        "moderate": true
+      },
+      {
+        "food": "Frijol cocido 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Garbanzo cocido 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Miso 60 gramos taza",
+        "moderate": false
+      },
+      {
+        "food": "Frijol de soya cocido 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Haba cocida 1/2 taza",
+        "moderate": false
+      },
+      {
+        "food": "Soya texturizada 30 gramos",
+        "moderate": false
+      }
+    ],
+    "Proteínas": [
+      {
+        "food": "Almeja fresca sin concha 4 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Filete de tilapia 40 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Pechuga de pollo deshebrada 32 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso fresco de cabra 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Res molida 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Arrachera de res 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Hígado de pollo cocido 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Pechuga de pollo molida 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso manchego 25 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Res molida magra 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Atún en aceite 1/3 lata",
+        "moderate": false
+      },
+      {
+        "food": "Hígado de res cocido 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Pescado blanco 40 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso mozzarella 35 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Res sin grasa 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Atún en agua 1/3 lata",
+        "moderate": false
+      },
+      {
+        "food": "Huachinango 35 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Pescado molido 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso mozzarella bajo en grasa 1 rebanadas",
+        "moderate": false
+      },
+      {
+        "food": "Salchicha de pavo 1 pieza",
+        "moderate": true
+      },
+      {
+        "food": "Bistec bola 25 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Huevo entero 1 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Pierna de pollo sin piel 1/3 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Queso oaxaca 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Salmón 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Calamar crudo 45 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Jamón virginia 1 1/2 rebanadas",
+        "moderate": true
+      },
+      {
+        "food": "Pulpo crudo 45 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso oaxaca light 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Salmón ahumado 35 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Camarón mediano 6 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Lengua de res cocida 45 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso amarillo 2 rebanadas",
+        "moderate": false
+      },
+      {
+        "food": "Queso panela 40 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Sardina 3 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Camarón seco 10 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Machaca de res 15 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso cheddar bajo en grasa 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso parmesano 20 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Surimi 40 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Carne molida de pavo 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Medallón de atún 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso cotija 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso ricotta 3 cucharadas",
+        "moderate": false
+      },
+      {
+        "food": "Tofu firme 40 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Carne res deshebrada 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Muslo de pollo sin piel 1/2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Queso cottage 3 cucharadas",
+        "moderate": false
+      },
+      {
+        "food": "Queso ricotta bajo en grasa 3 cucharadas",
+        "moderate": false
+      },
+      {
+        "food": "Yema de huevo 2 pieza",
+        "moderate": false
+      },
+      {
+        "food": "Cecina de res 50 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Pechuga de pavo horneada 2 rebanadas delgadas",
+        "moderate": false
+      },
+      {
+        "food": "Queso feta 40 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso vegano 25 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Clara de huevo 2 piezas",
+        "moderate": false
+      },
+      {
+        "food": "Pechuga de pollo 30 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Queso fresco 40 gramos",
+        "moderate": false
+      },
+      {
+        "food": "Requesón 3 cucharadas",
+        "moderate": false
+      }
+    ],
+    "Leche": [
+      {
+        "food": "Bio 4 2 piezas",
+        "moderate": false
