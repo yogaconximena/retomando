@@ -807,9 +807,9 @@ function vAlimentacion(){
  const renderMeal=item=>{
   if(!item)return '<div class="nutrition-empty-meal">—</div>';
   const code=item[0],recipe=recipeData[code]||null;
-  let title=recipe?.title||item[1];
+  let title=item[1];
   if(goal==='be'&&code==='D-4')title='Rollos de pechuga de pavo rostizada, rellenos de pollo y bañados en frijoles';
-  const photoGroup=code.startsWith('D-')?'desayuno':code.startsWith('C1-')||code.startsWith('C2-')?'colacion':code.startsWith('M-')?'comida':'cena';
+  const photoGroup=code.startsWith('D-')?'desayuno':code.startsWith('C1-')?'colacion1':code.startsWith('C2-')?'colacion2':code.startsWith('M-')?'comida':'cena';
   const photoSets={
    ae:{desayuno:'mi-plato-base.webp',colacion:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion.webp',cena:'extra-alimentacion-2.webp'},
    be:{desayuno:'extra-alimentacion-2.webp',colacion:'mi-plato-base.webp',comida:'extra-alimentacion-3.webp',cena:'extra-alimentacion.webp'},
@@ -920,7 +920,13 @@ async function loadNutritionData(){
   }
  }
  nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
- if(isAdmin){const all=await sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID);if(!all.error)adminNutritionRows=all.data||[];}
+ if(isAdmin){
+  const [all,assignments]=await Promise.all([sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID),sb.from('nutrition_assignments').select('user_id,status,review_reason').eq('program_id',PID)]);
+  if(!all.error&&!assignments.error){
+   const states=Object.fromEntries((assignments.data||[]).map(x=>[x.user_id,x]));
+   adminNutritionRows=(all.data||[]).filter(x=>states[x.user_id]?.status!=='assigned').map(x=>({...x,status:states[x.user_id]?.status,review_reason:states[x.user_id]?.review_reason}));
+  }
+ }
 }
 function vMov(){
 
