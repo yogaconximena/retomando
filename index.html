@@ -785,7 +785,7 @@ function calcNutrition(x){
  const actualDeficit=(tdee-chosen)/tdee*100;
  if(x.goal==='cc'&&(actualDeficit<10||actualDeficit>15))return {status:'needs_new_plan',reason:'Los niveles disponibles no permiten mantener el déficit moderado previsto.',bmr,tdee,target,deficit,chosen};
  if(x.goal!=='cc'&&Math.abs(chosen-tdee)/tdee>.07)return {status:'needs_new_plan',reason:'Los niveles disponibles no se aproximan suficientemente al mantenimiento.',bmr,tdee,target,deficit,chosen};
- return {status:'pending_review',reason:'Cálculo preliminar listo; requiere validación profesional antes de liberar el menú.',bmr,tdee,target,deficit,chosen};
+ return {status:'assigned',reason:'Plan recomendado automáticamente con base en la valoración inicial.',bmr,tdee,target,deficit,chosen};
 }
 function vAlimentacion(){
  const x=nutritionIntake||{},g=x.goal||nutritionGoal;
@@ -849,9 +849,9 @@ async function saveNutritionIntake(ev){
  const {error}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
  if(error)return say('No se pudo guardar tu valoración: '+error.message);
  const q=calcNutrition(intake);
- const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
- if(e)return say('Valoración guardada; error al crear revisión: '+e.message);
- nutritionIntake=intake;nutritionAssignment={...q,goal};say('Valoración guardada. Tu plan queda pendiente de revisión profesional.');draw();
+ const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.chosen?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(e)return say('Valoración guardada; error al crear la recomendación: '+e.message);
+ nutritionIntake=intake;nutritionAssignment={...q,goal,energy_target_kcal:q.status==='assigned'?q.chosen:null};say(q.status==='assigned'?'Tu plan fue recomendado automáticamente.':'Tu valoración necesita revisión profesional antes de asignar un plan.');draw();
 }
 async function saveNutritionAssignment(id,goal){
  const kcal=Number(document.querySelector('[data-plan-user="'+id+'"]')?.value);if(!kcal)return say('Selecciona un plan.');
@@ -890,6 +890,14 @@ async function loadNutritionData(){
   }));
  }
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
+ if(!i.data?.intake&&user.user_metadata?.nutrition_intake){
+  const intake=user.user_metadata.nutrition_intake, goal=intake.goal, q=calcNutrition(intake);
+  const {error:ie}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(!ie){
+   const {error:ae}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.chosen&&q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(!ae){i.data={goal,intake};a.data={goal,plan_code:q.chosen&&q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,status:q.status,review_reason:q.reason};}
+  }
+ }
  nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
  if(isAdmin){const all=await sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID);if(!all.error)adminNutritionRows=all.data||[];}
 }
