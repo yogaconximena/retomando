@@ -156,6 +156,134 @@
           "C1-5",
           "C1-4",
           "C1-3"
+        ],
+        "days": [
+          [
+            [
+              "D-3",
+              "Toast de huevo y aguacate con jugo verde"
+            ],
+            [
+              "M-2",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-1",
+              "Fresas cubiertas de chocolate sin azúcar"
+            ],
+            [
+              "N-4",
+              "Ensalada de aguacate, garbanzo y requesón"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Sándwich de calabacita con pechuga de pavo y queso con jugo de betabel"
+            ],
+            [
+              "M-1",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-5",
+              "Tostadas de requesón, rajas y aguacate"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-6",
+              "Guisado de ejotes con carne"
+            ],
+            [
+              "C2-3",
+              "Barras congeladas de yogurt con fruta"
+            ],
+            [
+              "N-2",
+              "Brócoli de quinoa con pollo y lentejas"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Tacos de pollo y jugo de betabel"
+            ],
+            [
+              "M-3",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-4",
+              "Manzanas cubiertas con chocolate amargo"
+            ],
+            [
+              "N-3",
+              "Ensalada de lenteja y camote"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Huevos con pechuga de pavo y jugo verde"
+            ],
+            [
+              "M-4",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-6",
+              "Tacos de asada con frijoles"
+            ]
+          ],
+          [
+            [
+              "D-5",
+              "Pan francés saludable con jugo de betabel"
+            ],
+            [
+              "M-5",
+              "Pasta con pollo y ajo"
+            ],
+            [
+              "C2-1",
+              "Fresas cubiertas de chocolate sin azúcar"
+            ],
+            [
+              "N-1",
+              "Poke bowl de salmón y/o atún con pepino, edamame, aguacate y arroz"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Enfrijoladas con pollo"
+            ],
+            [
+              "M-7",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-5",
+              "Helado de moras"
+            ],
+            [
+              "N-7",
+              "Quesadilla de champiñones"
+            ]
+          ]
         ]
       },
       "1800": {
@@ -167,6 +295,134 @@
           "C1-5",
           "C1-4",
           "C1-3"
+        ],
+        "days": [
+          [
+            [
+              "D-3",
+              "Toast de huevo y aguacate con jugo verde"
+            ],
+            [
+              "M-2",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-1",
+              "Fresas cubiertas de chocolate sin azúcar"
+            ],
+            [
+              "N-4",
+              "Ensalada de aguacate, garbanzo y requesón"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Sándwich de calabacita con pechuga de pavo y queso con jugo de betabel"
+            ],
+            [
+              "M-1",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-5",
+              "Tostadas de requesón, rajas y aguacate"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-6",
+              "Guisado de ejotes con carne"
+            ],
+            [
+              "C2-3",
+              "Barras congeladas de yogurt con fruta"
+            ],
+            [
+              "N-2",
+              "Brócoli de quinoa con pollo y lentejas"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Tacos de pollo y jugo de betabel"
+            ],
+            [
+              "M-3",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-4",
+              "Manzanas cubiertas con chocolate amargo"
+            ],
+            [
+              "N-3",
+              "Ensalada de lenteja y camote"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Huevos con pechuga de pavo y jugo verde"
+            ],
+            [
+              "M-4",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-6",
+              "Tacos de asada con frijoles"
+            ]
+          ],
+          [
+            [
+              "D-5",
+              "Pan francés saludable con jugo de betabel"
+            ],
+            [
+              "M-5",
+              "Pasta con pollo y ajo"
+            ],
+            [
+              "C2-1",
+              "Fresas cubiertas de chocolate sin azúcar"
+            ],
+            [
+              "N-1",
+              "Poke bowl de salmón y/o atún con pepino, edamame, aguacate y arroz"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Enfrijoladas con pollo"
+            ],
+            [
+              "M-7",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-5",
+              "Helado de moras"
+            ],
+            [
+              "N-7",
+              "Quesadilla de champiñones"
+            ]
+          ]
         ]
       },
       "2000": {
@@ -178,6 +434,134 @@
           "C1-5",
           "C1-4",
           "C1-3"
+        ],
+        "days": [
+          [
+            [
+              "D-3",
+              "Toast de huevo y aguacate con jugo verde"
+            ],
+            [
+              "M-2",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-1",
+              "Fresas cubiertas de chocolate sin azúcar"
+            ],
+            [
+              "N-4",
+              "Ensalada de aguacate, garbanzo y requesón"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Sándwich de calabacita con pechuga de pavo y queso con jugo de betabel"
+            ],
+            [
+              "M-1",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-5",
+              "Tostadas de requesón, rajas y aguacate"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-6",
+              "Guisado de ejotes con carne"
+            ],
+            [
+              "C2-3",
+              "Barras congeladas de yogurt con fruta"
+            ],
+            [
+              "N-2",
+              "Brócoli de quinoa con pollo y lentejas"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Tacos de pollo y jugo de betabel"
+            ],
+            [
+              "M-3",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-4",
+              "Manzanas cubiertas con chocolate amargo"
+            ],
+            [
+              "N-3",
+              "Ensalada de lenteja y camote"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Huevos con pechuga de pavo y jugo verde"
+            ],
+            [
+              "M-4",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-6",
+              "Tacos de asada con frijoles"
+            ]
+          ],
+          [
+            [
+              "D-5",
+              "Pan francés saludable con jugo de betabel"
+            ],
+            [
+              "M-5",
+              "Pasta con pollo y ajo"
+            ],
+            [
+              "C2-1",
+              "Fresas cubiertas de chocolate sin azúcar"
+            ],
+            [
+              "N-1",
+              "Poke bowl de salmón y/o atún con pepino, edamame, aguacate y arroz"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Enfrijoladas con pollo"
+            ],
+            [
+              "M-7",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-5",
+              "Helado de moras"
+            ],
+            [
+              "N-7",
+              "Quesadilla de champiñones"
+            ]
+          ]
         ]
       }
     },
@@ -312,9 +696,396 @@
           ]
         ]
       },
-      "1600": {},
-      "1800": {},
-      "2000": {}
+      "1600": {
+        "days": [
+          [
+            [
+              "D-3",
+              "Huevo a la mexicana y jugo verde"
+            ],
+            [
+              "M-1",
+              "Pescado empapelado con camote"
+            ],
+            [
+              "C2-1",
+              "Pepino con piña"
+            ],
+            [
+              "N-5",
+              "Brócoli de quinoa con pollo y lentejas"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Tacos de lechuga rellenos de pollo y jugo de betabel"
+            ],
+            [
+              "M-4",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-3",
+              "Manzana, zanahoria y apio con crema de cacahuate"
+            ],
+            [
+              "N-7",
+              "Ensalada de atún sellado"
+            ]
+          ],
+          [
+            [
+              "D-5",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-5",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-2",
+              "Jícama y mandarina con pistaches"
+            ],
+            [
+              "N-6",
+              "Ensalada de lenteja y camote"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Rollos de pechuga de pavo rellenos de pollo y bañados en frijoles"
+            ],
+            [
+              "M-2",
+              "Caldo de pollo"
+            ],
+            [
+              "C2-1",
+              "Pepino con piña"
+            ],
+            [
+              "N-3",
+              "Ceviche de coliflor y garbanzos con atún"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Huevo cocido con champiñones"
+            ],
+            [
+              "M-6",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-3",
+              "Manzana, zanahoria y apio con crema de cacahuate"
+            ],
+            [
+              "N-2",
+              "Ensalada de salmón"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Huaraches de nopal con pollo deshebrado y jugo de betabel"
+            ],
+            [
+              "M-3",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-2",
+              "Jícama y mandarina con pistaches"
+            ],
+            [
+              "N-1",
+              "Ensalada de edamames acompañada de Salmas"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Huevos con pechuga de pavo y jugo de betabel"
+            ],
+            [
+              "M-7",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-4",
+              "Nieve de fresa"
+            ],
+            [
+              "N-4",
+              "Sopa de lentejas con pollo"
+            ]
+          ]
+        ]
+      },
+      "1800": {
+        "days": [
+          [
+            [
+              "D-3",
+              "Huevo a la mexicana y jugo verde"
+            ],
+            [
+              "M-1",
+              "Pescado empapelado con camote"
+            ],
+            [
+              "C2-1",
+              "Pepino con piña"
+            ],
+            [
+              "N-5",
+              "Brócoli de quinoa con pollo y lentejas"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Tacos de lechuga rellenos de pollo y jugo de betabel"
+            ],
+            [
+              "M-4",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-3",
+              "Manzana, zanahoria y apio con crema de cacahuate"
+            ],
+            [
+              "N-7",
+              "Ensalada de atún sellado"
+            ]
+          ],
+          [
+            [
+              "D-5",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-5",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-2",
+              "Jícama y mandarina con pistaches"
+            ],
+            [
+              "N-6",
+              "Ensalada de lenteja y camote"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Rollos de pechuga de pavo rellenos de pollo y bañados en frijoles"
+            ],
+            [
+              "M-2",
+              "Caldo de pollo"
+            ],
+            [
+              "C2-1",
+              "Pepino con piña"
+            ],
+            [
+              "N-3",
+              "Ceviche de coliflor y garbanzos con atún"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Huevo cocido con champiñones"
+            ],
+            [
+              "M-6",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-3",
+              "Manzana, zanahoria y apio con crema de cacahuate"
+            ],
+            [
+              "N-2",
+              "Ensalada de salmón"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Huaraches de nopal con pollo deshebrado y jugo de betabel"
+            ],
+            [
+              "M-3",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-2",
+              "Jícama y mandarina con pistaches"
+            ],
+            [
+              "N-1",
+              "Ensalada de edamames acompañada de Salmas"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Huevos con pechuga de pavo y jugo de betabel"
+            ],
+            [
+              "M-7",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-4",
+              "Nieve de fresa"
+            ],
+            [
+              "N-4",
+              "Sopa de lentejas con pollo"
+            ]
+          ]
+        ]
+      },
+      "2000": {
+        "days": [
+          [
+            [
+              "D-3",
+              "Huevo a la mexicana y jugo verde"
+            ],
+            [
+              "M-1",
+              "Pescado empapelado con camote"
+            ],
+            [
+              "C2-1",
+              "Pepino con piña"
+            ],
+            [
+              "N-5",
+              "Brócoli de quinoa con pollo y lentejas"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Tacos de lechuga rellenos de pollo y jugo de betabel"
+            ],
+            [
+              "M-4",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-3",
+              "Manzana, zanahoria y apio con crema de cacahuate"
+            ],
+            [
+              "N-7",
+              "Ensalada de atún sellado"
+            ]
+          ],
+          [
+            [
+              "D-5",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-5",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-2",
+              "Jícama y mandarina con pistaches"
+            ],
+            [
+              "N-6",
+              "Ensalada de lenteja y camote"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Rollos de pechuga de pavo rellenos de pollo y bañados en frijoles"
+            ],
+            [
+              "M-2",
+              "Caldo de pollo"
+            ],
+            [
+              "C2-1",
+              "Pepino con piña"
+            ],
+            [
+              "N-3",
+              "Ceviche de coliflor y garbanzos con atún"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Huevo cocido con champiñones"
+            ],
+            [
+              "M-6",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-3",
+              "Manzana, zanahoria y apio con crema de cacahuate"
+            ],
+            [
+              "N-2",
+              "Ensalada de salmón"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Huaraches de nopal con pollo deshebrado y jugo de betabel"
+            ],
+            [
+              "M-3",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-2",
+              "Jícama y mandarina con pistaches"
+            ],
+            [
+              "N-1",
+              "Ensalada de edamames acompañada de Salmas"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Huevos con pechuga de pavo y jugo de betabel"
+            ],
+            [
+              "M-7",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-4",
+              "Nieve de fresa"
+            ],
+            [
+              "N-4",
+              "Sopa de lentejas con pollo"
+            ]
+          ]
+        ]
+      }
     },
     "cc": {
       "1400": {
@@ -447,9 +1218,396 @@
           ]
         ]
       },
-      "1600": {},
-      "1800": {},
-      "2000": {}
+      "1600": {
+        "days": [
+          [
+            [
+              "D-5",
+              "Toast de huevo y aguacate con jugo verde"
+            ],
+            [
+              "M-2",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-1",
+              "Fresas con crema de cacahuate"
+            ],
+            [
+              "N-5",
+              "Panela asada con salsa verde"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Sándwich de calabacita con pechuga de pavo y queso con jugo de betabel"
+            ],
+            [
+              "M-1",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-4",
+              "Tostadas de requesón, rajas y aguacate"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-4",
+              "Guisado de ejotes con carne"
+            ],
+            [
+              "C2-3",
+              "Barras congeladas de yogurt con fruta"
+            ],
+            [
+              "N-3",
+              "Brócoli de quinoa con pollo"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Tacos de pollo y jugo de betabel"
+            ],
+            [
+              "M-6",
+              "Caldo de pollo"
+            ],
+            [
+              "C2-4",
+              "Gajos de manzana con crema de cacahuate"
+            ],
+            [
+              "N-2",
+              "Ensalada de atún sellado"
+            ]
+          ],
+          [
+            [
+              "D-3",
+              "Huevos con pechuga de pavo y jugo verde"
+            ],
+            [
+              "M-3",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-6",
+              "Taco sencillo de res con guacamole y cebollita cambray"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Huaraches de nopal con pollo deshebrado con jugo de betabel"
+            ],
+            [
+              "M-7",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-1",
+              "Fresas con crema de cacahuate"
+            ],
+            [
+              "N-7",
+              "Poke bowl de salmón y/o atún con pepino, edamame, aguacate y arroz"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Huevo a la mexicana y jugo verde"
+            ],
+            [
+              "M-5",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-5",
+              "Helado de moras"
+            ],
+            [
+              "N-1",
+              "Ensalada de panela y nopal"
+            ]
+          ]
+        ]
+      },
+      "1800": {
+        "days": [
+          [
+            [
+              "D-5",
+              "Toast de huevo y aguacate con jugo verde"
+            ],
+            [
+              "M-2",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-1",
+              "Fresas con crema de cacahuate"
+            ],
+            [
+              "N-5",
+              "Panela asada con salsa verde"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Sándwich de calabacita con pechuga de pavo y queso con jugo de betabel"
+            ],
+            [
+              "M-1",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-4",
+              "Tostadas de requesón, rajas y aguacate"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-4",
+              "Guisado de ejotes con carne"
+            ],
+            [
+              "C2-3",
+              "Barras congeladas de yogurt con fruta"
+            ],
+            [
+              "N-3",
+              "Brócoli de quinoa con pollo"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Tacos de pollo y jugo de betabel"
+            ],
+            [
+              "M-6",
+              "Caldo de pollo"
+            ],
+            [
+              "C2-4",
+              "Gajos de manzana con crema de cacahuate"
+            ],
+            [
+              "N-2",
+              "Ensalada de atún sellado"
+            ]
+          ],
+          [
+            [
+              "D-3",
+              "Huevos con pechuga de pavo y jugo verde"
+            ],
+            [
+              "M-3",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-6",
+              "Taco sencillo de res con guacamole y cebollita cambray"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Huaraches de nopal con pollo deshebrado con jugo de betabel"
+            ],
+            [
+              "M-7",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-1",
+              "Fresas con crema de cacahuate"
+            ],
+            [
+              "N-7",
+              "Poke bowl de salmón y/o atún con pepino, edamame, aguacate y arroz"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Huevo a la mexicana y jugo verde"
+            ],
+            [
+              "M-5",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-5",
+              "Helado de moras"
+            ],
+            [
+              "N-1",
+              "Ensalada de panela y nopal"
+            ]
+          ]
+        ]
+      },
+      "2000": {
+        "days": [
+          [
+            [
+              "D-5",
+              "Toast de huevo y aguacate con jugo verde"
+            ],
+            [
+              "M-2",
+              "Bowl de quinoa y salmón"
+            ],
+            [
+              "C2-1",
+              "Fresas con crema de cacahuate"
+            ],
+            [
+              "N-5",
+              "Panela asada con salsa verde"
+            ]
+          ],
+          [
+            [
+              "D-2",
+              "Sándwich de calabacita con pechuga de pavo y queso con jugo de betabel"
+            ],
+            [
+              "M-1",
+              "Pechuga de pollo al balsámico con verduras y camote"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-4",
+              "Tostadas de requesón, rajas y aguacate"
+            ]
+          ],
+          [
+            [
+              "D-4",
+              "Omelette de verduras con jugo verde"
+            ],
+            [
+              "M-4",
+              "Guisado de ejotes con carne"
+            ],
+            [
+              "C2-3",
+              "Barras congeladas de yogurt con fruta"
+            ],
+            [
+              "N-3",
+              "Brócoli de quinoa con pollo"
+            ]
+          ],
+          [
+            [
+              "D-6",
+              "Tacos de pollo y jugo de betabel"
+            ],
+            [
+              "M-6",
+              "Caldo de pollo"
+            ],
+            [
+              "C2-4",
+              "Gajos de manzana con crema de cacahuate"
+            ],
+            [
+              "N-2",
+              "Ensalada de atún sellado"
+            ]
+          ],
+          [
+            [
+              "D-3",
+              "Huevos con pechuga de pavo y jugo verde"
+            ],
+            [
+              "M-3",
+              "Pescado mediterráneo"
+            ],
+            [
+              "C2-2",
+              "Kiwi con yogurt"
+            ],
+            [
+              "N-6",
+              "Taco sencillo de res con guacamole y cebollita cambray"
+            ]
+          ],
+          [
+            [
+              "D-7",
+              "Huaraches de nopal con pollo deshebrado con jugo de betabel"
+            ],
+            [
+              "M-7",
+              "Tepanyaki de pollo"
+            ],
+            [
+              "C2-1",
+              "Fresas con crema de cacahuate"
+            ],
+            [
+              "N-7",
+              "Poke bowl de salmón y/o atún con pepino, edamame, aguacate y arroz"
+            ]
+          ],
+          [
+            [
+              "D-1",
+              "Huevo a la mexicana y jugo verde"
+            ],
+            [
+              "M-5",
+              "Atún sellado con verduras"
+            ],
+            [
+              "C2-5",
+              "Helado de moras"
+            ],
+            [
+              "N-1",
+              "Ensalada de panela y nopal"
+            ]
+          ]
+        ]
+      }
     }
   }
 }
