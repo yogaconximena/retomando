@@ -812,8 +812,12 @@ function vAlimentacion(){
   const code=item[0],recipe=recipeData[code]||null;
   let title=item[1];
   if(goal==='be'&&code==='D-4')title='Rollos de pechuga de pavo rostizada, rellenos de pollo y bañados en frijoles';
-  const photoGroup=code.startsWith('D-')?'desayuno':code.startsWith('C1-')||code.startsWith('C2-')?'colacion':code.startsWith('M-')?'comida':'cena';
-  const photoSets={ae:{desayuno:'mi-plato-base.webp',colacion:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion.webp',cena:'extra-alimentacion-2.webp'},be:{desayuno:'extra-alimentacion-2.webp',colacion:'mi-plato-base.webp',comida:'extra-alimentacion-3.webp',cena:'extra-alimentacion.webp'},cc:{desayuno:'extra-alimentacion-3.webp',colacion:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion-2.webp',cena:'mi-plato-base.webp'}};
+  const photoGroup=code.startsWith('D-')?'desayuno':code.startsWith('C1-')?'colacion1':code.startsWith('C2-')?'colacion2':code.startsWith('M-')?'comida':'cena';
+  const photoSets={
+   ae:{desayuno:'mi-plato-base.webp',colacion1:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion.webp',colacion2:'planeacion-flexible-comidas.webp',cena:'extra-alimentacion-2.webp'},
+   be:{desayuno:'extra-alimentacion-2.webp',colacion1:'mi-despensa-base.webp',comida:'extra-alimentacion-3.webp',colacion2:'planeacion-flexible-comidas.webp',cena:'extra-alimentacion.webp'},
+   cc:{desayuno:'extra-alimentacion-3.webp',colacion1:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion-2.webp',colacion2:'mi-despensa-base.webp',cena:'mi-plato-base.webp'}
+  };
   const photoHtml='<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
   if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="muted">Consulta la receta en tu guía semanal.</span></div></article>';
   const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
