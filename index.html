@@ -71,7 +71,7 @@ h2{font-size:25px;color:var(--brown);margin:0 0 10px}
 h3{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:15px;font-weight:650;color:var(--ink)}
 .sub{text-align:left;margin:5px 0 26px;color:var(--olive)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow);margin-bottom:16px}
-button,a.btn{font-family:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:10px 16px;background:var(--terracotta);color:#fff;box-shadow:none}
+button,a.btn{font-family:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:10px 16px;background:var(--terra);color:#fff;box-shadow:none}
 button.alt{background:transparent;color:var(--ink);border:1px solid #cfc5b8}
 input,textarea,select{background:#fffefa;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--ink)}
 .tabs{gap:7px;flex-wrap:wrap;margin:20px 0 16px;padding:7px;background:#f1ece3;border:1px solid var(--line);border-radius:16px}
@@ -79,17 +79,17 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .tabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 3px 12px rgba(65,54,42,.06)}
 .days{gap:7px;margin:0 0 18px}
 .days button{background:#eee9e1;border:0;border-radius:9px;color:#77796f;padding:8px 0}
-.days button.on{background:var(--terracotta);color:white;box-shadow:none}
+.days button.on{background:var(--terra);color:white;box-shadow:none}
 .days .l1,.days .l2,.days .l3,.days .l4{background:#dce5d7;color:#596b53;border:0}
 .days .lm{background:#e9dfd1;color:var(--brown)}
-.days .lj{background:transparent;border:1px dashed var(--terracotta)}
+.days .lj{background:transparent;border:1px dashed var(--terra)}
 .chk{font-size:14px}
-.chk input{accent-color:var(--sage)}
-.big{font-size:42px;color:var(--terracotta)}
+.chk input{accent-color:var(--olive)}
+.big{font-size:42px;color:var(--terra)}
 .progress-hero{background:linear-gradient(115deg,#e8ece3 0%,#f4e8dc 100%);border:0;box-shadow:none}
-.msg{border:1px solid var(--terracotta);border-radius:14px;box-shadow:var(--shadow)}
+.msg{border:1px solid var(--terra);border-radius:14px;box-shadow:var(--shadow)}
 .guide-library-card,.library-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
-.library-mark,.progress-icon{background:#f1e6dc;color:var(--terracotta)}
+.library-mark,.progress-icon{background:#f1e6dc;color:var(--terra)}
 .welcome-hero{border-radius:16px}
 @media(min-width:900px){main{padding:36px 38px 80px}#app> .row{margin:0 0 18px}#main{max-width:100%}}
 @media(max-width:600px){main{padding:22px 15px 56px}h1{font-size:30px}.card{padding:17px}.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}.days{gap:4px}.days button{font-size:12px}}
@@ -132,10 +132,10 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 #v .guide-thumb-5{background:linear-gradient(135deg,#e4e3d8,#f0dfd4)}
 #v .guide-thumb-mark{font:23px Georgia,serif}
 #v .guide-thumb-line{position:absolute;bottom:12px;width:26px;height:1px;background:currentColor}
-#v .library-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f1e6dc;color:var(--terracotta);margin-bottom:7px}
+#v .library-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f1e6dc;color:var(--terra);margin-bottom:7px}
 #v .library-card>span:first-child{display:grid;gap:5px}
 #v .detail-back{margin:0 0 14px}
-#v audio{accent-color:var(--sage)}
+#v audio{accent-color:var(--olive)}
 @media(max-width:900px){#v .library-grid{grid-template-columns:1fr}}
 
 /* Fotografía editorial integrada desde los recursos del proyecto */
@@ -143,12 +143,12 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 
 .tool-library-card{display:flex!important;align-items:center!important;gap:14px!important;min-height:112px}.tool-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:var(--sage-soft);color:#687a61;display:grid;place-items:center}.tool-icon svg{width:25px;height:25px}.tool-library-card .library-copy{display:grid;gap:4px}
 
-.energy-scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 14px}.energy-level{padding:7px 2px!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:9px!important;box-shadow:none!important;display:grid;place-items:center;min-width:0}.energy-level.selected{background:var(--sage-soft)!important;border-color:var(--sage)!important}.battery{position:relative;width:18px;height:11px;border:1.4px solid #8a9185;border-radius:3px;padding:1px;display:block}.battery:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;border-radius:0 2px 2px 0;background:#8a9185}.battery i{display:block;height:100%;background:var(--sage);border-radius:1px}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}@media(max-width:380px){.energy-scale{gap:2px}.energy-level{padding:7px 0!important}.battery{width:15px;height:10px}}
+.energy-scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 14px}.energy-level{padding:7px 2px!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:9px!important;box-shadow:none!important;display:grid;place-items:center;min-width:0}.energy-level.selected{background:var(--sage-soft)!important;border-color:var(--olive)!important}.battery{position:relative;width:18px;height:11px;border:1.4px solid #8a9185;border-radius:3px;padding:1px;display:block}.battery:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;border-radius:0 2px 2px 0;background:#8a9185}.battery i{display:block;height:100%;background:var(--olive);border-radius:1px}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}@media(max-width:380px){.energy-scale{gap:2px}.energy-level{padding:7px 0!important}.battery{width:15px;height:10px}}
 
-.mood-scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 14px}.mood-level{padding:5px 2px!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:9px!important;box-shadow:none!important;display:grid;place-items:center;min-width:0}.mood-level svg{width:22px;height:22px;fill:none;stroke:#858b7f;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.mood-level.selected{background:var(--terracotta-soft)!important;border-color:var(--terracotta)!important}.mood-level.selected svg{stroke:var(--terracotta)}@media(max-width:380px){.mood-scale{gap:2px}.mood-level{padding:5px 0!important}.mood-level svg{width:19px;height:19px}}
+.mood-scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 14px}.mood-level{padding:5px 2px!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:9px!important;box-shadow:none!important;display:grid;place-items:center;min-width:0}.mood-level svg{width:22px;height:22px;fill:none;stroke:#858b7f;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.mood-level.selected{background:var(--terracotta-soft)!important;border-color:var(--terra)!important}.mood-level.selected svg{stroke:var(--terra)}@media(max-width:380px){.mood-scale{gap:2px}.mood-level{padding:5px 0!important}.mood-level svg{width:19px;height:19px}}
 
 /* Panel Mi progreso · adaptación visual del prototipo aprobado */
-.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:700}
 .sub{color:var(--olive);max-width:680px;margin:5px 0 24px}
 .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:26px 0 12px}
 .sectionhead h2{font:400 25px Georgia,serif;margin:0}
@@ -157,10 +157,10 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .metric{padding:17px}.metric .label{font-size:12px;color:var(--olive)}.metric .value{font:400 27px Georgia,serif;margin:7px 0 2px;color:var(--ink);overflow-wrap:anywhere}.metric .detail{font-size:11px;color:var(--olive)}
 .journey-grid{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:5px;margin:15px 0 9px}
 .journey-day{height:32px;border-radius:8px;background:#eee8de;display:grid;place-items:center;font-size:10px;color:#99968b}
-.journey-day.done{background:#dce5d5;color:#53634b}.journey-day.current{background:var(--terracotta);color:white;box-shadow:0 2px 7px #b8755b55}
+.journey-day.done{background:#dce5d5;color:#53634b}.journey-day.current{background:var(--terra);color:white;box-shadow:0 2px 7px #b8755b55}
 .legend{display:flex;justify-content:flex-start;gap:16px;flex-wrap:wrap;margin-top:12px}
 .legend span{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--olive)}
-.key{width:8px;height:8px;border-radius:3px;background:#dce5d5}.key.now{background:var(--terracotta)}.key.future{background:#eee8de}
+.key{width:8px;height:8px;border-radius:3px;background:#dce5d5}.key.now{background:var(--terra)}.key.future{background:#eee8de}
 .charts{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}
 .charttitle{font:400 21px Georgia,serif;margin:0 0 4px}
 .week-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;align-items:end;padding:12px 2px}
@@ -196,7 +196,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .home-welcome h1{font:400 clamp(34px,4vw,48px)/1.08 Georgia,serif;margin:16px 0 9px;text-align:left;color:var(--ink)}
 .home-welcome>p{color:var(--olive);line-height:1.6;margin:0;max-width:500px}
 .home-daypill{display:inline-flex;align-items:center;gap:8px;background:#fffaf2;border:1px solid #e9d8c8;border-radius:99px;padding:9px 13px;font-size:12px;margin-top:20px}
-.home-leaf{color:var(--terracotta);font-size:17px}.home-phase{margin-top:25px;display:flex;align-items:center;gap:12px}
+.home-leaf{color:var(--terra);font-size:17px}.home-phase{margin-top:25px;display:flex;align-items:center;gap:12px}
 .home-phase-icon{width:42px;height:42px;border-radius:50%;background:#e2e6d8;display:grid;place-items:center;flex:none}
 .home-phase-icon svg{width:23px;height:23px;fill:none;stroke:#65775c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .home-phase b{display:block;font:400 19px Georgia,serif}.home-phase small{color:var(--olive);font-size:12px}
@@ -214,28 +214,28 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .home-food h3{font:400 23px Georgia,serif;margin:5px 0}.home-food p{color:var(--olive);font-size:13px}
 .home-plan{padding:22px}.home-plan-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:12px}
 .home-plan-grid h2{font:400 26px Georgia,serif;margin:0 0 8px}.home-plan-grid p{font-size:13px}
-.home-affirmation{font:400 21px/1.4 Georgia,serif;color:var(--terracotta);margin:15px 0}
+.home-affirmation{font:400 21px/1.4 Georgia,serif;color:var(--terra);margin:15px 0}
 .home-plan-note{background:#f2eee6;border-radius:16px;padding:16px}.home-plan-note>p:not(.muted){font:400 17px/1.45 Georgia,serif}
-.home-date-pill{font-size:11px;letter-spacing:.12em;color:var(--terracotta);border:1px solid var(--line);border-radius:99px;padding:7px 10px}
+.home-date-pill{font-size:11px;letter-spacing:.12em;color:var(--terra);border:1px solid var(--line);border-radius:99px;padding:7px 10px}
 .tracker-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:15px;align-items:start}
 .tracker-panel{padding:20px;margin:0}.tracker-panel-heading{display:flex;justify-content:space-between;align-items:start;gap:10px}
 .tracker-panel h2{font:400 24px Georgia,serif;margin:4px 0}.tracker-panel h3{font:400 20px Georgia,serif;margin:4px 0}
-.water-total{font:400 29px Georgia,serif;color:var(--terracotta);white-space:nowrap}.water-total small{font:12px Arial,sans-serif;color:var(--olive)}
+.water-total{font:400 29px Georgia,serif;color:var(--terra);white-space:nowrap}.water-total small{font:12px Arial,sans-serif;color:var(--olive)}
 .water-progress{height:9px;background:#dfd2c6;border-radius:99px;overflow:hidden;margin:15px 0 12px}.water-progress i{display:block;height:100%;background:#8c9a82;border-radius:99px}
 .water-entry,.sleep-entry{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.water-entry input,.sleep-entry input{max-width:150px;margin:0}.water-entry>span:last-child{font-size:11px}
 .tracker-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:22px 0 10px}.tracker-subhead h3{margin:0}.tracker-subhead .muted{font-size:11px}
 .habit-list{display:grid;gap:8px}.habit-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fffefa;cursor:pointer}
-.habit-row input{width:17px;height:17px;margin:0;accent-color:var(--sage);flex:none}
+.habit-row input{width:17px;height:17px;margin:0;accent-color:var(--olive);flex:none}
 .habit-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f3e8dc;color:#806f61;flex:none}
 .habit-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .habit-row>span:nth-of-type(2){display:flex;flex-direction:column;gap:2px;min-width:0}.habit-row b{font-size:12px}.habit-row small{font-size:10px;color:var(--olive)}
 .habit-check{margin-left:auto;width:19px;height:19px;border:1px solid #d8cbbf;border-radius:50%;flex:none}
-.habit-row.done{background:#f0f1e9;border-color:#d9dfd0}.habit-row.done .habit-check{background:var(--sage);border-color:var(--sage);box-shadow:inset 0 0 0 4px #f0f1e9}
+.habit-row.done{background:#f0f1e9;border-color:#d9dfd0}.habit-row.done .habit-check{background:var(--olive);border-color:var(--olive);box-shadow:inset 0 0 0 4px #f0f1e9}
 .tracker-side{display:grid;gap:12px}.energy-scale{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.energy-level{padding:7px 1px!important}.energy-level small,.mood-level small{font-size:9px;color:var(--olive)}
 .mood-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .mood-level{padding:8px 2px!important;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fffefa;border:1px solid var(--line);border-radius:10px;color:var(--olive)}
 .mood-level svg{width:22px;height:22px;fill:none;stroke:#858b7f;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.mood-level.selected{background:var(--sage-soft)!important;border-color:var(--sage)!important}.mood-level.selected svg{stroke:#65775c}
+.mood-level.selected{background:var(--sage-soft)!important;border-color:var(--olive)!important}.mood-level.selected svg{stroke:#65775c}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .save-tracker-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 24px;padding:14px 18px;background:#f2eee6;border-radius:16px}
 .save-tracker-row p{margin:0}.home-evening{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.home-evening>div{flex:1;min-width:220px}.home-evening h3{font:400 21px Georgia,serif;margin:4px 0}
@@ -263,7 +263,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .affirmation-choices h2{margin-bottom:6px}
 .affirmation-list{display:grid;gap:7px;margin-top:14px}
 .affirmation-option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;font-size:13px;cursor:pointer}
-.affirmation-option input{margin:3px 0 0;accent-color:var(--sage);flex:none}
+.affirmation-option input{margin:3px 0 0;accent-color:var(--olive);flex:none}
 .affirmation-option.selected{border-color:#9ca98f;background:#eef1e9}
 .affirmation-audio .audio{margin-top:10px}
 .affirmation-audio audio,.meditation-audio-card audio{width:100%;margin-top:8px}
@@ -328,8 +328,8 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .movement-photo{object-position:center bottom!important}
 @media(max-width:760px){.movement-photo{object-position:center bottom!important}}
 
-.yoga-library-card{overflow:hidden}.yoga-library-content{padding:0 18px 18px}.yoga-library-empty{min-height:210px;border:1px dashed var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#f4f1e9,#e8ece3)}.yoga-library-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e5eadd;color:var(--sage);font:22px Georgia,serif;margin-bottom:12px}.yoga-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.yoga-video-card{margin:0;padding:15px;box-shadow:none}.yoga-video-card h3{margin:8px 0}.meditation-card-image{width:100%;height:150px;object-fit:cover;border-radius:13px;margin-bottom:14px}.meditation-hero>img{width:100%;height:210px;object-fit:cover;border-radius:15px;margin-bottom:16px}@media(max-width:760px){.yoga-video-grid{grid-template-columns:1fr}.meditation-card-image{height:185px}}
-.nutrition-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.nutrition-goal{display:flex;flex-direction:column;gap:8px;text-align:left;white-space:normal;background:#f4f1e9;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px}.nutrition-goal b{font-size:12px;letter-spacing:.04em}.nutrition-goal span{font-size:12px;line-height:1.45;font-weight:400}.nutrition-goal.on{background:var(--sage-soft);border-color:var(--sage);color:var(--ink)}.nutrition-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nutrition-levels span{background:#f1ece3;border-radius:12px;padding:12px 6px;text-align:center;font-weight:650;font-size:13px}.nutrition-coming{padding:13px;background:#f5efe6;border-radius:12px;color:var(--olive);font-size:13px}.movement-routine-note{padding:12px 0}.nutrition-intro{background:linear-gradient(120deg,#e8ece3,#f5e8dc)}@media(max-width:650px){.nutrition-goals{grid-template-columns:1fr}.nutrition-levels{grid-template-columns:repeat(2,1fr)}}
+.yoga-library-card{overflow:hidden}.yoga-library-content{padding:0 18px 18px}.yoga-library-empty{min-height:210px;border:1px dashed var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#f4f1e9,#e8ece3)}.yoga-library-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e5eadd;color:var(--olive);font:22px Georgia,serif;margin-bottom:12px}.yoga-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.yoga-video-card{margin:0;padding:15px;box-shadow:none}.yoga-video-card h3{margin:8px 0}.meditation-card-image{width:100%;height:150px;object-fit:cover;border-radius:13px;margin-bottom:14px}.meditation-hero>img{width:100%;height:210px;object-fit:cover;border-radius:15px;margin-bottom:16px}@media(max-width:760px){.yoga-video-grid{grid-template-columns:1fr}.meditation-card-image{height:185px}}
+.nutrition-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.nutrition-goal{display:flex;flex-direction:column;gap:8px;text-align:left;white-space:normal;background:#f4f1e9;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px}.nutrition-goal b{font-size:12px;letter-spacing:.04em}.nutrition-goal span{font-size:12px;line-height:1.45;font-weight:400}.nutrition-goal.on{background:var(--sage-soft);border-color:var(--olive);color:var(--ink)}.nutrition-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nutrition-levels span{background:#f1ece3;border-radius:12px;padding:12px 6px;text-align:center;font-weight:650;font-size:13px}.nutrition-coming{padding:13px;background:#f5efe6;border-radius:12px;color:var(--olive);font-size:13px}.movement-routine-note{padding:12px 0}.nutrition-intro{background:linear-gradient(120deg,#e8ece3,#f5e8dc)}@media(max-width:650px){.nutrition-goals{grid-template-columns:1fr}.nutrition-levels{grid-template-columns:repeat(2,1fr)}}
 .nutrition-form label,.nutrition-review label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;margin:12px 0}
 .nutrition-form input,.nutrition-form select,.nutrition-form textarea,.nutrition-review select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit}
 .nutrition-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
@@ -338,6 +338,11 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .nutrition-review{border-top:1px solid var(--line);padding:14px 0}
 @media(max-width:600px){.nutrition-fields{grid-template-columns:1fr}}
  .nutrition-equivalence-wrap{overflow-x:auto;margin-top:12px}.nutrition-equivalence{width:100%;border-collapse:collapse;font-size:13px}.nutrition-equivalence th,.nutrition-equivalence td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.nutrition-equivalence th:first-child{text-align:left}.nutrition-equivalence thead th{color:var(--brown);font-weight:600}.nutrition-equivalence td{font-variant-numeric:tabular-nums}.nutrition-day{border-top:1px solid var(--line);padding:12px 0}.nutrition-day summary{cursor:pointer;font-weight:600;color:var(--brown);padding:4px 0}.nutrition-menu-item{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.nutrition-menu-item b{font-weight:500}.nutrition-guidance{padding-left:20px}.nutrition-guidance li{margin:7px 0}
+.signup-nutrition{margin:22px 0 18px}.signup-divider{height:1px;background:var(--line);margin:18px 0}.signup-nutrition h3{margin:7px 0}.signup-nutrition>label,.signup-nutrition .nutrition-safety label{display:block;margin:10px 0}.signup-nutrition .nutrition-fields label{display:block;font-size:13px;font-weight:600}.signup-nutrition .nutrition-safety{margin:14px 0}.signup-nutrition .eyebrow{letter-spacing:.12em;color:var(--olive);font-size:11px;font-weight:700}
+
+/* Alimentación · planeación editorial y herramientas */
+.nutrition-week-card{padding:24px}.nutrition-week-wrap{overflow-x:auto;margin:18px -6px 0;padding:0 6px 8px}.nutrition-week-table{width:100%;min-width:1050px;border-collapse:separate;border-spacing:8px 10px;table-layout:fixed}.nutrition-week-table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);text-align:left;padding:8px}.nutrition-week-table thead th{background:#f0eee7;border-radius:10px;text-align:center}.nutrition-week-table tbody>tr>th{width:76px;font:16px Georgia,serif;text-transform:none;letter-spacing:0;color:var(--brown);vertical-align:top;padding:14px 4px}.nutrition-week-table td{vertical-align:top;background:#faf8f3;border:1px solid var(--line);border-radius:14px;padding:8px;width:19%}.nutrition-meal{min-width:0}.nutrition-food-photo{display:block;width:100%;aspect-ratio:2/1;border-radius:10px;object-fit:cover;background:#e9e5dc}.nutrition-meal-copy{padding:8px 2px 2px;display:grid;gap:7px}.nutrition-meal-copy>b{font-size:13px;line-height:1.35;font-weight:650}.nutrition-recipe{border:0;padding:0;margin:0}.nutrition-recipe summary{font-size:12px;color:var(--terra);font-weight:650;display:block}.nutrition-recipe-body{background:#f2eee6;border-radius:10px;padding:12px;margin-top:8px}.nutrition-recipe-body h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin:12px 0 7px;color:var(--olive)}.nutrition-recipe-body h4:first-child{margin-top:0}.recipe-ingredient{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #e2dbd0;font-size:12px}.recipe-ingredient span{flex:1}.recipe-ingredient b{text-align:right;font-weight:650}.recipe-note{font-size:11px;color:var(--olive);line-height:1.45}.nutrition-empty-meal{color:#c0b9ad;text-align:center;padding:30px 0}.nutrition-shopping-card .row{align-items:flex-end}.shopping-count{display:grid;text-align:right;line-height:1.2}.shopping-count b{font:22px Georgia,serif;color:var(--terra)}.shopping-count span{font-size:11px;color:var(--olive)}.shopping-progress{height:7px;border-radius:20px;background:#e9e4da;overflow:hidden;margin:12px 0 18px}.shopping-progress i{display:block;height:100%;background:linear-gradient(90deg,#87927b,#b96e55);border-radius:20px;transition:width .2s}.shopping-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shopping-category{background:#faf8f3;border:1px solid var(--line);border-radius:13px;padding:0 12px;margin:0}.shopping-category summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 0;list-style:none}.shopping-category summary::-webkit-details-marker{display:none}.shopping-category summary:after{content:'+';color:var(--terra);font-size:18px}.shopping-category[open] summary:after{content:'−'}.shopping-category summary small{font-size:11px;color:var(--olive);white-space:nowrap}.shopping-items{padding:0 0 8px}.shopping-item{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #eee9e0;cursor:pointer;font-size:12px}.shopping-item input{width:17px;height:17px;margin:0;accent-color:var(--olive)}.shopping-item-name{line-height:1.35}.shopping-item-amount{font-size:11px;color:var(--olive);text-align:right}.shopping-item input:checked+.shopping-item-name{text-decoration:line-through;color:#9b9c92}.shopping-footnote{margin-top:14px}.nutrition-guidance-card{background:linear-gradient(125deg,#f1f3ed,#f8eee6);border-color:#e4e7dd}.guidance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.guidance-grid article{display:flex;gap:10px;background:rgba(255,255,255,.6);border:1px solid rgba(135,146,123,.2);border-radius:13px;padding:13px}.guidance-grid article>span{font:18px Georgia,serif;color:var(--terra)}.guidance-grid b,.guidance-stages b{font-size:13px}.guidance-grid p,.guidance-stages p{font-size:12px;color:var(--olive);line-height:1.5;margin:6px 0 0}.guidance-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.guidance-stages article{background:#fffdf9;border:1px solid var(--line);border-radius:14px;padding:14px}.guidance-stages article>span{display:block;font-size:10px;letter-spacing:.1em;color:var(--olive);margin-bottom:8px}.nutrition-assigned-hero{background:linear-gradient(120deg,#e8ece3,#f3e5dc);border:0}.nutrition-hero-note{margin-top:14px;padding:12px 14px;border-left:2px solid var(--terra);background:rgba(255,255,255,.45);font:16px Georgia,serif;color:#5d6658}
+@media(max-width:760px){.shopping-categories{grid-template-columns:1fr}.guidance-grid,.guidance-stages{grid-template-columns:1fr}.nutrition-week-table{min-width:950px}.nutrition-week-card{padding:16px}.nutrition-week-wrap{margin-left:-10px;margin-right:-10px}.nutrition-week-table td{padding:7px}.nutrition-meal-copy>b{font-size:12px}.nutrition-food-photo{aspect-ratio:2/1}}
 </style>
 </head>
 <body>
@@ -355,6 +360,32 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
     <input id="auth-email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
     <label for="auth-password">Contraseña</label>
     <input id="auth-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+    <div id="signup-nutrition" class="signup-nutrition">
+      <div class="signup-divider"></div>
+      <div class="eyebrow">TU PUNTO DE PARTIDA</div>
+      <h3>Cuéntanos un poco sobre ti</h3>
+      <p class="muted">Esta valoración forma parte de la creación de tu cuenta. Con ella podremos recomendarte automáticamente la planeación más adecuada.</p>
+      <label for="su-goal">¿Qué te gustaría trabajar?</label>
+      <select id="su-goal" required><option value="">Selecciona tu objetivo</option><option value="ae">Alimentación equilibrada</option><option value="be">Bienestar y energía</option><option value="cc">Composición corporal</option></select>
+      <div class="nutrition-fields">
+        <label>Edad<input id="su-age" type="number" min="18" max="100" required placeholder="Años"></label>
+        <label>Sexo para la ecuación<select id="su-sex" required><option value="">Selecciona</option><option value="female">Mujer</option><option value="male">Hombre</option></select></label>
+        <label>Peso actual (kg)<input id="su-weight" type="number" min="30" max="300" step=".1" required placeholder="kg"></label>
+        <label>Estatura (cm)<input id="su-height" type="number" min="120" max="220" required placeholder="cm"></label>
+        <label>Actividad habitual<select id="su-activity" required><option value="">Selecciona</option><option value="1.2">Sedentaria</option><option value="1.375">Ligera · 1–3 días/semana</option><option value="1.55">Moderada · 3–5 días/semana</option><option value="1.725">Alta · 6–7 días/semana</option><option value="1.9">Muy alta</option></select></label>
+        <label>Patrón de alimentación<select id="su-pattern" required><option value="">Selecciona</option><option value="omnivore">Omnívoro</option><option value="vegetarian">Vegetariano</option><option value="vegan">Vegano</option><option value="other">Otro</option></select></label>
+      </div>
+      <label for="su-allergies">Alergias o intolerancias</label><textarea id="su-allergies" rows="2" placeholder="Escribe aquí si aplica"></textarea>
+      <label for="su-avoid">Alimentos que prefieres evitar</label><textarea id="su-avoid" rows="2" placeholder="Escribe aquí si aplica"></textarea>
+      <div class="nutrition-safety">
+        <b>Para cuidar que el plan sea adecuado</b>
+        <label>¿Estás embarazada?<select id="su-preg" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option></select></label>
+        <label>¿Estás lactando?<select id="su-lact" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option></select></label>
+        <label>¿Tienes alguna condición médica que debamos considerar?<select id="su-condition" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option></select></label>
+        <label>¿Tomas medicamentos que debamos considerar?<textarea id="su-meds" rows="2" placeholder="Escribe el nombre o déjalo vacío si no aplica"></textarea></label>
+        <label>¿Has tenido dificultades importantes con tu relación con la comida o un TCA?<select id="su-ed" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí / prefiero hablarlo en privado</option></select></label>
+      </div>
+    </div>
     <button id="auth-submit" type="button">Crear cuenta</button>
     <button id="auth-toggle" class="alt" type="button" style="margin-left:6px">Ya tengo una cuenta</button>
     <button id="forgot-password" class="alt hidden" type="button" style="margin-top:12px">¿Olvidaste tu contraseña?</button>
@@ -402,6 +433,8 @@ function renderAuth(){
   $('auth-name').classList.toggle('hidden', !signup);
   $('auth-name-label').classList.toggle('hidden', !signup);
   $('auth-name').required = signup;
+  $('signup-nutrition').classList.toggle('hidden', !signup);
+  $('signup-nutrition').querySelectorAll('input,select,textarea').forEach(el=>{el.disabled=!signup;el.required=signup&&['su-goal','su-age','su-sex','su-weight','su-height','su-activity','su-pattern','su-preg','su-lact','su-condition','su-ed'].includes(el.id);});
   $('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
   $('auth-submit').textContent = signup ? 'Crear cuenta' : 'Entrar';
   $('auth-toggle').textContent = signup ? 'Ya tengo una cuenta' : 'Crear una cuenta nueva';
@@ -416,7 +449,12 @@ async function submitAuth(){
   $('auth-submit').disabled = true;
   try {
     if(authMode==='signup'){
-      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:window.location.origin+window.location.pathname}});
+      const signupNutrition=$('signup-nutrition'),invalidSignup=signupNutrition.querySelector(':invalid');
+      if(invalidSignup){invalidSignup.reportValidity();return;}
+      const val=id=>$('su-'+id).value;
+      const intake={goal:val('goal'),age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
+      if(!intake.goal||!intake.age||!intake.equation_sex||!intake.weight||!intake.height||!intake.activity||!intake.pattern||!intake.pregnancy||!intake.lactation||!intake.condition||!intake.ed_history)return say('Completa tu valoración inicial para crear la cuenta.');
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,nutrition_intake:intake},emailRedirectTo:window.location.origin+window.location.pathname}});
       if(error) return say('No se pudo crear la cuenta: '+error.message);
       if(data.session){ say('Cuenta creada. Ya puedes continuar.'); await start(); }
       else say('Te enviamos un correo para confirmar tu cuenta. Confírmalo y después inicia sesión aquí.');
@@ -748,68 +786,84 @@ function calcNutrition(x){
  if(!age||!weight||!height||!activity||!x.equation_sex)return {status:'pending_review',reason:'Faltan datos para estimar requerimientos.'};
  if(age<18||age>65)return {status:'pending_review',reason:'Edad fuera del rango de asignación automática.'};
  if(x.pregnancy==='yes'||x.lactation==='yes'||x.condition==='yes'||x.ed_history==='yes')return {status:'pending_review',reason:'Requiere valoración profesional antes de asignar un plan.'};
+ const needsReview=value=>{const s=String(value||'').trim().toLowerCase();return !!s&&!/^(no|ninguno|ninguna|ningún|ningun(a)?|no aplica|no tengo|n\/a)$/i.test(s);};
+ if(needsReview(x.medications)||needsReview(x.allergies))return {status:'pending_review',reason:'Las alergias, intolerancias o medicamentos requieren revisión antes de liberar un plan.'};
+ if((x.pattern||'omnivore')!=='omnivore')return {status:'pending_review',reason:'El patrón de alimentación requiere ajustar y revisar el menú antes de asignarlo.'};
  const bmr=10*weight+6.25*height-5*age+(x.equation_sex==='male'?5:-161),tdee=bmr*activity,deficit=x.goal==='cc'?12:0,target=tdee*(1-deficit/100),levels=[1400,1600,1800,2000],chosen=levels.reduce((p,n)=>Math.abs(n-target)<Math.abs(p-target)?n:p);
- if(target<1350||target>2050)return {status:'needs_new_plan',reason:'El requerimiento estimado queda fuera de los planes disponibles.',bmr,tdee,target,deficit};
  const actualDeficit=(tdee-chosen)/tdee*100;
  if(x.goal==='cc'&&(actualDeficit<10||actualDeficit>15))return {status:'needs_new_plan',reason:'Los niveles disponibles no permiten mantener el déficit moderado previsto.',bmr,tdee,target,deficit,chosen};
  if(x.goal!=='cc'&&Math.abs(chosen-tdee)/tdee>.07)return {status:'needs_new_plan',reason:'Los niveles disponibles no se aproximan suficientemente al mantenimiento.',bmr,tdee,target,deficit,chosen};
- return {status:'pending_review',reason:'Cálculo preliminar listo; requiere validación profesional antes de liberar el menú.',bmr,tdee,target,deficit,chosen};
+ return {status:'assigned',reason:'Plan recomendado automáticamente con base en la valoración inicial.',bmr,tdee,target,deficit,chosen};
 }
 function vAlimentacion(){
- const x=nutritionIntake||{},g=x.goal||nutritionGoal;
- const goals=NUTRITION_GOALS.map(o=>'<option value="'+o.id+'" '+(g===o.id?'selected':'')+'>'+o.name+'</option>').join('');
  const assigned=nutritionAssignment?.status==='assigned';
+ const goal=nutritionAssignment?.goal||nutritionIntake?.goal||'ae';
  const kcal=String(nutritionAssignment?.energy_target_kcal||'');
- const eq=assigned&&nutritionEquivalences?.[nutritionAssignment.goal]?.[kcal]?.equivalents;
- const mealNames={desayuno:'Desayuno',colacion1:'Colación 1',comida:'Comida',colacion2:'Colación 2',cena:'Cena'};
- const menuDays=assigned?nutritionMenus?.plans?.[nutritionAssignment.goal]?.[kcal]?.days:null;
- const dayNames=nutritionMenus?.weekdays||['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
- const mealLabels={D:'Desayuno',M:'Comida',C1:'Colación 1',C2:'Colación 2',N:'Cena'};
- const recipeData=assigned?nutritionRecipes?.[nutritionAssignment.goal]?.recipes||{}:{};
  const levelIndex=({1400:1,1600:2,1800:3,2000:4})[Number(kcal)]||1;
- const renderMenuItem=item=>{
-  const code=item[0],label=mealLabels[code.split('-')[0]]||'Comida',recipe=recipeData[code];
-  let displayLabel=item[1];
-  if(nutritionAssignment.goal==='be'&&code==='D-4')displayLabel='Rollos de pechuga de pavo rostizada, rellenos de pollo y bañados en frijoles · enfrijoladas fingidas, ensalada y jugo de betabel';
-  if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(displayLabel)+'</b></div>';
+ const goalName=NUTRITION_GOALS.find(o=>o.id===goal)?.name||'Tu plan';
+ const eq=assigned?nutritionEquivalences?.[goal]?.[kcal]?.equivalents:null;
+ const menuDays=assigned?nutritionMenus?.plans?.[goal]?.[kcal]?.days:null;
+ const dayNames=nutritionMenus?.weekdays||['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+ const recipeData=assigned?nutritionRecipes?.[goal]?.recipes||{}:{};
+ const allMealCols=[['D','Desayuno'],['C1','Colación 1'],['M','Comida'],['C2','Colación 2'],['N','Cena']];
+ const presentMeals=new Set((menuDays||[]).flatMap(day=>day.map(item=>item[0].split('-')[0])));
+ const mealCols=allMealCols.filter(m=>presentMeals.has(m[0]));
+ const renderMeal=item=>{
+  if(!item)return '<div class="nutrition-empty-meal">—</div>';
+  const code=item[0],recipe=recipeData[code]||null;
+  let title=item[1];
+  if(goal==='be'&&code==='D-4')title='Rollos de pechuga de pavo rostizada, rellenos de pollo y bañados en frijoles (enfrijoladas fingidas), con ensalada y jugo de betabel';
+  const photoGroup=code.startsWith('D-')?'desayuno':code.startsWith('C1-')?'colacion1':code.startsWith('C2-')?'colacion2':code.startsWith('M-')?'comida':'cena';
+  const photoSets={
+   ae:{desayuno:'mi-plato-base.webp',colacion1:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion.webp',colacion2:'planeacion-flexible-comidas.webp',cena:'extra-alimentacion-2.webp'},
+   be:{desayuno:'extra-alimentacion-2.webp',colacion1:'mi-despensa-base.webp',comida:'extra-alimentacion-3.webp',colacion2:'planeacion-flexible-comidas.webp',cena:'extra-alimentacion.webp'},
+   cc:{desayuno:'extra-alimentacion-3.webp',colacion1:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion-2.webp',colacion2:'mi-despensa-base.webp',cena:'mi-plato-base.webp'}
+  };
+  const photoHtml='<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
+  if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="muted">Consulta la receta en tu guía semanal.</span></div></article>';
   const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
-  const ingredients=sourceRows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
+  const ingredientHtml=sourceRows.map(row=>{
+   const name=goal==='be'&&code==='D-4'&&/^Pechuga de pavo horneada$/i.test(row[0])?'Pechuga de pavo rostizada':row[0];
+   return '<div class="recipe-ingredient"><span>'+esc(name)+'</span><b>'+esc(row[levelIndex]||'—')+'</b></div>';
+  }).join('');
   const incomplete=sourceRows.filter(row=>/\bde$/.test(String(row[levelIndex]||''))).map(row=>row[0]);
-  const incompleteNote=incomplete.length?'<p class="muted">La guía no completa la unidad de: '+esc(incomplete.join(', '))+'. No añadimos una cantidad por suposición.</p>':'';
+  const incompleteNote=incomplete.length?'<p class="recipe-note">La guía no completa la unidad de: '+esc(incomplete.join(', '))+'. No añadimos una cantidad por suposición.</p>':'';
   let noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\s*/i,'');
-  if(nutritionAssignment.goal==='be'&&code==='D-4'&&!/fresas/i.test(noteText))noteText+=' fresas.';
-  if(nutritionAssignment.goal==='ae'&&code==='D-5')noteText+='; chorrito de leche; topping: 1 cda de yogurt griego o natural sin azúcar mezclado con 1 cda de crema de cacahuate.';
-  const noAmount=noteText?'<p class="muted"><b>Sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
+  if(goal==='be'&&code==='D-4'&&!/fresas/i.test(noteText))noteText+=' fresas.';
+  if(goal==='ae'&&code==='D-5')noteText+='; chorrito de leche; topping: 1 cda de yogurt griego o natural sin azúcar mezclado con 1 cda de crema de cacahuate.';
+  const noAmount=noteText?'<p class="recipe-note"><b>Ingredientes sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
   const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
-  const ingredientHtml=sourceRows.map(row=>'<li><b>'+esc(nutritionAssignment.goal==='be'&&code==='D-4'&&/^Pechuga de pavo horneada$/i.test(row[0])?'Pechuga de pavo rostizada':row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
-  const turkeyNote=nutritionAssignment.goal==='be'&&code==='D-4'?'<p class="muted">Para esta receta utiliza pechuga de pavo rostizada; puedes encontrar una opción en Costco. Se conservan las porciones de la guía: 2 rebanadas delgadas en los niveles de 1,400 y 1,600; 3 en 1,800 y 2,000.</p>':'';
-  return '<details class="nutrition-recipe"><summary><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(displayLabel)+'</b><small>Ver ingredientes y preparación</small></summary><div class="nutrition-recipe-body"><p><b>Ingredientes</b></p><ul>'+ingredientHtml+'</ul>'+incompleteNote+noAmount+turkeyNote+'<p><b>Preparación</b></p>'+fmt(steps)+'</div></details>';
+  const turkeyNote=goal==='be'&&code==='D-4'?'<p class="recipe-note">Utiliza pechuga de pavo rostizada. Porción de la guía: 2 rebanadas delgadas en los niveles de 1,400 y 1,600; 3 en 1,800 y 2,000.</p>':'';
+  const detail='<details class="nutrition-recipe"><summary>Ver ingredientes y preparación</summary><div class="nutrition-recipe-body"><h4>Ingredientes</h4>'+ingredientHtml+incompleteNote+noAmount+turkeyNote+'<h4>Preparación</h4>'+(steps?fmt(steps):'<p>La guía no incluye una preparación para este platillo.</p>')+'</div></details>';
+  return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b>'+detail+'</div></article>';
  };
- const menuCard=menuDays?'<section class="card"><h2>Tu menú · Semana 1</h2><p class="muted">Las cantidades se muestran de acuerdo con el plan que te fue asignado.</p>'+menuDays.map((day,i)=>'<details class="nutrition-day" '+(i===0?'open':'')+'><summary>'+dayNames[i]+'</summary>'+day.map(renderMenuItem).join('')+'</details>').join('')+'</section>':''; 
- const shoppingData=assigned?(nutritionAssignment.goal==='be'?nutritionShoppingBe:nutritionAssignment.goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
- const shoppingCard=shoppingData?'<section class="card"><h2>Lista del súper · Semana 1</h2><p class="muted">Cantidades acumuladas según tu plan asignado. Las categorías se pueden desplegar para consultar los ingredientes.</p>'+shoppingData.categories.map(([cat,rows])=>'<details class="nutrition-day"><summary>'+esc(cat)+'</summary><ul>'+rows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[Number(kcal)==1400?1:Number(kcal)==1600?2:Number(kcal)==1800?3:4])+'</li>').join('')+'</ul></details>').join('')+'<p class="muted">La lista corresponde a '+(nutritionAssignment.goal==='be'?'Bienestar y energía':nutritionAssignment.goal==='cc'?'Composición corporal':'Alimentación equilibrada')+', semana 1. Las cantidades están tomadas de la guía original.</p></section>':'';
- const subGroups=['Verduras','Frutas','Cereales','Leguminosas','Proteínas','Grasas'].filter(name=>eq&&eq[name]); 
- const subCard=assigned?'<section class="card"><h2>Intercambios de alimentos</h2><p class="muted">Puedes elegir otra opción del mismo grupo cuando quieras variar. Cada porción equivale a una unidad; respeta el número de equivalentes indicado para ese tiempo de comida. Si tienes alergias, intolerancias o indicaciones particulares, sigue tu valoración.</p><label for="nutrition-sub-group">Grupo de alimentos</label><select id="nutrition-sub-group">'+subGroups.map(name=>'<option value="'+name+'">'+name+'</option>').join('')+'</select><ul id="nutrition-sub-options" class="nutrition-guidance">'+nutritionSubstitutionOptions(nutritionAssignment.goal,subGroups[0]||'')+'</ul><p class="muted">Estas son opciones de intercambio verificadas para esta primera integración. Los alimentos no incluidos no deben asumirse como equivalentes.</p></section>':'';
- const eqCard=eq?'<section class="card"><h2>Tus equivalentes diarios</h2><p class="muted">Distribución de equivalentes de tu plan asignado. Consulta las porciones de cada alimento en el recetario.</p><div class="nutrition-equivalence-wrap"><table class="nutrition-equivalence"><thead><tr><th>Grupo</th>'+Object.keys(eq[Object.keys(eq)[0]]).map(k=>'<th>'+mealNames[k]+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+Object.entries(eq).map(([name,vals])=>'<tr><th>'+name+'</th>'+Object.values(vals).map(v=>'<td>'+(v===0?'—':v)+'</td>').join('')+'<td><b>'+Object.values(vals).reduce((a,b)=>a+b,0)+'</b></td></tr>').join('')+'</tbody></table></div></section>':'';
- const nutritionGuidance=assigned?'<section class="card"><h2>Cómo acompañar tu plan</h2><ul class="nutrition-guidance">'+(nutritionAssignment.goal==='ae'?'<li>No se eliminan alimentos: busca variedad y equilibrio en tus comidas.</li><li>Prefiere con mayor frecuencia proteínas magras, cereales integrales y alimentos poco procesados.</li><li>Modera embutidos y productos con exceso de azúcares añadidos, harinas refinadas y grasas saturadas o trans; no necesitas prohibirlos.</li>':nutritionAssignment.goal==='cc'?'<li>Prioriza proteínas magras y lácteos bajos en grasa; el huevo entero puede formar parte del plan.</li><li>Para las grasas, utiliza las porciones indicadas de aguacate, aceite de oliva y oleaginosas.</li><li>Limita grasas saturadas y trans y prioriza alimentos frescos o mínimamente procesados.</li>':'<li>Durante la semana 1, evita lácteos, harinas, azúcares añadidos, embutidos, carnes rojas y productos ultraprocesados.</li><li>Las opciones de cereales y tubérculos consideradas son quinoa, tortilla de maíz, tostadas deshidratadas, Salmas, elote, avena y camote. Un paquete individual de Salmas (3 piezas) equivale a 1 tostada regular.</li><li>Para las grasas, utiliza las porciones indicadas de aguacate, aceite de oliva y oleaginosas; evita grasas saturadas y trans.</li>')+'</ul><p class="muted">Las restricciones y opciones se ajustan por semana. Revisa siempre el plan y las indicaciones de tu valoración.</p></section>':'';
+ const menuCard=menuDays?'<section class="card nutrition-week-card"><div class="section-kicker">TU SEMANA EN LA MESA</div><h2>Planeación semanal</h2><p class="muted">Cada platillo incluye su fotografía, cantidades para tu plan y preparación.</p><div class="nutrition-week-wrap"><table class="nutrition-week-table"><thead><tr><th>Día</th>'+mealCols.map(m=>'<th>'+m[1]+'</th>').join('')+'</tr></thead><tbody>'+menuDays.map((day,i)=>{
+  const byMeal={};day.forEach(item=>byMeal[item[0].split('-')[0]]=item);
+  return '<tr><th>'+dayNames[i]+'</th>'+mealCols.map(m=>'<td>'+renderMeal(byMeal[m[0]])+'</td>').join('')+'</tr>';
+ }).join('')+'</tbody></table></div></section>':'';
+ const shoppingData=assigned?(goal==='be'?nutritionShoppingBe:goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
+ let bought=[];
+ const shoppingKey='retomando-super-'+(user?.id||'usuario')+'-'+goal+'-semana1';
+ try{bought=JSON.parse(localStorage.getItem(shoppingKey)||'[]');}catch(e){bought=[];}
+ const shoppingTotal=shoppingData?shoppingData.categories.reduce((n,c)=>n+c[1].length,0):0;
+ const shoppingCard=shoppingData?'<section class="card nutrition-shopping-card"><div class="section-kicker">ORGANIZA TU COMPRA</div><div class="row"><div><h2>Lista del súper</h2><p class="muted">Marca lo que ya tienes en casa o lo que ya compraste.</p></div><div class="shopping-count"><b data-shopping-count>'+bought.length+' / '+shoppingTotal+'</b><span>listos</span></div></div><div class="shopping-progress"><i data-shopping-progress style="width:'+(shoppingTotal?Math.min(100,bought.length/shoppingTotal*100):0)+'%"></i></div><div class="shopping-categories">'+shoppingData.categories.map(([cat,rows],ci)=>'<details class="shopping-category" '+(ci===0?'open':'')+'><summary><span>'+esc(cat)+'</span><small>'+rows.length+' productos</small></summary><div class="shopping-items">'+rows.map((row,ri)=>{
+  const key=ci+'-'+ri,amount=row[Number(kcal)===1400?1:Number(kcal)===1600?2:Number(kcal)===1800?3:4];
+  const caution=goal==='ae'&&/^(Pechuga de pavo horneada|Pan de masa madre|Pasta cocida|Crema|Mantequilla de vaca)$/i.test(row[0]);
+  return '<label class="shopping-item"><input type="checkbox" data-shop-check="'+key+'" '+(bought.includes(key)?'checked':'')+'><span class="shopping-item-name">'+esc(row[0])+(caution?' <sup>*</sup>':'')+'</span><span class="shopping-item-amount">'+esc(amount||'—')+'</span></label>';
+ }).join('')+'</div></details>').join('')+'</div><p class="muted shopping-footnote">Cantidades acumuladas para la semana 1, calculadas con tu plan asignado.</p>'+(goal==='ae'?'<p class="shopping-footnote"><b>* Para moderar, no para eliminar.</b> Puedes incluir estos alimentos; procura cuidar frecuencia y porción, y cuando sea posible elige versiones integrales, magras o menos procesadas.</p>':'')+'</section>':'';
+ const subGroups=['Verduras','Frutas','Cereales','Leguminosas','Proteínas','Grasas'].filter(name=>eq&&eq[name]);
+ const subCard=assigned?'<section class="card"><div class="section-kicker">FLEXIBILIDAD</div><h2>Intercambios de alimentos</h2><p class="muted">Si quieres variar, elige otra opción del mismo grupo y conserva la porción equivalente.</p><label for="nutrition-sub-group">Grupo de alimentos</label><select id="nutrition-sub-group">'+subGroups.map(name=>'<option value="'+name+'">'+name+'</option>').join('')+'</select><ul id="nutrition-sub-options" class="nutrition-guidance">'+nutritionSubstitutionOptions(goal,subGroups[0]||'')+'</ul><p class="muted">Solo aparecen opciones verificadas para este objetivo. Si un alimento no está en la lista, no asumas que equivale a otro.</p></section>':'';
+ const mealNames={desayuno:'Desayuno',colacion1:'Colación 1',comida:'Comida',colacion2:'Colación 2',cena:'Cena'};
+ const eqCard=eq?'<section class="card"><div class="section-kicker">TU DISTRIBUCIÓN</div><h2>Equivalentes diarios</h2><p class="muted">Esta tabla te ayuda a reconocer cómo se distribuyen los grupos de alimentos durante el día.</p><div class="nutrition-equivalence-wrap"><table class="nutrition-equivalence"><thead><tr><th>Grupo</th>'+Object.keys(eq[Object.keys(eq)[0]]).map(k=>'<th>'+mealNames[k]+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+Object.entries(eq).map(([name,vals])=>'<tr><th>'+name+'</th>'+Object.values(vals).map(v=>'<td>'+(v===0?'—':v)+'</td>').join('')+'<td><b>'+Object.values(vals).reduce((a,b)=>a+b,0)+'</b></td></tr>').join('')+'</tbody></table></div></section>':'';
+ let guidance='';
+ if(goal==='ae')guidance='<div class="guidance-grid"><article><span>01</span><div><b>Prioriza variedad</b><p>Incluye diferentes frutas, verduras, cereales y fuentes de proteína a lo largo de la semana.</p></div></article><article><span>02</span><div><b>Elige con mayor frecuencia</b><p>Proteínas magras, cereales integrales y alimentos frescos o mínimamente procesados.</p></div></article><article><span>03</span><div><b>Modera, sin prohibir</b><p>Embutidos y productos con exceso de azúcares añadidos, harinas refinadas y grasas saturadas o trans. No necesitas eliminar alimentos.</p></div></article></div>';
+ if(goal==='cc')guidance='<div class="guidance-grid"><article><span>01</span><div><b>Incluye proteína suficiente</b><p>Prioriza opciones magras y lácteos bajos en grasa. El huevo entero también puede formar parte de tu alimentación.</p></div></article><article><span>02</span><div><b>Elige tus fuentes de grasa</b><p>Utiliza las porciones indicadas de aguacate, aceite de oliva y oleaginosas.</p></div></article><article><span>03</span><div><b>Cuida la calidad</b><p>Prefiere alimentos frescos o mínimamente procesados y limita las grasas saturadas y trans.</p></div></article></div>';
+ if(goal==='be')guidance='<div class="guidance-stages"><article><span>SEMANA 1</span><b>Una pausa a ciertos alimentos</b><p>Sin lácteos, harinas, azúcares añadidos, embutidos, carnes rojas ni productos ultraprocesados. Las opciones de cereales y tubérculos son quinoa, tortilla de maíz, tostadas deshidratadas, Salmas, elote, avena y camote. Un paquete individual de Salmas (3 piezas) equivale a 1 tostada regular.</p></article><article><span>SEMANA 2</span><b>Ampliamos algunas opciones</b><p>Se incorporan arroz, pan pita, papa y kéfir natural sin azúcar. Se mantienen las indicaciones de la primera semana; el kéfir es la única incorporación láctea de esta etapa.</p></article><article><span>SEMANA 3</span><b>Integramos con intención</b><p>Se incorporan lácteos bajos en grasa, como panela, y carne roja hasta una vez por semana. Los embutidos continúan excluidos y se mantienen las demás indicaciones.</p></article></div>';
+ const guidanceCard=assigned?'<section class="card nutrition-guidance-card"><div class="section-kicker">PARA ACOMPAÑARTE</div><h2>Recomendaciones para tu objetivo</h2>'+guidance+'</section>':'';
  let admin='';
- if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada de administración. Los cálculos no se muestran a participantes.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><p class="muted">Estimación preliminar: '+(calcNutrition(r.intake||{}).status==='needs_new_plan'?'sin nivel compatible · requiere ajuste profesional':(calcNutrition(r.intake||{}).chosen?calcNutrition(r.intake||{}).chosen+' kcal · '+esc(calcNutrition(r.intake||{}).status):'requiere revisión de datos'))+'</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona manualmente</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'" '+(calcNutrition(r.intake||{}).status==='pending_review'&&calcNutrition(r.intake||{}).chosen===n?'selected':'')+'>'+n+' kcal'+(calcNutrition(r.intake||{}).chosen===n?' · sugerido':'')+'</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
- return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+
- (assigned?'<section class="card"><div class="section-kicker">TU PLAN</div><h2>'+NUTRITION_GOALS.find(o=>o.id===nutritionAssignment.goal)?.name+'</h2><p>Tu plan está asignado. Aquí encontrarás menú, porciones, recetas y equivalencias.</p>'+menuCard+subCard+eqCard+shoppingCard+nutritionGuidance+'</section>':'<section class="card"><h2>Tu plan de alimentación</h2><p>Completa tu valoración para que podamos revisar qué planeación corresponde a tus necesidades.</p><p class="muted">No necesitas elegir cantidades ni calcular calorías.</p>'+(nutritionAssignment?'<div class="nutrition-coming">Tu valoración está pendiente de revisión profesional.</div>':'')+'</section>')+
- '<section class="card"><h2>Tu valoración nutricional</h2><p class="muted">Tus datos son privados. La estimación es orientativa y no sustituye una valoración profesional.</p><form id="nutrition-intake-form"><label>¿Qué te gustaría trabajar?<select id="ni-goal" required>'+goals+'</select></label><div class="nutrition-fields">'+
- '<label>Edad<input id="ni-age" type="number" min="18" max="100" required value="'+esc(x.age||'')+'"></label>'+
- '<label>Sexo para la ecuación<select id="ni-sex" required><option value="">Selecciona</option><option value="female" '+(x.equation_sex==='female'?'selected':'')+'>Mujer</option><option value="male" '+(x.equation_sex==='male'?'selected':'')+'>Hombre</option></select></label>'+
- '<label>Peso actual (kg)<input id="ni-weight" type="number" min="30" max="300" step=".1" required value="'+esc(x.weight||'')+'"></label>'+
- '<label>Estatura (cm)<input id="ni-height" type="number" min="120" max="220" required value="'+esc(x.height||'')+'"></label>'+
- '<label>Actividad habitual<select id="ni-activity" required><option value="">Selecciona</option>'+[['1.2','Sedentaria'],['1.375','Ligera (1–3 días/semana)'],['1.55','Moderada (3–5 días/semana)'],['1.725','Alta (6–7 días/semana)'],['1.9','Muy alta']].map(o=>'<option value="'+o[0]+'" '+(+x.activity===+o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'+
- '<label>Patrón de alimentación<select id="ni-pattern"><option value="omnivore" '+((x.pattern||"omnivore")==="omnivore"?"selected":"")+'>Omnívoro</option><option value="vegetarian" '+(x.pattern==="vegetarian"?"selected":"")+'>Vegetariano</option><option value="vegan" '+(x.pattern==="vegan"?"selected":"")+'>Vegano</option><option value="other" '+(x.pattern==="other"?"selected":"")+'>Otro</option></select></label></div>'+
- '<label>Alergias o intolerancias<textarea id="ni-allergies" rows="2">'+esc(x.allergies||'')+'</textarea></label><label>Alimentos que prefieres evitar<textarea id="ni-avoid" rows="2">'+esc(x.avoid||'')+'</textarea></label>'+
- '<div class="nutrition-safety"><b>Antes de asignar un plan</b>'+
- '<label>¿Estás embarazada?<select id="ni-preg"><option value="no">No</option><option value="yes" '+(x.pregnancy==='yes'?'selected':'')+'>Sí</option></select></label>'+
- '<label>¿Estás lactando?<select id="ni-lact"><option value="no">No</option><option value="yes" '+(x.lactation==='yes'?'selected':'')+'>Sí</option></select></label>'+
- '<label>¿Tienes una condición médica que influya en tu alimentación?<select id="ni-condition"><option value="no">No</option><option value="yes" '+(x.condition==='yes'?'selected':'')+'>Sí</option></select></label>'+
- '<label>¿Tomas medicamentos que debamos considerar?<textarea id="ni-meds" rows="2">'+esc(x.medications||'')+'</textarea></label>'+
- '<label>¿Has tenido dificultades importantes con tu relación con la comida o un TCA?<select id="ni-ed"><option value="no">No</option><option value="yes" '+(x.ed_history==='yes'?'selected':'')+'>Sí / prefiero hablarlo en privado</option></select></label></div><button type="submit">Guardar mi valoración</button></form></section>'+admin;
+ if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada. Aquí aparecen las valoraciones que requieren revisión profesional o un plan nuevo.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><p class="muted">'+esc(calcNutrition(r.intake||{}).reason||'Revisión pendiente')+'</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona plan</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'">'+n+' kcal</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
+ const statusCard=assigned?'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>'+esc(goalName)+'</h2><p>Tu planeación está lista. Encuentra aquí tus comidas, recetas, porciones y recomendaciones para acompañar tu proceso.</p><div class="nutrition-hero-note">Una semana organizada, con espacio para disfrutar y adaptar tus comidas.</div></section>':'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>Estamos preparando tu recomendación</h2><p>'+(nutritionIntake?'Tu valoración inicial ya está guardada.':'No encontramos una valoración inicial asociada a esta cuenta.')+'</p><p class="muted">'+esc(nutritionAssignment?.review_reason||'Si tu valoración requiere una revisión profesional, te avisaremos antes de liberar un plan.')+'</p></section>';
+ return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+statusCard+menuCard+guidanceCard+eqCard+subCard+shoppingCard+admin;
 }
 async function saveNutritionIntake(ev){
  ev.preventDefault();const val=id=>document.getElementById('ni-'+id)?.value||'',goal=val('goal');
@@ -817,9 +871,9 @@ async function saveNutritionIntake(ev){
  const {error}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
  if(error)return say('No se pudo guardar tu valoración: '+error.message);
  const q=calcNutrition(intake);
- const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
- if(e)return say('Valoración guardada; error al crear revisión: '+e.message);
- nutritionIntake=intake;nutritionAssignment={...q,goal};say('Valoración guardada. Tu plan queda pendiente de revisión profesional.');draw();
+ const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.chosen?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(e)return say('Valoración guardada; error al crear la recomendación: '+e.message);
+ nutritionIntake=intake;nutritionAssignment={...q,goal,energy_target_kcal:q.status==='assigned'?q.chosen:null};say(q.status==='assigned'?'Tu plan fue recomendado automáticamente.':'Tu valoración necesita revisión profesional antes de asignar un plan.');draw();
 }
 async function saveNutritionAssignment(id,goal){
  const kcal=Number(document.querySelector('[data-plan-user="'+id+'"]')?.value);if(!kcal)return say('Selecciona un plan.');
@@ -858,8 +912,29 @@ async function loadNutritionData(){
   }));
  }
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
+ if(i.data?.intake&&a.data?.status!=='assigned'){
+  const intake={...i.data.intake,goal:i.data.goal}, q=calcNutrition(intake);
+  if(q.status==='assigned'){
+   const {error:upErr}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal:i.data.goal,plan_code:i.data.goal+'-'+q.chosen,energy_target_kcal:q.chosen,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:'assigned',review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(!upErr)a.data={goal:i.data.goal,plan_code:i.data.goal+'-'+q.chosen,energy_target_kcal:q.chosen,status:'assigned',review_reason:q.reason};
+  }
+ }
+ if(!i.data?.intake&&user.user_metadata?.nutrition_intake){
+  const intake=user.user_metadata.nutrition_intake, goal=intake.goal, q=calcNutrition(intake);
+  const {error:ie}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(!ie){
+   const {error:ae}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.chosen&&q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(!ae){i.data={goal,intake};a.data={goal,plan_code:q.chosen&&q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,status:q.status,review_reason:q.reason};}
+  }
+ }
  nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
- if(isAdmin){const all=await sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID);if(!all.error)adminNutritionRows=all.data||[];}
+ if(isAdmin){
+  const [all,assignments]=await Promise.all([sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID),sb.from('nutrition_assignments').select('user_id,status,review_reason').eq('program_id',PID)]);
+  if(!all.error&&!assignments.error){
+   const states=Object.fromEntries((assignments.data||[]).map(x=>[x.user_id,x]));
+   adminNutritionRows=(all.data||[]).filter(x=>states[x.user_id]?.status!=='assigned').map(x=>({...x,status:states[x.user_id]?.status,review_reason:states[x.user_id]?.review_reason}));
+  }
+ }
 }
 function vMov(){
 
@@ -1129,6 +1204,15 @@ function draw(){
   const nf=$('nutrition-intake-form'); if(nf) nf.onsubmit=saveNutritionIntake;
   document.querySelectorAll('[data-assign-user]').forEach(b=>b.onclick=()=>saveNutritionAssignment(b.dataset.assignUser,b.dataset.goal));
   if($('nutrition-sub-group'))$('nutrition-sub-group').onchange=()=>{const group=$('nutrition-sub-group').value;const list=$('nutrition-sub-options');if(list)list.innerHTML=nutritionSubstitutionOptions(nutritionAssignment.goal,group);};
+  document.querySelectorAll('[data-shop-check]').forEach(box=>box.onchange=()=>{
+   const key=box.dataset.shopCheck,storageKey='retomando-super-'+(user?.id||'usuario')+'-'+(nutritionAssignment?.goal||'ae')+'-semana1';
+   let checked=[];try{checked=JSON.parse(localStorage.getItem(storageKey)||'[]');}catch(e){checked=[];}
+   checked=box.checked?[...new Set([...checked,key])]:checked.filter(x=>x!==key);
+   localStorage.setItem(storageKey,JSON.stringify(checked));
+   const total=document.querySelectorAll('[data-shop-check]').length,done=document.querySelectorAll('[data-shop-check]:checked').length;
+   const count=$('[data-shopping-count]'),bar=$('[data-shopping-progress]');
+   if(count)count.textContent=done+' / '+total;if(bar)bar.style.width=(total?done/total*100:0)+'%';
+  });
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
   document.querySelectorAll('[data-open-guide]').forEach(b=>b.onclick=()=>{selectedGuide=b.dataset.openGuide;boxView='guide';draw();});
   document.querySelectorAll('[data-open-tool]').forEach(b=>b.onclick=()=>{selectedTool=b.dataset.openTool;boxView='tool';draw();});
