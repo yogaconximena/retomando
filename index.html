@@ -804,7 +804,6 @@ function vAlimentacion(){
  const dayNames=nutritionMenus?.weekdays||['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
  const recipeData=assigned?nutritionRecipes?.[goal]?.recipes||{}:{};
  const mealCols=[['D','Desayuno'],['C1','Colación 1'],['M','Comida'],['C2','Colación 2'],['N','Cena']];
- const photoIndex=(code)=>nutritionPhotoMap?.[goal]?.[code];
  const renderMeal=item=>{
   if(!item)return '<div class="nutrition-empty-meal">—</div>';
   const code=item[0],recipe=recipeData[code]||null;
@@ -905,6 +904,13 @@ async function loadNutritionData(){
   }));
  }
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
+ if(i.data?.intake&&a.data?.status!=='assigned'){
+  const intake={...i.data.intake,goal:i.data.goal}, q=calcNutrition(intake);
+  if(q.status==='assigned'){
+   const {error:upErr}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal:i.data.goal,plan_code:i.data.goal+'-'+q.chosen,energy_target_kcal:q.chosen,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:'assigned',review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(!upErr)a.data={goal:i.data.goal,plan_code:i.data.goal+'-'+q.chosen,energy_target_kcal:q.chosen,status:'assigned',review_reason:q.reason};
+  }
+ }
  if(!i.data?.intake&&user.user_metadata?.nutrition_intake){
   const intake=user.user_metadata.nutrition_intake, goal=intake.goal, q=calcNutrition(intake);
   const {error:ie}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
