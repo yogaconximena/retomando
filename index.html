@@ -829,7 +829,7 @@ function vAlimentacion(){
   const noAmount=noteText?'<p class="recipe-note"><b>Ingredientes sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
   const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
   const turkeyNote=goal==='be'&&code==='D-4'?'<p class="recipe-note">Utiliza pechuga de pavo rostizada. Porción de la guía: 2 rebanadas delgadas en los niveles de 1,400 y 1,600; 3 en 1,800 y 2,000.</p>':'';
-  const detail='<details class="nutrition-recipe"><summary>Ver ingredientes y preparación</summary><div class="nutrition-recipe-body"><h4>Ingredientes</h4>'+ingredientHtml+noAmount+turkeyNote+'<h4>Preparación</h4>'+(steps?fmt(steps):'<p>La guía no incluye una preparación para este platillo.</p>')+'</div></details>';
+  const detail='<details class="nutrition-recipe"><summary>Ver ingredientes y preparación</summary><div class="nutrition-recipe-body"><h4>Ingredientes</h4>'+ingredientHtml+incompleteNote+noAmount+turkeyNote+'<h4>Preparación</h4>'+(steps?fmt(steps):'<p>La guía no incluye una preparación para este platillo.</p>')+'</div></details>';
   return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b>'+detail+'</div></article>';
  };
  const menuCard=menuDays?'<section class="card nutrition-week-card"><div class="section-kicker">TU SEMANA EN LA MESA</div><h2>Planeación semanal</h2><p class="muted">Cada platillo incluye su fotografía, cantidades para tu plan y preparación.</p><div class="nutrition-week-wrap"><table class="nutrition-week-table"><thead><tr><th>Día</th>'+mealCols.map(m=>'<th>'+m[1]+'</th>').join('')+'</tr></thead><tbody>'+menuDays.map((day,i)=>{
