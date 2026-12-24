@@ -338,6 +338,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .nutrition-review{border-top:1px solid var(--line);padding:14px 0}
 @media(max-width:600px){.nutrition-fields{grid-template-columns:1fr}}
  .nutrition-equivalence-wrap{overflow-x:auto;margin-top:12px}.nutrition-equivalence{width:100%;border-collapse:collapse;font-size:13px}.nutrition-equivalence th,.nutrition-equivalence td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.nutrition-equivalence th:first-child{text-align:left}.nutrition-equivalence thead th{color:var(--brown);font-weight:600}.nutrition-equivalence td{font-variant-numeric:tabular-nums}.nutrition-day{border-top:1px solid var(--line);padding:12px 0}.nutrition-day summary{cursor:pointer;font-weight:600;color:var(--brown);padding:4px 0}.nutrition-menu-item{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.nutrition-menu-item b{font-weight:500}.nutrition-guidance{padding-left:20px}.nutrition-guidance li{margin:7px 0}
+.signup-nutrition{margin:22px 0 18px}.signup-divider{height:1px;background:var(--line);margin:18px 0}.signup-nutrition h3{margin:7px 0}.signup-nutrition>label,.signup-nutrition .nutrition-safety label{display:block;margin:10px 0}.signup-nutrition .nutrition-fields label{display:block;font-size:13px;font-weight:600}.signup-nutrition .nutrition-safety{margin:14px 0}.signup-nutrition .eyebrow{letter-spacing:.12em;color:var(--sage);font-size:11px;font-weight:700}
 </style>
 </head>
 <body>
@@ -355,6 +356,32 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
     <input id="auth-email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
     <label for="auth-password">Contraseña</label>
     <input id="auth-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+    <div id="signup-nutrition" class="signup-nutrition">
+      <div class="signup-divider"></div>
+      <div class="eyebrow">TU PUNTO DE PARTIDA</div>
+      <h3>Cuéntanos un poco sobre ti</h3>
+      <p class="muted">Esta valoración forma parte de la creación de tu cuenta. Con ella podremos recomendarte automáticamente la planeación más adecuada.</p>
+      <label for="su-goal">¿Qué te gustaría trabajar?</label>
+      <select id="su-goal" required><option value="">Selecciona tu objetivo</option><option value="ae">Alimentación equilibrada</option><option value="be">Bienestar y energía</option><option value="cc">Composición corporal</option></select>
+      <div class="nutrition-fields">
+        <label>Edad<input id="su-age" type="number" min="18" max="100" required placeholder="Años"></label>
+        <label>Sexo para la ecuación<select id="su-sex" required><option value="">Selecciona</option><option value="female">Mujer</option><option value="male">Hombre</option></select></label>
+        <label>Peso actual (kg)<input id="su-weight" type="number" min="30" max="300" step=".1" required placeholder="kg"></label>
+        <label>Estatura (cm)<input id="su-height" type="number" min="120" max="220" required placeholder="cm"></label>
+        <label>Actividad habitual<select id="su-activity" required><option value="">Selecciona</option><option value="1.2">Sedentaria</option><option value="1.375">Ligera · 1–3 días/semana</option><option value="1.55">Moderada · 3–5 días/semana</option><option value="1.725">Alta · 6–7 días/semana</option><option value="1.9">Muy alta</option></select></label>
+        <label>Patrón de alimentación<select id="su-pattern" required><option value="">Selecciona</option><option value="omnivore">Omnívoro</option><option value="vegetarian">Vegetariano</option><option value="vegan">Vegano</option><option value="other">Otro</option></select></label>
+      </div>
+      <label for="su-allergies">Alergias o intolerancias</label><textarea id="su-allergies" rows="2" placeholder="Escribe aquí si aplica"></textarea>
+      <label for="su-avoid">Alimentos que prefieres evitar</label><textarea id="su-avoid" rows="2" placeholder="Escribe aquí si aplica"></textarea>
+      <div class="nutrition-safety">
+        <b>Para cuidar que el plan sea adecuado</b>
+        <label>¿Estás embarazada?<select id="su-preg" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option></select></label>
+        <label>¿Estás lactando?<select id="su-lact" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option></select></label>
+        <label>¿Tienes alguna condición médica que debamos considerar?<select id="su-condition" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option></select></label>
+        <label>¿Tomas medicamentos que debamos considerar?<textarea id="su-meds" rows="2" placeholder="Escribe el nombre o déjalo vacío si no aplica"></textarea></label>
+        <label>¿Has tenido dificultades importantes con tu relación con la comida o un TCA?<select id="su-ed" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí / prefiero hablarlo en privado</option></select></label>
+      </div>
+    </div>
     <button id="auth-submit" type="button">Crear cuenta</button>
     <button id="auth-toggle" class="alt" type="button" style="margin-left:6px">Ya tengo una cuenta</button>
     <button id="forgot-password" class="alt hidden" type="button" style="margin-top:12px">¿Olvidaste tu contraseña?</button>
@@ -402,6 +429,8 @@ function renderAuth(){
   $('auth-name').classList.toggle('hidden', !signup);
   $('auth-name-label').classList.toggle('hidden', !signup);
   $('auth-name').required = signup;
+  $('signup-nutrition').classList.toggle('hidden', !signup);
+  $('signup-nutrition').querySelectorAll('input,select,textarea').forEach(el=>{el.disabled=!signup;el.required=signup&&['su-goal','su-age','su-sex','su-weight','su-height','su-activity','su-pattern','su-preg','su-lact','su-condition','su-ed'].includes(el.id);});
   $('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
   $('auth-submit').textContent = signup ? 'Crear cuenta' : 'Entrar';
   $('auth-toggle').textContent = signup ? 'Ya tengo una cuenta' : 'Crear una cuenta nueva';
@@ -416,7 +445,10 @@ async function submitAuth(){
   $('auth-submit').disabled = true;
   try {
     if(authMode==='signup'){
-      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:window.location.origin+window.location.pathname}});
+      const val=id=>$('su-'+id).value;
+      const intake={goal:val('goal'),age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
+      if(!intake.goal||!intake.age||!intake.equation_sex||!intake.weight||!intake.height||!intake.activity||!intake.pattern||!intake.pregnancy||!intake.lactation||!intake.condition||!intake.ed_history)return say('Completa tu valoración inicial para crear la cuenta.');
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,nutrition_intake:intake},emailRedirectTo:window.location.origin+window.location.pathname}});
       if(error) return say('No se pudo crear la cuenta: '+error.message);
       if(data.session){ say('Cuenta creada. Ya puedes continuar.'); await start(); }
       else say('Te enviamos un correo para confirmar tu cuenta. Confírmalo y después inicia sesión aquí.');
