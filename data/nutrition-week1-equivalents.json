@@ -1,1 +1,564 @@
-placeholder
+{
+  "ae": {
+    "1400": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Leguminosas": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    },
+    "1600": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 1,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 0.5,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Leguminosas": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    },
+    "1800": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 1,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 1,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Leguminosas": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 2.5
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    },
+    "2000": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 1,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 1.5,
+          "comida": 1,
+          "colacion2": 1.5,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 4,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Leguminosas": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 3,
+          "colacion1": 0,
+          "comida": 4,
+          "colacion2": 0,
+          "cena": 3
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    }
+  },
+  "cc": {
+    "1400": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 2.5,
+          "colacion2": 0,
+          "cena": 1.5
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 3
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 1.5,
+          "colacion1": 0,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    },
+    "1600": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 2.5,
+          "colacion2": 0,
+          "cena": 1.5
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 2.5,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Proteínas": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 4,
+          "colacion2": 0,
+          "cena": 3
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 1.5,
+          "colacion1": 0,
+          "comida": 1,
+          "colacion2": 1.5,
+          "cena": 1
+        }
+      }
+    },
+    "1800": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 1,
+          "comida": 2.5,
+          "colacion2": 0,
+          "cena": 1.5
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 0.5,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 1,
+          "colacion1": 0,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Proteínas": {
+          "desayuno": 3,
+          "colacion1": 0,
+          "comida": 4,
+          "colacion2": 0,
+          "cena": 3.5
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 1.5,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 1.5,
+          "cena": 1
+        }
+      }
+    },
+    "2000": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "colacion1": 1,
+          "comida": 2.5,
+          "colacion2": 0,
+          "cena": 1.5
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "colacion1": 1,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 2,
+          "colacion1": 0,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Proteínas": {
+          "desayuno": 3,
+          "colacion1": 0,
+          "comida": 4.5,
+          "colacion2": 0,
+          "cena": 4
+        },
+        "Leche": {
+          "desayuno": 0,
+          "colacion1": 0,
+          "comida": 0,
+          "colacion2": 1.5,
+          "cena": 0
+        },
+        "Grasas": {
+          "desayuno": 1.5,
+          "colacion1": 0,
+          "comida": 2,
+          "colacion2": 1.5,
+          "cena": 1
+        }
+      }
+    }
+  },
+  "be": {
+    "1400": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "comida": 2,
+          "colacion2": 1,
+          "cena": 1
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 0,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Leguminosas": {
+          "desayuno": 0.5,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 2,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 2.5
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    },
+    "1600": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "comida": 2,
+          "colacion2": 1.5,
+          "cena": 1.5
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 0,
+          "comida": 2,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Leguminosas": {
+          "desayuno": 1,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 2,
+          "comida": 4,
+          "colacion2": 0,
+          "cena": 3
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "comida": 1,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    },
+    "1800": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "comida": 2,
+          "colacion2": 1.5,
+          "cena": 1.5
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 1,
+          "comida": 2.5,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Leguminosas": {
+          "desayuno": 1,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 3,
+          "comida": 4,
+          "colacion2": 0,
+          "cena": 3
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "comida": 2,
+          "colacion2": 1,
+          "cena": 1
+        }
+      }
+    },
+    "2000": {
+      "equivalents": {
+        "Verduras": {
+          "desayuno": 1,
+          "comida": 2,
+          "colacion2": 1.5,
+          "cena": 1.5
+        },
+        "Frutas": {
+          "desayuno": 1,
+          "comida": 1,
+          "colacion2": 2,
+          "cena": 0
+        },
+        "Cereales": {
+          "desayuno": 1,
+          "comida": 3,
+          "colacion2": 0,
+          "cena": 2
+        },
+        "Leguminosas": {
+          "desayuno": 1,
+          "comida": 0,
+          "colacion2": 0,
+          "cena": 1
+        },
+        "Proteínas": {
+          "desayuno": 3,
+          "comida": 4,
+          "colacion2": 0,
+          "cena": 4
+        },
+        "Grasas": {
+          "desayuno": 2,
+          "comida": 2,
+          "colacion2": 2,
+          "cena": 1
+        }
+      }
+    }
+  }
+}
