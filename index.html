@@ -329,6 +329,15 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 @media(max-width:760px){.movement-photo{object-position:center bottom!important}}
 
 .yoga-library-card{overflow:hidden}.yoga-library-content{padding:0 18px 18px}.yoga-library-empty{min-height:210px;border:1px dashed var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#f4f1e9,#e8ece3)}.yoga-library-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e5eadd;color:var(--sage);font:22px Georgia,serif;margin-bottom:12px}.yoga-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.yoga-video-card{margin:0;padding:15px;box-shadow:none}.yoga-video-card h3{margin:8px 0}.meditation-card-image{width:100%;height:150px;object-fit:cover;border-radius:13px;margin-bottom:14px}.meditation-hero>img{width:100%;height:210px;object-fit:cover;border-radius:15px;margin-bottom:16px}@media(max-width:760px){.yoga-video-grid{grid-template-columns:1fr}.meditation-card-image{height:185px}}
+.nutrition-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.nutrition-goal{display:flex;flex-direction:column;gap:8px;text-align:left;white-space:normal;background:#f4f1e9;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px}.nutrition-goal b{font-size:12px;letter-spacing:.04em}.nutrition-goal span{font-size:12px;line-height:1.45;font-weight:400}.nutrition-goal.on{background:var(--sage-soft);border-color:var(--sage);color:var(--ink)}.nutrition-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nutrition-levels span{background:#f1ece3;border-radius:12px;padding:12px 6px;text-align:center;font-weight:650;font-size:13px}.nutrition-coming{padding:13px;background:#f5efe6;border-radius:12px;color:var(--olive);font-size:13px}.movement-routine-note{padding:12px 0}.nutrition-intro{background:linear-gradient(120deg,#e8ece3,#f5e8dc)}@media(max-width:650px){.nutrition-goals{grid-template-columns:1fr}.nutrition-levels{grid-template-columns:repeat(2,1fr)}}
+.nutrition-form label,.nutrition-review label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;margin:12px 0}
+.nutrition-form input,.nutrition-form select,.nutrition-form textarea,.nutrition-review select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit}
+.nutrition-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.nutrition-safety{background:#f4f1e9;border-radius:14px;padding:14px;margin:16px 0}
+.nutrition-safety label{font-weight:500}
+.nutrition-review{border-top:1px solid var(--line);padding:14px 0}
+@media(max-width:600px){.nutrition-fields{grid-template-columns:1fr}}
+ .nutrition-equivalence-wrap{overflow-x:auto;margin-top:12px}.nutrition-equivalence{width:100%;border-collapse:collapse;font-size:13px}.nutrition-equivalence th,.nutrition-equivalence td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.nutrition-equivalence th:first-child{text-align:left}.nutrition-equivalence thead th{color:var(--brown);font-weight:600}.nutrition-equivalence td{font-variant-numeric:tabular-nums}.nutrition-day{border-top:1px solid var(--line);padding:12px 0}.nutrition-day summary{cursor:pointer;font-weight:600;color:var(--brown);padding:4px 0}.nutrition-menu-item{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.nutrition-menu-item b{font-weight:500}.nutrition-guidance{padding-left:20px}.nutrition-guidance li{margin:7px 0}
 </style>
 </head>
 <body>
@@ -455,7 +464,7 @@ const TOOL_DEFS = [
 ];
 let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='';
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null, nutritionMenus=null, nutritionShoppingBe=null, nutritionShoppingAe=null, nutritionShoppingCc=null, nutritionRecipes={};
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -496,8 +505,8 @@ function fmt(source){
 }
 const link = x => '<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(x.body?'<details><summary>Leer</summary><div class="body">'+fmt(x.body)+'</div></details>':'')+(https(x.url)&&aud(x.url)?'<audio controls preload="none" style="width:100%;margin-top:12px" src="'+esc(x.url)+'">Tu navegador no puede reproducir este audio.</audio>':'')+(https(x.url)&&!aud(x.url)?'<p><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.kind==='live'?'Unirme':'Abrir')+'</a></p>':'')+'</div>';
 
-const NAV_TABS = [['hoy','Hoy'],['mov','Movimiento'],['box','Guías y herramientas'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['diario','Diario'],['prog','Progreso']];
-const NAV_ICONS = {hoy:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',mov:'<path d="M3 12h18M6 8v8m12-8v8M9 6v12m6-12v12"/>',box:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',afirmaciones:'<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>',meditaciones:'<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>',diario:'<path d="M5 4h14v16H7a2 2 0 0 1-2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',prog:'<path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>'};
+const NAV_TABS = [['hoy','Hoy'],['alimentacion','Alimentación'],['mov','Movimiento'],['box','Guías y herramientas'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['diario','Diario'],['prog','Progreso']];
+const NAV_ICONS = {alimentacion:'<path d="M4 3v7m4-7v7M6 3v18M17 3c-2 3-2 7 0 9h3V3M18.5 12v9"/>',hoy:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',mov:'<path d="M3 12h18M6 8v8m12-8v8M9 6v12m6-12v12"/>',box:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',afirmaciones:'<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>',meditaciones:'<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>',diario:'<path d="M5 4h14v16H7a2 2 0 0 1-2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',prog:'<path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>'};
 $('tabs').innerHTML = NAV_TABS.map(([t,n]) => `<button data-t="${t}"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[t]}</svg></span><span>${n}</span></button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab=b.dataset.t; if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';libraryTab='guides';} if(tab==='afirmaciones'){affirmWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today>=22?21:today)))));selectedAffirmation=AF[affirmWeekSel][0];} if(tab==='meditaciones'&&!PREV)medWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today))))); draw(); });
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
@@ -546,7 +555,7 @@ function vWelcome(){
   const p = prompts.find(x => x.day===0 && x.moment==='special');
   const saved = jr[0]?.special || '';
   const sections = [
-    ['Tu objetivo y plan de alimentación en app AVENA', 'Al comenzar, podrás elegir el objetivo que mejor representa lo que buscas en esta etapa. A partir de él, tendrás acceso a tu plan de alimentación y recomendaciones para acompañar tu proceso en la app de AVENA.\n\n'],
+    ['Tu objetivo y plan de alimentación en RETOmando', 'Al comenzar, podrás conocer el objetivo nutricional asignado para acompañar esta etapa. En la pestaña Alimentación encontrarás tu planeación, recetas y herramientas para llevarla a la práctica.\n\n'],
     ['Tu seguimiento diario', 'Este será tu espacio para registrar cómo vas cada día. Encontrarás una lista de hábitos para marcar, como movimiento, alimentación, afirmaciones, meditación, tu pequeño momento para ti y el mini reto semanal.\n\nTambién podrás registrar tus horas de sueño, nivel de energía y estado de ánimo. No se trata de evaluarte ni de obtener una calificación, sino de observar cómo te sientes y reconocer tus avances.\n\nTendrás también dos comodines para esos días en los que la vida se complica y no puedas completar tu registro. ¡Úsalos sin culpa!'],
     ['Mini retos semanales', 'Cada semana podrás elegir un hábito concreto para practicar durante siete días. La idea es enfocarte en un pequeño cambio a la vez, ponerlo en práctica y descubrir cómo se integra en tu rutina.\n\nNo necesitas elegir el más difícil, sino aquel que realmente te gustaría trabajar.'],
     ['Movimiento', 'Encontrarás propuestas para acompañar tu actividad física, incluyendo sesiones de fuerza y yoga. Puedes realizarlas a tu ritmo o complementarlas con la actividad que ya acostumbras hacer.\n\nLo importante es encontrar formas de moverte que disfrutes y que puedas mantener.'],
@@ -603,6 +612,7 @@ function vHoyRedesigned(){
   const ph=[0,1,2].map(k=>AF[w][(i*3+k)%AF[w].length]);
   const mover=FUERZA[d]+(sel===1?' y test de fuerza':sel===19?' y retest de fuerza':'');
   const shortcuts=[
+    ['alimentacion','Alimentación','Tu plan y recetas','<path d="M4 3v7m4-7v7M6 3v18M17 3c-2 3-2 7 0 9h3V3M18.5 12v9"/>'],
     ['guias','Guías','Ideas prácticas','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 6h13M8 8h8M8 12h7"/>'],
     ['mov','Movimiento','Fuerza y yoga','<circle cx="12" cy="4" r="2"/><path d="m9 22 2-7-4-3 3-5 4 3 3 1m-5 4 5 2 2 4"/>'],
     ['afirmaciones','Afirmaciones','Una frase para hoy','<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>'],
@@ -620,7 +630,7 @@ function vHoyRedesigned(){
   const mouthPaths=['M7 17 Q12 10 17 17','M7 16 Q12 11 17 16','M7 15 Q12 12 17 15','M7 14.5 Q12 13 17 14.5','M7 14 Q12 14 17 14','M7 14 Q12 15 17 14','M7 14 Q12 17 17 14','M7 13 Q12 18 17 13','M7 12 Q12 19 17 12','M7 11 Q12 20 17 11'];
   const moods=moodLabels.map((label,j)=>'<button type="button" class="mood-level '+(Number(r.mood)===j+1?'selected':'')+'" data-mood="'+(j+1)+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/><path d="'+mouthPaths[j]+'"/></svg><small>'+(j+1)+'</small></button>').join('');
   const liveCard=items.filter(x=>x.kind==='live'&&Number(x.week)===w+1).map(x=>'<div class="activity-link">'+link(x)+'</div>').join('');
-  const dailyPlan='<section class="home-plan card"><div class="eyebrow">TU PLAN DE HOY · DÍA '+sel+'</div><div class="home-plan-grid"><div><h2>Un día a la vez.</h2><p class="muted">Tu foco de hoy: <b>'+FOCO[i]+'</b></p><div class="home-affirmation">'+ph[0]+'</div><div class="daily-activities"><div class="daily-activity"><span class="daily-activity-mark">01</span><div><b>Movimiento y fuerza</b><p>'+mover+'</p></div><button class="alt" data-go="mov">Ver rutina</button></div><div class="daily-activity"><span class="daily-activity-mark">02</span><div><b>Yoga</b><p>'+YOGA[w][d]+'</p></div><button class="alt" data-go="mov">Ver práctica</button></div><div class="daily-activity"><span class="daily-activity-mark">03</span><div><b>Afirmación</b><p>'+ph[1]+'</p></div><button class="alt" data-go="afirmaciones">Ver afirmaciones</button></div><div class="daily-activity"><span class="daily-activity-mark">04</span><div><b>Mini reto de la semana</b><p>'+MINI[w]+'</p></div></div><div class="daily-activity"><span class="daily-activity-mark">05</span><div><b>Diario · mañana</b><p>'+esc(promptText(sel,'morning'))+'</p><button class="alt" data-go="diario">Responder</button></div></div><div class="daily-activity"><span class="daily-activity-mark">06</span><div><b>Diario · noche y descanso</b><p>'+esc(MED[i])+'</p><button class="alt" data-go="meditaciones">Ver meditaciones</button><button class="alt" data-go="diario">Abrir diario</button></div></div></div></div><div class="home-plan-note"><span class="eyebrow">PARA RECORDAR</span><p>'+ph[2]+'</p><div class="weekly-live"><span class="eyebrow">CLASE EN VIVO · SEMANA '+(w+1)+'</span><p>Yoga en vivo · Lunes 6:30 p. m.</p><a class="btn secondary" href="'+liveLink(w+1)+'" target="_blank" rel="noopener">Entrar a la clase</a>'+liveCard+'</div></div></div></section>';
+  const dailyPlan='<section class="home-plan card"><div class="eyebrow">TU PLAN DE HOY · DÍA '+sel+'</div><div class="home-plan-grid"><div><h2>Un día a la vez.</h2><p class="muted">Tu foco de hoy: <b>'+FOCO[i]+'</b></p><div class="home-affirmation">'+ph[0]+'</div><div class="daily-activities"><div class="daily-activity"><span class="daily-activity-mark">01</span><div><b>Movimiento y fuerza</b><p>'+mover+'</p></div><button class="alt" data-go="mov">Ver rutina</button></div><div class="daily-activity"><span class="daily-activity-mark">02</span><div><b>Yoga</b><p>'+YOGA[w][d]+'</p></div><button class="alt" data-go="mov">Ver práctica</button></div><div class="daily-activity"><span class="daily-activity-mark">03</span><div><b>Afirmación</b><p>'+ph[1]+'</p></div><button class="alt" data-go="afirmaciones">Ver afirmaciones</button></div><div class="daily-activity"><span class="daily-activity-mark">04</span><div><b>Mini reto de la semana</b><p>'+MINI[w]+'</p></div></div><div class="daily-activity"><span class="daily-activity-mark">05</span><div><b>Diario · mañana</b><p>'+esc(promptText(sel,'morning'))+'</p><button class="alt" data-go="diario">Responder</button></div></div><div class="daily-activity"><span class="daily-activity-mark">06</span><div><b>Diario · noche y descanso</b><p>'+esc(MED[i])+'</p><button class="alt" data-go="meditaciones">Ver meditaciones</button><button class="alt" data-go="diario">Abrir diario</button></div></div></div></div><div class="home-plan-note"><span class="eyebrow">PARA RECORDAR</span><p>'+ph[2]+'</p><div class="weekly-live"><span class="eyebrow">CLASE EN VIVO · SEMANA '+(w+1)+'</span><p>Yoga en vivo · Lunes 7:00 p. m.</p><a class="btn secondary" href="'+liveLink(w+1)+'" target="_blank" rel="noopener">Entrar a la clase</a>'+liveCard+'</div></div></div></section>';
   const water=Number(r.water_ml)||0;
   const jokerCount=Object.keys(hb).filter(n=>hb[n]?.joker).length;
   const resourceDays=Object.keys(hb).filter(n=>hb[n]?.joker||hb[n]?.minimum).map(Number);
@@ -632,7 +642,7 @@ function vHoyRedesigned(){
   '<div class="home-photo"><img src="assets/guias/portada-inicio.webp" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido"><div class="home-photo-caption">Cuida tu cuerpo,<br>conecta contigo.</div></div></div>'+
   '<div class="sectionhead"><div><h2>Tu día en un vistazo</h2><p>Accesos rápidos para acompañar tu proceso.</p></div></div><div class="home-shortcuts">'+shortcutHtml+'</div>'+
   '<div class="sectionhead"><div><h2>Tu alimentación</h2><p>Consulta tu plan y encuentra inspiración para tus comidas.</p></div></div>'+
-  '<section class="home-food card"><img src="assets/guias/mi-plato-base.webp" alt="Comida equilibrada con alimentos variados" loading="lazy"><div><div class="eyebrow">PLAN ALIMENTARIO</div><h3>Tu plan en AVENA</h3><p>Consulta el plan de alimentación que Ximena preparó para ti desde la app de AVENA.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn" href="https://apps.apple.com/mx/app/avena-health/id1161252999" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX" target="_blank" rel="noopener">Abrir app · Android</a></div></div></section>'+
+  '<section class="home-food card"><img src="assets/guias/mi-plato-base.webp" alt="Comida equilibrada con alimentos variados" loading="lazy"><div><div class="eyebrow">PLAN ALIMENTARIO</div><h3>Mi alimentación</h3><p>Consulta tu objetivo, planeación semanal, recetas y equivalencias dentro de RETOmando.</p><button class="btn" data-go="alimentacion">Ir a mi alimentación</button></div></section>'+
   dailyPlan+
   '<div class="sectionhead"><div><h2>Mi seguimiento de hoy</h2><p>Registra cómo te sientes y observa tus hábitos.</p></div><button class="textlink" data-go="prog">Ver mi progreso ↗</button></div>'+
   '<section class="tracker-layout"><div class="tracker-panel card"><div class="tracker-panel-heading"><div><div class="eyebrow">HIDRATACIÓN</div><h2>Agua natural</h2><p class="muted">Registra los mililitros de agua simple que tomaste hoy.</p></div><div class="water-total">'+water.toLocaleString('es-MX')+' <small>ml</small></div></div><div class="water-entry"><input id="water" type="number" min="0" step="50" value="'+(r.water_ml??'')+'" placeholder="Ej. 250" aria-label="Mililitros de agua natural"><span>ml</span><span class="muted">Puedes registrar el total del día.</span></div>'+
@@ -658,7 +668,7 @@ function vHoy(){
   const mover = FUERZA[d] + (sel===1 ? ' y test de fuerza' : sel===19 ? ' y retest de fuerza' : '');
   const initialCard = !assessments.initial ? `<div class="card"><b>Tu punto de partida</b><p class="muted">Completa tu evaluación inicial para registrar cómo te sientes antes de comenzar.</p><button data-go="assess">Ir a evaluación inicial</button></div>` : '';
   return initialCard + `<div class="card"><div class="row"><div><div class="muted">Semana ${w+1}: ${WEEKS[w]}</div><h2 style="margin:4px 0 0">Día ${sel}</h2></div><div class="chip on">Racha: ${streak()}</div></div></div>
-  <div class="card food-plan-card"><img class="food-plan-image" src="assets/guias/mi-plato-base.webp" alt="Comida equilibrada con alimentos variados" loading="lazy"><div class="muted">Tu alimentación</div><h3 style="margin:4px 0 8px">Mi plan en AVENA</h3><p>Consulta el plan de alimentación que Ximena preparó para ti desde la app de AVENA.</p><p class="muted">Abre la app y acepta la invitación para vincular tu cuenta con Ximena. Así aparecerá tu plan personalizado.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="https://apps.apple.com/mx/app/avena-health/id1161252999" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX" target="_blank" rel="noopener">Abrir app · Android</a></div></div>
+  <div class="card food-plan-card"><img class="food-plan-image" src="assets/guias/mi-plato-base.webp" alt="Comida equilibrada con alimentos variados" loading="lazy"><div class="muted">Tu alimentación</div><h3 style="margin:4px 0 8px">Mi alimentación</h3><p>Consulta tu plan de alimentación dentro de RETOmando.</p><p class="muted">Tu plan, recetas y herramientas estarán disponibles en esta sección.</p><button class="btn" data-go="alimentacion">Ir a mi alimentación</button></div>
   <div class="card"><h3>Mañana</h3><p class="muted">Agua primero, tus afirmaciones en voz alta y tu movimiento.</p>
     ${ph.map(p => `<div class="af">${p}</div>`).join('')}${af.map(x => link(x).replace('class="card"','style="margin-top:8px"')).join('')}
     <p><b>Mover:</b> ${mover}</p><p><b>Yoga:</b> ${YOGA[w][d]}</p>
@@ -685,12 +695,178 @@ function vMin(){
    ${reason?'<p class="muted">'+reason+'</p>':''}</div>
    <button class="alt" data-go="hoy">Volver a Hoy</button>`;
 }
+const NUTRITION_GOALS=[
+ {id:'ae',name:'ALIMENTACIÓN EQUILIBRADA',desc:'Mejorar la calidad y variedad de tus comidas y construir hábitos alimentarios sostenibles.',focus:'Comidas completas, porciones adecuadas, variedad, proteína, frutas, verduras y fibra.'},
+ {id:'cc',name:'COMPOSICIÓN CORPORAL',desc:'Reducir grasa corporal y cuidar la masa muscular mediante alimentación y hábitos que acompañen tu actividad física.',focus:'Equilibrio energético, proteína suficiente, calidad de alimentos y conservación de masa muscular.'},
+ {id:'be',name:'BIENESTAR Y ENERGÍA',desc:'Favorecer tu bienestar general, apoyar tu digestión y sentir mayor vitalidad durante el día.',focus:'Alimentos frescos y variados, fibra, hidratación, grasas saludables y moderar azúcares añadidos y sodio.'}
+];
+const NUTRITION_SUBSTITUTIONS=[
+ {group:'Verduras',food:'Acelga cruda',portion:'2 tazas',goals:['ae','cc','be']},
+ {group:'Verduras',food:'Apio',portion:'1½ taza',goals:['ae','cc','be']},
+ {group:'Verduras',food:'Arúgula cruda',portion:'4 tazas',goals:['ae','cc','be']},
+ {group:'Verduras',food:'Berenjena cocida picada',portion:'1 taza',goals:['ae','cc','be']},
+ {group:'Verduras',food:'Brócoli cocido',portion:'½ taza',goals:['ae','cc','be']},
+ {group:'Verduras',food:'Calabacita',portion:'1 pieza',goals:['ae','cc','be']},
+ {group:'Verduras',food:'Betabel crudo',portion:'¼ pieza',goals:['ae','cc','be']},
+ {group:'Frutas',food:'Fresa rebanada',portion:'1 taza',goals:['ae','cc','be']},
+ {group:'Frutas',food:'Manzana',portion:'1 pieza',goals:['ae','cc','be']},
+ {group:'Cereales',food:'Avena en hojuela cruda',portion:'⅓ taza',goals:['ae','cc','be']},
+ {group:'Cereales',food:'Camote al horno o cocido',portion:'⅓ taza',goals:['ae','cc','be']},
+ {group:'Cereales',food:'Elote',portion:'½ taza',goals:['ae','cc','be']},
+ {group:'Cereales',food:'Quinoa cruda',portion:'20 g',goals:['ae','cc','be']},
+ {group:'Cereales',food:'Tortilla de maíz',portion:'1 pieza',goals:['ae','cc','be']},
+ {group:'Cereales',food:'Tostadas horneadas/deshidratadas',portion:'2 piezas',goals:['ae','cc','be']},
+ {group:'Cereales',food:'Salmas',portion:'1 paquete individual (3 piezas)',goals:['ae','cc','be'],note:'Equivale a 1 tostada regular.'},
+ {group:'Leche',food:'Leche descremada',portion:'1 taza',goals:['ae','cc']},
+ {group:'Leche',food:'Leche deslactosada light',portion:'1 taza',goals:['ae','cc']},
+ {group:'Leche',food:'Leche evaporada descremada',portion:'½ taza',goals:['ae','cc']},
+ {group:'Leche',food:'Leche entera',portion:'1 taza',goals:['ae']},
+ {group:'Leche',food:'Leche semidescremada',portion:'1 taza',goals:['ae']},
+ {group:'Leche',food:'Kéfir',portion:'1 taza',goals:['ae']},
+ {group:'Leche',food:'Yogurt griego natural sin azúcar',portion:'1 taza',goals:['ae']},
+ {group:'Leche',food:'Yogurt natural',portion:'1 taza',goals:['ae']},
+ {group:'Leche',food:'Jocoque',portion:'5 cucharadas',goals:['ae']},
+ {group:'Leche',food:'Yogurt deslactosado',portion:'1 pieza',goals:['ae']},
+ {group:'Leguminosas',food:'Frijol cocido',portion:'½ taza',goals:['ae','cc','be']},
+ {group:'Leguminosas',food:'Garbanzo cocido',portion:'½ taza',goals:['ae','cc','be']},
+ {group:'Leguminosas',food:'Lenteja cocida',portion:'½ taza',goals:['ae','cc','be']},
+ {group:'Proteínas',food:'Huevo entero',portion:'1 pieza',goals:['ae','cc','be']},
+ {group:'Proteínas',food:'Pechuga de pollo deshebrada',portion:'32 g',goals:['ae','cc','be']},
+ {group:'Proteínas',food:'Salmón',portion:'30 g',goals:['ae','cc','be']},
+ {group:'Proteínas',food:'Pechuga de pavo horneada',portion:'2 rebanadas delgadas',goals:['ae'],note:'Opción para moderar; no es necesaria ni exclusiva.'},
+ {group:'Grasas',food:'Aceite de oliva',portion:'1 cucharadita',goals:['ae','cc','be']},
+ {group:'Grasas',food:'Aguacate',portion:'⅓ pieza',goals:['ae','cc','be']},
+ {group:'Grasas',food:'Almendras',portion:'10 piezas',goals:['ae','cc','be']},
+ {group:'Grasas',food:'Nuez',portion:'7 mitades',goals:['ae','cc','be']},
+ {group:'Grasas',food:'Semilla de chía',portion:'2 cucharadas',goals:['ae','cc','be']}
+];
+function nutritionSubstitutionOptions(goal,group){
+ return NUTRITION_SUBSTITUTIONS.filter(x=>x.group===group&&x.goals.includes(goal)).map(x=>'<li><b>'+esc(x.food)+'</b>: '+esc(x.portion)+(x.note?' <span class="muted">· '+esc(x.note)+'</span>':'')+'</li>').join('');
+}
+function calcNutrition(x){
+ const age=+x.age, weight=+x.weight, height=+x.height, activity=+x.activity;
+ if(!age||!weight||!height||!activity||!x.equation_sex)return {status:'pending_review',reason:'Faltan datos para estimar requerimientos.'};
+ if(age<18||age>65)return {status:'pending_review',reason:'Edad fuera del rango de asignación automática.'};
+ if(x.pregnancy==='yes'||x.lactation==='yes'||x.condition==='yes'||x.ed_history==='yes')return {status:'pending_review',reason:'Requiere valoración profesional antes de asignar un plan.'};
+ const bmr=10*weight+6.25*height-5*age+(x.equation_sex==='male'?5:-161),tdee=bmr*activity,deficit=x.goal==='cc'?12:0,target=tdee*(1-deficit/100),levels=[1400,1600,1800,2000],chosen=levels.reduce((p,n)=>Math.abs(n-target)<Math.abs(p-target)?n:p);
+ if(target<1350||target>2050)return {status:'needs_new_plan',reason:'El requerimiento estimado queda fuera de los planes disponibles.',bmr,tdee,target,deficit};
+ const actualDeficit=(tdee-chosen)/tdee*100;
+ if(x.goal==='cc'&&(actualDeficit<10||actualDeficit>15))return {status:'needs_new_plan',reason:'Los niveles disponibles no permiten mantener el déficit moderado previsto.',bmr,tdee,target,deficit,chosen};
+ if(x.goal!=='cc'&&Math.abs(chosen-tdee)/tdee>.07)return {status:'needs_new_plan',reason:'Los niveles disponibles no se aproximan suficientemente al mantenimiento.',bmr,tdee,target,deficit,chosen};
+ return {status:'pending_review',reason:'Cálculo preliminar listo; requiere validación profesional antes de liberar el menú.',bmr,tdee,target,deficit,chosen};
+}
+function vAlimentacion(){
+ const x=nutritionIntake||{},g=x.goal||nutritionGoal;
+ const goals=NUTRITION_GOALS.map(o=>'<option value="'+o.id+'" '+(g===o.id?'selected':'')+'>'+o.name+'</option>').join('');
+ const assigned=nutritionAssignment?.status==='assigned';
+ const kcal=String(nutritionAssignment?.energy_target_kcal||'');
+ const eq=assigned&&nutritionEquivalences?.[nutritionAssignment.goal]?.[kcal]?.equivalents;
+ const mealNames={desayuno:'Desayuno',colacion1:'Colación 1',comida:'Comida',colacion2:'Colación 2',cena:'Cena'};
+ const menuDays=assigned?nutritionMenus?.plans?.[nutritionAssignment.goal]?.[kcal]?.days:null;
+ const dayNames=nutritionMenus?.weekdays||['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+ const mealLabels={D:'Desayuno',M:'Comida',C1:'Colación 1',C2:'Colación 2',N:'Cena'};
+ const recipeData=assigned?nutritionRecipes?.[nutritionAssignment.goal]?.recipes||{}:{};
+ const levelIndex=({1400:1,1600:2,1800:3,2000:4})[Number(kcal)]||1;
+ const renderMenuItem=item=>{
+  const code=item[0],label=mealLabels[code.split('-')[0]]||'Comida',recipe=recipeData[code];
+  let displayLabel=item[1];
+  if(nutritionAssignment.goal==='be'&&code==='D-4')displayLabel='Rollos de pechuga de pavo rostizada, rellenos de pollo y bañados en frijoles · enfrijoladas fingidas, ensalada y jugo de betabel';
+  if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(displayLabel)+'</b></div>';
+  const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
+  const ingredients=sourceRows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
+  const incomplete=sourceRows.filter(row=>/\bde$/.test(String(row[levelIndex]||''))).map(row=>row[0]);
+  const incompleteNote=incomplete.length?'<p class="muted">La guía no completa la unidad de: '+esc(incomplete.join(', '))+'. No añadimos una cantidad por suposición.</p>':'';
+  let noteText=String(recipe.no_amount||'').replace(/^Sin cantidad indicada:\s*/i,'');
+  if(nutritionAssignment.goal==='be'&&code==='D-4'&&!/fresas/i.test(noteText))noteText+=' fresas.';
+  if(nutritionAssignment.goal==='ae'&&code==='D-5')noteText+='; chorrito de leche; topping: 1 cda de yogurt griego o natural sin azúcar mezclado con 1 cda de crema de cacahuate.';
+  const noAmount=noteText?'<p class="muted"><b>Sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
+  const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
+  const ingredientHtml=sourceRows.map(row=>'<li><b>'+esc(nutritionAssignment.goal==='be'&&code==='D-4'&&/^Pechuga de pavo horneada$/i.test(row[0])?'Pechuga de pavo rostizada':row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
+  const turkeyNote=nutritionAssignment.goal==='be'&&code==='D-4'?'<p class="muted">Para esta receta utiliza pechuga de pavo rostizada; puedes encontrar una opción en Costco. Se conservan las porciones de la guía: 2 rebanadas delgadas en los niveles de 1,400 y 1,600; 3 en 1,800 y 2,000.</p>':'';
+  return '<details class="nutrition-recipe"><summary><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(displayLabel)+'</b><small>Ver ingredientes y preparación</small></summary><div class="nutrition-recipe-body"><p><b>Ingredientes</b></p><ul>'+ingredientHtml+'</ul>'+incompleteNote+noAmount+turkeyNote+'<p><b>Preparación</b></p>'+fmt(steps)+'</div></details>';
+ };
+ const menuCard=menuDays?'<section class="card"><h2>Tu menú · Semana 1</h2><p class="muted">Las cantidades se muestran de acuerdo con el plan que te fue asignado.</p>'+menuDays.map((day,i)=>'<details class="nutrition-day" '+(i===0?'open':'')+'><summary>'+dayNames[i]+'</summary>'+day.map(renderMenuItem).join('')+'</details>').join('')+'</section>':''; 
+ const shoppingData=assigned?(nutritionAssignment.goal==='be'?nutritionShoppingBe:nutritionAssignment.goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
+ const shoppingCard=shoppingData?'<section class="card"><h2>Lista del súper · Semana 1</h2><p class="muted">Cantidades acumuladas según tu plan asignado. Las categorías se pueden desplegar para consultar los ingredientes.</p>'+shoppingData.categories.map(([cat,rows])=>'<details class="nutrition-day"><summary>'+esc(cat)+'</summary><ul>'+rows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[Number(kcal)==1400?1:Number(kcal)==1600?2:Number(kcal)==1800?3:4])+'</li>').join('')+'</ul></details>').join('')+'<p class="muted">La lista corresponde a '+(nutritionAssignment.goal==='be'?'Bienestar y energía':nutritionAssignment.goal==='cc'?'Composición corporal':'Alimentación equilibrada')+', semana 1. Las cantidades están tomadas de la guía original.</p></section>':'';
+ const subGroups=['Verduras','Frutas','Cereales','Leguminosas','Proteínas','Grasas'].filter(name=>eq&&eq[name]); 
+ const subCard=assigned?'<section class="card"><h2>Intercambios de alimentos</h2><p class="muted">Puedes elegir otra opción del mismo grupo cuando quieras variar. Cada porción equivale a una unidad; respeta el número de equivalentes indicado para ese tiempo de comida. Si tienes alergias, intolerancias o indicaciones particulares, sigue tu valoración.</p><label for="nutrition-sub-group">Grupo de alimentos</label><select id="nutrition-sub-group">'+subGroups.map(name=>'<option value="'+name+'">'+name+'</option>').join('')+'</select><ul id="nutrition-sub-options" class="nutrition-guidance">'+nutritionSubstitutionOptions(nutritionAssignment.goal,subGroups[0]||'')+'</ul><p class="muted">Estas son opciones de intercambio verificadas para esta primera integración. Los alimentos no incluidos no deben asumirse como equivalentes.</p></section>':'';
+ const eqCard=eq?'<section class="card"><h2>Tus equivalentes diarios</h2><p class="muted">Distribución de equivalentes de tu plan asignado. Consulta las porciones de cada alimento en el recetario.</p><div class="nutrition-equivalence-wrap"><table class="nutrition-equivalence"><thead><tr><th>Grupo</th>'+Object.keys(eq[Object.keys(eq)[0]]).map(k=>'<th>'+mealNames[k]+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+Object.entries(eq).map(([name,vals])=>'<tr><th>'+name+'</th>'+Object.values(vals).map(v=>'<td>'+(v===0?'—':v)+'</td>').join('')+'<td><b>'+Object.values(vals).reduce((a,b)=>a+b,0)+'</b></td></tr>').join('')+'</tbody></table></div></section>':'';
+ const nutritionGuidance=assigned?'<section class="card"><h2>Cómo acompañar tu plan</h2><ul class="nutrition-guidance">'+(nutritionAssignment.goal==='ae'?'<li>No se eliminan alimentos: busca variedad y equilibrio en tus comidas.</li><li>Prefiere con mayor frecuencia proteínas magras, cereales integrales y alimentos poco procesados.</li><li>Modera embutidos y productos con exceso de azúcares añadidos, harinas refinadas y grasas saturadas o trans; no necesitas prohibirlos.</li>':nutritionAssignment.goal==='cc'?'<li>Prioriza proteínas magras y lácteos bajos en grasa; el huevo entero puede formar parte del plan.</li><li>Para las grasas, utiliza las porciones indicadas de aguacate, aceite de oliva y oleaginosas.</li><li>Limita grasas saturadas y trans y prioriza alimentos frescos o mínimamente procesados.</li>':'<li>Durante la semana 1, evita lácteos, harinas, azúcares añadidos, embutidos, carnes rojas y productos ultraprocesados.</li><li>Las opciones de cereales y tubérculos consideradas son quinoa, tortilla de maíz, tostadas deshidratadas, Salmas, elote, avena y camote. Un paquete individual de Salmas (3 piezas) equivale a 1 tostada regular.</li><li>Para las grasas, utiliza las porciones indicadas de aguacate, aceite de oliva y oleaginosas; evita grasas saturadas y trans.</li>')+'</ul><p class="muted">Las restricciones y opciones se ajustan por semana. Revisa siempre el plan y las indicaciones de tu valoración.</p></section>':'';
+ let admin='';
+ if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada de administración. Los cálculos no se muestran a participantes.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><p class="muted">Estimación preliminar: '+(calcNutrition(r.intake||{}).status==='needs_new_plan'?'sin nivel compatible · requiere ajuste profesional':(calcNutrition(r.intake||{}).chosen?calcNutrition(r.intake||{}).chosen+' kcal · '+esc(calcNutrition(r.intake||{}).status):'requiere revisión de datos'))+'</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona manualmente</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'" '+(calcNutrition(r.intake||{}).status==='pending_review'&&calcNutrition(r.intake||{}).chosen===n?'selected':'')+'>'+n+' kcal'+(calcNutrition(r.intake||{}).chosen===n?' · sugerido':'')+'</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
+ return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+
+ (assigned?'<section class="card"><div class="section-kicker">TU PLAN</div><h2>'+NUTRITION_GOALS.find(o=>o.id===nutritionAssignment.goal)?.name+'</h2><p>Tu plan está asignado. Aquí encontrarás menú, porciones, recetas y equivalencias.</p>'+menuCard+subCard+eqCard+shoppingCard+nutritionGuidance+'</section>':'<section class="card"><h2>Tu plan de alimentación</h2><p>Completa tu valoración para que podamos revisar qué planeación corresponde a tus necesidades.</p><p class="muted">No necesitas elegir cantidades ni calcular calorías.</p>'+(nutritionAssignment?'<div class="nutrition-coming">Tu valoración está pendiente de revisión profesional.</div>':'')+'</section>')+
+ '<section class="card"><h2>Tu valoración nutricional</h2><p class="muted">Tus datos son privados. La estimación es orientativa y no sustituye una valoración profesional.</p><form id="nutrition-intake-form"><label>¿Qué te gustaría trabajar?<select id="ni-goal" required>'+goals+'</select></label><div class="nutrition-fields">'+
+ '<label>Edad<input id="ni-age" type="number" min="18" max="100" required value="'+esc(x.age||'')+'"></label>'+
+ '<label>Sexo para la ecuación<select id="ni-sex" required><option value="">Selecciona</option><option value="female" '+(x.equation_sex==='female'?'selected':'')+'>Mujer</option><option value="male" '+(x.equation_sex==='male'?'selected':'')+'>Hombre</option></select></label>'+
+ '<label>Peso actual (kg)<input id="ni-weight" type="number" min="30" max="300" step=".1" required value="'+esc(x.weight||'')+'"></label>'+
+ '<label>Estatura (cm)<input id="ni-height" type="number" min="120" max="220" required value="'+esc(x.height||'')+'"></label>'+
+ '<label>Actividad habitual<select id="ni-activity" required><option value="">Selecciona</option>'+[['1.2','Sedentaria'],['1.375','Ligera (1–3 días/semana)'],['1.55','Moderada (3–5 días/semana)'],['1.725','Alta (6–7 días/semana)'],['1.9','Muy alta']].map(o=>'<option value="'+o[0]+'" '+(+x.activity===+o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'+
+ '<label>Patrón de alimentación<select id="ni-pattern"><option value="omnivore" '+((x.pattern||"omnivore")==="omnivore"?"selected":"")+'>Omnívoro</option><option value="vegetarian" '+(x.pattern==="vegetarian"?"selected":"")+'>Vegetariano</option><option value="vegan" '+(x.pattern==="vegan"?"selected":"")+'>Vegano</option><option value="other" '+(x.pattern==="other"?"selected":"")+'>Otro</option></select></label></div>'+
+ '<label>Alergias o intolerancias<textarea id="ni-allergies" rows="2">'+esc(x.allergies||'')+'</textarea></label><label>Alimentos que prefieres evitar<textarea id="ni-avoid" rows="2">'+esc(x.avoid||'')+'</textarea></label>'+
+ '<div class="nutrition-safety"><b>Antes de asignar un plan</b>'+
+ '<label>¿Estás embarazada?<select id="ni-preg"><option value="no">No</option><option value="yes" '+(x.pregnancy==='yes'?'selected':'')+'>Sí</option></select></label>'+
+ '<label>¿Estás lactando?<select id="ni-lact"><option value="no">No</option><option value="yes" '+(x.lactation==='yes'?'selected':'')+'>Sí</option></select></label>'+
+ '<label>¿Tienes una condición médica que influya en tu alimentación?<select id="ni-condition"><option value="no">No</option><option value="yes" '+(x.condition==='yes'?'selected':'')+'>Sí</option></select></label>'+
+ '<label>¿Tomas medicamentos que debamos considerar?<textarea id="ni-meds" rows="2">'+esc(x.medications||'')+'</textarea></label>'+
+ '<label>¿Has tenido dificultades importantes con tu relación con la comida o un TCA?<select id="ni-ed"><option value="no">No</option><option value="yes" '+(x.ed_history==='yes'?'selected':'')+'>Sí / prefiero hablarlo en privado</option></select></label></div><button type="submit">Guardar mi valoración</button></form></section>'+admin;
+}
+async function saveNutritionIntake(ev){
+ ev.preventDefault();const val=id=>document.getElementById('ni-'+id)?.value||'',goal=val('goal');
+ const intake={goal,age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
+ const {error}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(error)return say('No se pudo guardar tu valoración: '+error.message);
+ const q=calcNutrition(intake);
+ const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(e)return say('Valoración guardada; error al crear revisión: '+e.message);
+ nutritionIntake=intake;nutritionAssignment={...q,goal};say('Valoración guardada. Tu plan queda pendiente de revisión profesional.');draw();
+}
+async function saveNutritionAssignment(id,goal){
+ const kcal=Number(document.querySelector('[data-plan-user="'+id+'"]')?.value);if(!kcal)return say('Selecciona un plan.');
+ const {error}=await sb.from('nutrition_assignments').upsert({user_id:id,program_id:PID,goal,plan_code:goal+'-'+kcal,energy_target_kcal:kcal,status:'assigned',assigned_by:user.id,assigned_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(error)return say(error.message);say('Plan asignado.');await loadNutritionData();draw();
+}
+async function loadNutritionData(){
+ if(!nutritionMenus){try{const mr=await fetch('data/nutrition-week1-menus.json');if(mr.ok)nutritionMenus=await mr.json();}catch(e){console.warn('No se pudo cargar menú semanal',e);}}
+ if(!nutritionEquivalences){try{const nr=await fetch('data/nutrition-week1-equivalents.json');if(nr.ok)nutritionEquivalences=await nr.json();}catch(e){console.warn('No se pudieron cargar equivalencias',e);}}
+ if(!nutritionShoppingBe){try{const sr=await fetch('data/nutrition-week1-shopping-be.json');if(sr.ok)nutritionShoppingBe=await sr.json();}catch(e){console.warn('No se pudo cargar la lista del súper',e);}}
+ if(!nutritionShoppingAe){try{const sr=await fetch('data/nutrition-week1-shopping-ae.json');if(sr.ok)nutritionShoppingAe=await sr.json();}catch(e){console.warn('No se pudo cargar la lista AE',e);}}
+ if(!nutritionShoppingCc){try{const sr=await fetch('data/nutrition-week1-shopping-cc.json');if(sr.ok)nutritionShoppingCc=await sr.json();}catch(e){console.warn('No se pudo cargar la lista CC',e);}}
+ if(!Object.keys(nutritionRecipes).length){
+  await Promise.all(['ae','be','cc'].map(async goal=>{
+   try{
+    const rr=await fetch('data/nutrition-week1-recipes-'+goal+'.json.gz.b64');
+    if(!rr.ok)throw new Error('No se encontró el recetario '+goal);
+    const b64=(await rr.text()).trim();
+    const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const data=await new Response(stream).json();
+    Object.values(data.recipes||{}).forEach(recipe=>{
+     const rows=recipe.ingredients||[];
+     for(let i=1;i<rows.length;i++){
+      if(['azúcar','sin azúcar','picada/rallada','cherry','jitomate cherry'].includes(String(rows[i][0]).toLowerCase())&&rows[i].slice(1).join('|')===rows[i-1].slice(1).join('|')){
+       rows[i-1][0]+=' '+rows[i][0];rows.splice(i,1);i--;
+      }
+     }
+    });
+    if(goal==='cc'){
+     const cream=data.recipes?.['C2-1']?.ingredients?.find(row=>row[0]==='Crema de cacahuate natural');
+     if(cream){cream[3]='1 1/2 cucharada';cream[4]='1 1/2 cucharada';}
+    }
+    nutritionRecipes[goal]=data;
+   }catch(e){console.warn('No se pudo cargar el recetario '+goal,e);}
+  }));
+ }
+ const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
+ nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
+ if(isAdmin){const all=await sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID);if(!all.error)adminNutritionRows=all.data||[];}
+}
 function vMov(){
- const ios='https://apps.apple.com/mx/app/avena-health/id1161252999',android='https://play.google.com/store/apps/details?id=com.avena.avenafit&hl=es_MX';
+
  const week=PREV?3:Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));
  const yogaItems=items.filter(x=>['yoga','yoga_video','video_yoga'].includes(String(x.kind||'').toLowerCase())||(['video'].includes(String(x.kind||'').toLowerCase())&&String(x.category||'').toLowerCase()==='yoga')).sort((a,b)=>(a.sort||0)-(b.sort||0));
  const yogaLibrary=yogaItems.length?'<div class="yoga-video-grid">'+yogaItems.map((x,i)=>'<article class="card yoga-video-card"><div class="muted">BIBLIOTECA DE YOGA · '+(x.week?'SEMANA '+esc(x.week):'DISPONIBLE')+'</div><h3>'+esc(x.title||'Práctica de yoga '+(i+1))+'</h3>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+link(x)+'</article>').join('')+'</div>':'<div class="yoga-library-empty"><div class="yoga-library-mark">Y</div><h3>Tu biblioteca de yoga</h3><p class="muted">Aquí encontrarás todas las prácticas guiadas del reto. Podrás verlas desde el inicio y volver a ellas cuando quieras.</p><span class="muted">Próximamente · videos por agregar</span></div>';
- return '<div class="movement-grid"><section class="card movement-feature"><img class="movement-photo" src="assets/guias/mi-kit-de-movimiento.webp" alt="Material para una rutina de fuerza" loading="lazy"><div class="movement-copy"><div class="muted">FUERZA · TU ENTRENAMIENTO</div><h2 style="margin:4px 0">Rutinas de fuerza</h2><p>Tus rutinas están disponibles en AVENA, vinculadas a la misma cuenta con la que recibiste tu plan.</p><div class="row" style="flex-wrap:wrap;justify-content:flex-start"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">Abrir app · iPhone</a><a class="btn secondary" href="'+android+'" target="_blank" rel="noopener">Abrir app · Android</a></div></div></section><section class="card movement-feature yoga-library-card"><div class="movement-copy"><div class="muted">BIBLIOTECA DE PRÁCTICAS</div><h2 style="margin:4px 0">Yoga</h2><p>Una colección de prácticas para moverte, respirar y recuperar energía. Puedes elegir cualquiera y repetirla cuando quieras.</p></div><div class="yoga-library-content">'+yogaLibrary+'</div></section></div><section class="card movement-live"><div class="muted">PRÁCTICA EN COMUNIDAD · SEMANA '+week+'</div><h2>Yoga en vivo · Lunes 6:30 p. m.</h2><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(week)+'" target="_blank" rel="noopener">Ver sesión en vivo</a></section>';
+ return '<div class="movement-grid"><section class="card movement-feature"><img class="movement-photo" src="assets/guias/mi-kit-de-movimiento.webp" alt="Material para una rutina de fuerza" loading="lazy"><div class="movement-copy"><div class="muted">FUERZA · TU ENTRENAMIENTO</div><h2 style="margin:4px 0">Rutinas de fuerza</h2><p>Aquí encontrarás las rutinas de fuerza de RETOmando, sin salir del reto.</p><div class="movement-routine-note"><span class="muted">BIBLIOTECA RETOmando</span><p>Las rutinas de fuerza se integrarán aquí para que puedas consultarlas desde el reto.</p><span class="muted">Contenido de rutinas en preparación</span></div></div></section><section class="card movement-feature yoga-library-card"><div class="movement-copy"><div class="muted">BIBLIOTECA DE PRÁCTICAS</div><h2 style="margin:4px 0">Yoga</h2><p>Una colección de prácticas para moverte, respirar y recuperar energía. Puedes elegir cualquiera y repetirla cuando quieras.</p></div><div class="yoga-library-content">'+yogaLibrary+'</div></section></div><section class="card movement-live"><div class="muted">PRÁCTICA EN COMUNIDAD · SEMANA '+week+'</div><h2>Yoga en vivo · Lunes 6:30 p. m.</h2><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(week)+'" target="_blank" rel="noopener">Ver sesión en vivo</a></section>';
 }
 
 function guideImage(title){
@@ -936,7 +1112,7 @@ async function saveJ(m){
 }
 
 function drawDays(){
-  $('days').classList.toggle('hidden', ['box','mov','afirmaciones','meditaciones','assess','prog'].includes(tab) || (tab==='hoy' && !PREV && (today<1 || today>=22)));
+  $('days').classList.toggle('hidden', ['box','mov','alimentacion','afirmaciones','meditaciones','assess','prog'].includes(tab) || (tab==='hoy' && !PREV && (today<1 || today>=22)));
   const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
   $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
     return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
@@ -947,9 +1123,12 @@ function draw(){
   drawDays();
   $('v').innerHTML = (isAdmin ? '<div class="admin-preview-bar"><span><b>Vista administradora</b> · '+(PREV?'Contenido completo desbloqueado':'Vista de participante')+'</span>'+(PREV?'<nav><a href="?preview=1&day=0">Día 0 · Bienvenida</a><a href="?preview=1&day=1">Día 1</a><a href="?preview=1&day=21">Día 21</a><a href="?preview=1&day=22">Día 22 · Cierre</a><a href="./">Salir</a></nav>':'<a href="?preview=1">Ver todo el reto</a>')+'</div>' : '')
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
-    + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
+    + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, alimentacion:vAlimentacion, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
   if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
+  const nf=$('nutrition-intake-form'); if(nf) nf.onsubmit=saveNutritionIntake;
+  document.querySelectorAll('[data-assign-user]').forEach(b=>b.onclick=()=>saveNutritionAssignment(b.dataset.assignUser,b.dataset.goal));
+  if($('nutrition-sub-group'))$('nutrition-sub-group').onchange=()=>{const group=$('nutrition-sub-group').value;const list=$('nutrition-sub-options');if(list)list.innerHTML=nutritionSubstitutionOptions(nutritionAssignment.goal,group);};
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
   document.querySelectorAll('[data-open-guide]').forEach(b=>b.onclick=()=>{selectedGuide=b.dataset.openGuide;boxView='guide';draw();});
   document.querySelectorAll('[data-open-tool]').forEach(b=>b.onclick=()=>{selectedTool=b.dataset.openTool;boxView='tool';draw();});
@@ -960,6 +1139,7 @@ function draw(){
   document.querySelectorAll('[data-affirm-choice]').forEach(b=>b.onchange=()=>{selectedAffirmation=b.dataset.affirmChoice;draw();});
   document.querySelectorAll('[data-med-week]').forEach(b=>b.onclick=()=>{medWeekSel=Number(b.dataset.medWeek);draw();});
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); });
+  document.querySelectorAll('[data-nutrition-goal]').forEach(b=>b.onclick=()=>{nutritionGoal=b.dataset.nutritionGoal;draw();});
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
   if ($('mn')) $('mn').onclick = async () => { if (await saveRow({minimum: true})) { tab = 'hoy'; draw(); } };
   if ($('jk')) $('jk').onclick = async () => { if (await saveRow({joker:true})) draw(); };
@@ -1004,9 +1184,10 @@ async function run(){
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
   $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
-  if (ok) draw();
+  if (ok) { await loadNutritionData(); draw(); }
 }
 start();
 </script>
 </body>
-</html>
+</html>.nutrition-recipe{border-top:1px solid var(--line);padding:12px 0}.nutrition-recipe summary{display:grid;gap:4px;cursor:pointer;list-style:none}.nutrition-recipe summary::-webkit-details-marker{display:none}.nutrition-recipe summary small{color:var(--olive);font-size:12px}.nutrition-recipe-body{padding:8px 4px 2px;font-size:14px}.nutrition-recipe-body ul,.nutrition-recipe-body ol{padding-left:20px}.nutrition-recipe-body li{margin:5px 0}.nutrition-recipe-body p{margin:8px 0}
+
