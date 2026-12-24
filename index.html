@@ -464,7 +464,7 @@ const TOOL_DEFS = [
 ];
 let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null, nutritionMenus=null, nutritionShoppingBe=null, nutritionShoppingAe=null, nutritionShoppingCc=null;
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null, nutritionMenus=null, nutritionShoppingBe=null, nutritionShoppingAe=null, nutritionShoppingCc=null; nutritionRecipes={};
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -754,7 +754,17 @@ function vAlimentacion(){
  const menuDays=assigned?nutritionMenus?.plans?.[nutritionAssignment.goal]?.[kcal]?.days:null;
  const dayNames=nutritionMenus?.weekdays||['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
  const mealLabels={D:'Desayuno',M:'Comida',C1:'Colación 1',C2:'Colación 2',N:'Cena'};
- const menuCard=menuDays?'<section class="card"><h2>Tu menú · Semana 1</h2><p class="muted">Consulta las recetas por su código. Las cantidades corresponden a tu plan asignado.</p>'+menuDays.map((day,i)=>'<details class="nutrition-day" '+(i===0?'open':'')+'><summary>'+dayNames[i]+'</summary>'+day.map(item=>item[0]==='D-4'&&nutritionAssignment.goal==='be'?'<details class="nutrition-recipe"><summary><span class="muted">Desayuno · D-4</span><b>'+esc(item[1])+'</b><small>Ver ingredientes y preparación</small></summary><div class="nutrition-recipe-body"><p><b>Ingredientes por nivel</b></p><ul><li>Pechuga de pavo rostizada: '+(kcal==='1400'||kcal==='1600'?'2':'3')+' rebanadas delgadas.</li><li>Pechuga de pollo deshebrada: '+(kcal==='1400'||kcal==='1600'?'32':'48')+' g.</li><li>Frijol cocido: '+(kcal==='1400'?'¼':'½')+' taza.</li><li>Fresa rebanada: 1 taza.</li><li>Aceite: 1 cucharadita.</li><li>Semilla de chía: 2 cucharadas.</li><li>Verduras picadas: ½ taza.</li>'+(+kcal>=1800?'<li>Elote: ½ taza.</li>':'')+'</ul><p class="muted">Sin cantidad indicada en el documento: rodajas de cebolla y jugo de betabel preparado con betabel, apio, pepino, nopal, limón, chía y fresas.</p><p class="muted">Sugerencia de compra: pechuga de pavo rostizada de Costco. Verifica que sea la versión rostizada y revisa la lista de ingredientes.</p><p><b>Preparación</b></p><ol><li>Preparar los frijoles cocidos y machacarlos con cebolla guisada hasta obtener una salsa.</li><li>Calentar o asar ligeramente las rebanadas de pechuga de pavo rostizada.</li><li>Rellenar con pollo deshebrado y, en los niveles de 1,800 y 2,000 kcal, elote cocido. Doblar en forma de rollito.</li><li>Bañar con la salsa de frijol y acompañar con verduras, fresas y el jugo de betabel indicado en el plan.</li></ol></div></details>':'<div class="nutrition-menu-item"><span class="muted">'+(mealLabels[item[0].split('-')[0]]||'Comida')+' · '+item[0]+'</span><b>'+esc(item[1])+'</b></div>').join('')+'</details>').join('')+'</section>':'';
+ const recipeData=assigned?nutritionRecipes?.[nutritionAssignment.goal]?.recipes||{}:{};
+ const levelIndex=({1400:1,1600:2,1800:3,2000:4})[Number(kcal)]||1;
+ const renderMenuItem=item=>{
+  const code=item[0],label=mealLabels[code.split('-')[0]]||'Comida',recipe=recipeData[code];
+  if(!recipe)return '<div class="nutrition-menu-item"><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b></div>';
+  const ingredients=(recipe.ingredients||[]).map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[levelIndex]||'—')+'</li>').join('');
+  const noAmount=recipe.no_amount?'<p class="muted"><b>Sin cantidad especificada en la guía:</b> '+esc(recipe.no_amount)+'</p>':'';
+  const steps=String(recipe.preparation||'').replace(/\\s+(?=\\d+\\.\\s)/g,'\n');
+  return '<details class="nutrition-recipe"><summary><span class="muted">'+label+' · '+esc(code)+'</span><b>'+esc(item[1])+'</b><small>Ver ingredientes y preparación</small></summary><div class="nutrition-recipe-body"><p><b>Ingredientes</b></p><ul>'+ingredients+'</ul>'+noAmount+'<p><b>Preparación</b></p>'+fmt(steps)+'</div></details>';
+ };
+ const menuCard=menuDays?'<section class="card"><h2>Tu menú · Semana 1</h2><p class="muted">Las cantidades se muestran de acuerdo con el plan que te fue asignado.</p>'+menuDays.map((day,i)=>'<details class="nutrition-day" '+(i===0?'open':'')+'><summary>'+dayNames[i]+'</summary>'+day.map(renderMenuItem).join('')+'</details>').join('')+'</section>':''; 
  const shoppingData=assigned?(nutritionAssignment.goal==='be'?nutritionShoppingBe:nutritionAssignment.goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
  const shoppingCard=shoppingData?'<section class="card"><h2>Lista del súper · Semana 1</h2><p class="muted">Cantidades acumuladas según tu plan asignado. Las categorías se pueden desplegar para consultar los ingredientes.</p>'+shoppingData.categories.map(([cat,rows])=>'<details class="nutrition-day"><summary>'+esc(cat)+'</summary><ul>'+rows.map(row=>'<li><b>'+esc(row[0])+'</b>: '+esc(row[Number(kcal)==1400?1:Number(kcal)==1600?2:Number(kcal)==1800?3:4])+'</li>').join('')+'</ul></details>').join('')+'<p class="muted">La lista corresponde a '+(nutritionAssignment.goal==='be'?'Bienestar y energía':nutritionAssignment.goal==='cc'?'Composición corporal':'Alimentación equilibrada')+', semana 1. Las cantidades están tomadas de la guía original.</p></section>':'';
  const subGroups=['Verduras','Frutas','Cereales','Leguminosas','Proteínas','Grasas'].filter(name=>eq&&eq[name]); 
@@ -801,6 +811,18 @@ async function loadNutritionData(){
  if(!nutritionShoppingBe){try{const sr=await fetch('data/nutrition-week1-shopping-be.json');if(sr.ok)nutritionShoppingBe=await sr.json();}catch(e){console.warn('No se pudo cargar la lista del súper',e);}}
  if(!nutritionShoppingAe){try{const sr=await fetch('data/nutrition-week1-shopping-ae.json');if(sr.ok)nutritionShoppingAe=await sr.json();}catch(e){console.warn('No se pudo cargar la lista AE',e);}}
  if(!nutritionShoppingCc){try{const sr=await fetch('data/nutrition-week1-shopping-cc.json');if(sr.ok)nutritionShoppingCc=await sr.json();}catch(e){console.warn('No se pudo cargar la lista CC',e);}}
+ if(!Object.keys(nutritionRecipes).length){
+  await Promise.all(['ae','be','cc'].map(async goal=>{
+   try{
+    const rr=await fetch('data/nutrition-week1-recipes-'+goal+'.json.gz.b64');
+    if(!rr.ok)throw new Error('No se encontró el recetario '+goal);
+    const b64=(await rr.text()).trim();
+    const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    nutritionRecipes[goal]=await new Response(stream).json();
+   }catch(e){console.warn('No se pudo cargar el recetario '+goal,e);}
+  }));
+ }
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
  nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
  if(isAdmin){const all=await sb.from('nutrition_intakes').select('user_id,goal,intake').eq('program_id',PID);if(!all.error)adminNutritionRows=all.data||[];}
