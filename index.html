@@ -449,6 +449,8 @@ async function submitAuth(){
   $('auth-submit').disabled = true;
   try {
     if(authMode==='signup'){
+      const signupNutrition=$('signup-nutrition'),invalidSignup=signupNutrition.querySelector(':invalid');
+      if(invalidSignup){invalidSignup.reportValidity();return;}
       const val=id=>$('su-'+id).value;
       const intake={goal:val('goal'),age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
       if(!intake.goal||!intake.age||!intake.equation_sex||!intake.weight||!intake.height||!intake.activity||!intake.pattern||!intake.pregnancy||!intake.lactation||!intake.condition||!intake.ed_history)return say('Completa tu valoración inicial para crear la cuenta.');
@@ -784,7 +786,8 @@ function calcNutrition(x){
  if(!age||!weight||!height||!activity||!x.equation_sex)return {status:'pending_review',reason:'Faltan datos para estimar requerimientos.'};
  if(age<18||age>65)return {status:'pending_review',reason:'Edad fuera del rango de asignación automática.'};
  if(x.pregnancy==='yes'||x.lactation==='yes'||x.condition==='yes'||x.ed_history==='yes')return {status:'pending_review',reason:'Requiere valoración profesional antes de asignar un plan.'};
- if(String(x.medications||'').trim()||String(x.allergies||'').trim())return {status:'pending_review',reason:'Las alergias, intolerancias o medicamentos requieren revisión antes de liberar un plan.'};
+ const needsReview=value=>{const s=String(value||'').trim().toLowerCase();return !!s&&!/^(no|ninguno|ninguna|ningún|ningun(a)?|no aplica|no tengo|n\/a)$/i.test(s);};
+ if(needsReview(x.medications)||needsReview(x.allergies))return {status:'pending_review',reason:'Las alergias, intolerancias o medicamentos requieren revisión antes de liberar un plan.'};
  if((x.pattern||'omnivore')!=='omnivore')return {status:'pending_review',reason:'El patrón de alimentación requiere ajustar y revisar el menú antes de asignarlo.'};
  const bmr=10*weight+6.25*height-5*age+(x.equation_sex==='male'?5:-161),tdee=bmr*activity,deficit=x.goal==='cc'?12:0,target=tdee*(1-deficit/100),levels=[1400,1600,1800,2000],chosen=levels.reduce((p,n)=>Math.abs(n-target)<Math.abs(p-target)?n:p);
  if(target<1350||target>2050)return {status:'needs_new_plan',reason:'El requerimiento estimado queda fuera de los planes disponibles.',bmr,tdee,target,deficit};
