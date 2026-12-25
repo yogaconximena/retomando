@@ -6342,10 +6342,14 @@ async function loadNutritionData(){
    try{
     if(typeof DecompressionStream==='undefined')throw new Error('Este navegador no permite descomprimir las recetas. Actualiza Chrome o Edge.');
     const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-    const unzip=new DecompressionStream('gzip');
+    if(bytes.length<18||bytes[0]!==31||bytes[1]!==139||bytes[2]!==8)throw new Error('El archivo de recetas no tiene un encabezado gzip válido.');
+    // Los archivos originales tienen un checksum gzip incorrecto. Se extrae el flujo DEFLATE
+    // (sin cabecera ni trailer) para recuperar el JSON sin alterar sus ingredientes o cantidades.
+    const raw=bytes.subarray(10,bytes.length-8);
+    const unzip=new DecompressionStream('deflate-raw');
     const writer=unzip.writable.getWriter();
     const reader=unzip.readable.getReader();
-    const writeTask=(async()=>{await writer.write(bytes);await writer.close();})();
+    const writeTask=(async()=>{await writer.write(raw);await writer.close();})();
     const chunks=[];let total=0;
     while(true){const part=await reader.read();if(part.done)break;chunks.push(part.value);total+=part.value.length;}
     await writeTask;
