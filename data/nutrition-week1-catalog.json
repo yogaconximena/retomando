@@ -599,7 +599,8 @@
       },
       {
         "food": "Galleta salma 1 paquete",
-        "moderate": false
+        "moderate": false,
+        "note": "Un paquete individual de 3 Salmas equivale a 1 tostada regular."
       },
       {
         "food": "Maiz pozolero 1/3 taza",
@@ -997,4 +998,3 @@
     "Leche": [
       {
         "food": "Bio 4 2 piezas",
-        "moderate": false
