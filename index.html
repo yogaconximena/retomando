@@ -741,7 +741,7 @@ const NUTRITION_GOALS=[
 function nutritionSubstitutionOptions(goal,group){
  const rows=nutritionCatalog?.[goal]?.[group]||[];
  if(!rows.length)return '<li>No hay opciones disponibles para este grupo en tu plan.</li>';
- return rows.map(x=>'<li><b>'+esc(x.food)+'</b>'+(x.moderate?' <span class="muted">· opción para moderar</span>':'')+'</li>').join('');
+ return rows.map(x=>'<li><b>'+esc(x.food)+'</b>'+(x.moderate?' <span class="muted">· opción para moderar</span>':'')+(x.note?' <span class="muted">· '+esc(x.note)+'</span>':'')+'</li>').join('');
 }
 function calcNutrition(x){
  const age=+x.age, weight=+x.weight, height=+x.height, activity=+x.activity;
