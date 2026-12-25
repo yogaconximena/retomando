@@ -6340,10 +6340,18 @@ async function loadNutritionData(){
  if(!Object.keys(nutritionRecipes).length){
   await Promise.all(Object.entries(NUTRITION_RECIPE_B64).map(async ([goal,b64])=>{
    try{
-    if(typeof DecompressionStream==='undefined')throw new Error('Tu navegador no permite abrir el recetario. Actualiza Chrome, Safari o Edge.');
+    if(typeof DecompressionStream==='undefined')throw new Error('Este navegador no permite descomprimir las recetas. Actualiza Chrome o Edge.');
     const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const data=await new Response(stream).json();
+    const unzip=new DecompressionStream('gzip');
+    const writer=unzip.writable.getWriter();
+    const reader=unzip.readable.getReader();
+    const writeTask=(async()=>{await writer.write(bytes);await writer.close();})();
+    const chunks=[];let total=0;
+    while(true){const part=await reader.read();if(part.done)break;chunks.push(part.value);total+=part.value.length;}
+    await writeTask;
+    const plain=new Uint8Array(total);let offset=0;
+    for(const chunk of chunks){plain.set(chunk,offset);offset+=chunk.length;}
+    const data=JSON.parse(new TextDecoder('utf-8').decode(plain));
     Object.values(data.recipes||{}).forEach(recipe=>{
      const rows=recipe.ingredients||[];
      for(let i=1;i<rows.length;i++){
@@ -6357,7 +6365,7 @@ async function loadNutritionData(){
      if(cream){cream[3]='1 1/2 cucharada';cream[4]='1 1/2 cucharada';}
     }
     nutritionRecipes[goal]=data;
-   }catch(e){nutritionRecipeErrors[goal]=e?.message||String(e);console.warn('No se pudo preparar el recetario '+goal,e);}
+   }catch(e){nutritionRecipeErrors[goal]=(e?.name?e.name+': ':'')+(e?.message||String(e));console.error('No se pudo preparar el recetario '+goal,e);}
   }));
  }
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
