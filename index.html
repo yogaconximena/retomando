@@ -502,7 +502,7 @@ const TOOL_DEFS = [
 ];
 let boxView='library', selectedGuide='', selectedTool='', libraryTab='guides';
 
-let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null, nutritionMenus=null, nutritionShoppingBe=null, nutritionShoppingAe=null, nutritionShoppingCc=null, nutritionRecipes={};
+let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr={}, hb={}, assessments={}, sel=1, today=0, tab='hoy', nutritionGoal='ae', PREV=false, assessMode='initial', affirmWeekSel=0, medWeekSel=0, selectedAffirmation='', nutritionIntake=null, nutritionAssignment=null, adminNutritionRows=[], nutritionEquivalences=null, nutritionMenus=null, nutritionShoppingBe=null, nutritionShoppingAe=null, nutritionShoppingCc=null, nutritionCatalog=null, nutritionGuidance=null, nutritionRecipeErrors={}, nutritionRecipes={};
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
@@ -738,48 +738,10 @@ const NUTRITION_GOALS=[
  {id:'cc',name:'COMPOSICIÓN CORPORAL',desc:'Reducir grasa corporal y cuidar la masa muscular mediante alimentación y hábitos que acompañen tu actividad física.',focus:'Equilibrio energético, proteína suficiente, calidad de alimentos y conservación de masa muscular.'},
  {id:'be',name:'BIENESTAR Y ENERGÍA',desc:'Favorecer tu bienestar general, apoyar tu digestión y sentir mayor vitalidad durante el día.',focus:'Alimentos frescos y variados, fibra, hidratación, grasas saludables y moderar azúcares añadidos y sodio.'}
 ];
-const NUTRITION_SUBSTITUTIONS=[
- {group:'Verduras',food:'Acelga cruda',portion:'2 tazas',goals:['ae','cc','be']},
- {group:'Verduras',food:'Apio',portion:'1½ taza',goals:['ae','cc','be']},
- {group:'Verduras',food:'Arúgula cruda',portion:'4 tazas',goals:['ae','cc','be']},
- {group:'Verduras',food:'Berenjena cocida picada',portion:'1 taza',goals:['ae','cc','be']},
- {group:'Verduras',food:'Brócoli cocido',portion:'½ taza',goals:['ae','cc','be']},
- {group:'Verduras',food:'Calabacita',portion:'1 pieza',goals:['ae','cc','be']},
- {group:'Verduras',food:'Betabel crudo',portion:'¼ pieza',goals:['ae','cc','be']},
- {group:'Frutas',food:'Fresa rebanada',portion:'1 taza',goals:['ae','cc','be']},
- {group:'Frutas',food:'Manzana',portion:'1 pieza',goals:['ae','cc','be']},
- {group:'Cereales',food:'Avena en hojuela cruda',portion:'⅓ taza',goals:['ae','cc','be']},
- {group:'Cereales',food:'Camote al horno o cocido',portion:'⅓ taza',goals:['ae','cc','be']},
- {group:'Cereales',food:'Elote',portion:'½ taza',goals:['ae','cc','be']},
- {group:'Cereales',food:'Quinoa cruda',portion:'20 g',goals:['ae','cc','be']},
- {group:'Cereales',food:'Tortilla de maíz',portion:'1 pieza',goals:['ae','cc','be']},
- {group:'Cereales',food:'Tostadas horneadas/deshidratadas',portion:'2 piezas',goals:['ae','cc','be']},
- {group:'Cereales',food:'Salmas',portion:'1 paquete individual (3 piezas)',goals:['ae','cc','be'],note:'Equivale a 1 tostada regular.'},
- {group:'Leche',food:'Leche descremada',portion:'1 taza',goals:['ae','cc']},
- {group:'Leche',food:'Leche deslactosada light',portion:'1 taza',goals:['ae','cc']},
- {group:'Leche',food:'Leche evaporada descremada',portion:'½ taza',goals:['ae','cc']},
- {group:'Leche',food:'Leche entera',portion:'1 taza',goals:['ae']},
- {group:'Leche',food:'Leche semidescremada',portion:'1 taza',goals:['ae']},
- {group:'Leche',food:'Kéfir',portion:'1 taza',goals:['ae']},
- {group:'Leche',food:'Yogurt griego natural sin azúcar',portion:'1 taza',goals:['ae']},
- {group:'Leche',food:'Yogurt natural',portion:'1 taza',goals:['ae']},
- {group:'Leche',food:'Jocoque',portion:'5 cucharadas',goals:['ae']},
- {group:'Leche',food:'Yogurt deslactosado',portion:'1 pieza',goals:['ae']},
- {group:'Leguminosas',food:'Frijol cocido',portion:'½ taza',goals:['ae','cc','be']},
- {group:'Leguminosas',food:'Garbanzo cocido',portion:'½ taza',goals:['ae','cc','be']},
- {group:'Leguminosas',food:'Lenteja cocida',portion:'½ taza',goals:['ae','cc','be']},
- {group:'Proteínas',food:'Huevo entero',portion:'1 pieza',goals:['ae','cc','be']},
- {group:'Proteínas',food:'Pechuga de pollo deshebrada',portion:'32 g',goals:['ae','cc','be']},
- {group:'Proteínas',food:'Salmón',portion:'30 g',goals:['ae','cc','be']},
- {group:'Proteínas',food:'Pechuga de pavo horneada',portion:'2 rebanadas delgadas',goals:['ae'],note:'Opción para moderar; no es necesaria ni exclusiva.'},
- {group:'Grasas',food:'Aceite de oliva',portion:'1 cucharadita',goals:['ae','cc','be']},
- {group:'Grasas',food:'Aguacate',portion:'⅓ pieza',goals:['ae','cc','be']},
- {group:'Grasas',food:'Almendras',portion:'10 piezas',goals:['ae','cc','be']},
- {group:'Grasas',food:'Nuez',portion:'7 mitades',goals:['ae','cc','be']},
- {group:'Grasas',food:'Semilla de chía',portion:'2 cucharadas',goals:['ae','cc','be']}
-];
 function nutritionSubstitutionOptions(goal,group){
- return NUTRITION_SUBSTITUTIONS.filter(x=>x.group===group&&x.goals.includes(goal)).map(x=>'<li><b>'+esc(x.food)+'</b>: '+esc(x.portion)+(x.note?' <span class="muted">· '+esc(x.note)+'</span>':'')+'</li>').join('');
+ const rows=nutritionCatalog?.[goal]?.[group]||[];
+ if(!rows.length)return '<li>No hay opciones disponibles para este grupo en tu plan.</li>';
+ return rows.map(x=>'<li><b>'+esc(x.food)+'</b>'+(x.moderate?' <span class="muted">· opción para moderar</span>':'')+(x.note?' <span class="muted">· '+esc(x.note)+'</span>':'')+'</li>').join('');
 }
 function calcNutrition(x){
  const age=+x.age, weight=+x.weight, height=+x.height, activity=+x.activity;
@@ -819,8 +781,10 @@ function vAlimentacion(){
    be:{desayuno:'extra-alimentacion-2.webp',colacion1:'mi-despensa-base.webp',comida:'extra-alimentacion-3.webp',colacion2:'planeacion-flexible-comidas.webp',cena:'extra-alimentacion.webp'},
    cc:{desayuno:'extra-alimentacion-3.webp',colacion1:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion-2.webp',colacion2:'mi-despensa-base.webp',cena:'mi-plato-base.webp'}
   };
-  const photoHtml='<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
-  if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="muted">Consulta la receta en tu guía semanal.</span></div></article>';
+  const photoIndex=code.startsWith('D-')?Number(code.split('-')[1])-1:code.startsWith('M-')?6+Number(code.split('-')[1]):code.startsWith('C2-')?13+Number(code.split('-')[1]):code.startsWith('N-')?18+Number(code.split('-')[1]):null;
+  const photoCol=photoIndex===null?0:photoIndex%5,photoRow=photoIndex===null?0:Math.floor(photoIndex/5);
+  const photoHtml=photoIndex!==null?'<div class="nutrition-food-photo" role="img" aria-label="'+esc(title)+'" style="background-image:url(assets/nutrition-'+goal+'-photos.webp);background-repeat:no-repeat;background-size:500% 600%;background-position:'+((photoCol/4)*100)+'% '+((photoRow/5)*100)+'%"></div>':'<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
+  if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="recipe-note">'+esc(nutritionRecipeErrors[goal]?'No se pudo cargar el recetario: '+nutritionRecipeErrors[goal]:'No encontramos la receta vinculada a este platillo. Requiere revisión.')+'</span></div></article>';
   const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
   const ingredientHtml=sourceRows.map(row=>{
    const name=goal==='be'&&code==='D-4'&&/^Pechuga de pavo horneada$/i.test(row[0])?'Pechuga de pavo rostizada':row[0];
@@ -834,7 +798,7 @@ function vAlimentacion(){
   const noAmount=noteText?'<p class="recipe-note"><b>Ingredientes sin cantidad especificada en la guía:</b> '+esc(noteText)+'</p>':'';
   const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
   const turkeyNote=goal==='be'&&code==='D-4'?'<p class="recipe-note">Utiliza pechuga de pavo rostizada. Porción de la guía: 2 rebanadas delgadas en los niveles de 1,400 y 1,600; 3 en 1,800 y 2,000.</p>':'';
-  const detail='<details class="nutrition-recipe"><summary>Ver ingredientes y preparación</summary><div class="nutrition-recipe-body"><h4>Ingredientes</h4>'+ingredientHtml+incompleteNote+noAmount+turkeyNote+'<h4>Preparación</h4>'+(steps?fmt(steps):'<p>La guía no incluye una preparación para este platillo.</p>')+'</div></details>';
+  const detail='<details class="nutrition-recipe" open><summary>Ingredientes y preparación</summary><div class="nutrition-recipe-body"><h4>Ingredientes</h4>'+ingredientHtml+incompleteNote+noAmount+turkeyNote+'<h4>Preparación</h4>'+(steps?fmt(steps):'<p>La guía no incluye una preparación para este platillo.</p>')+'</div></details>';
   return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b>'+detail+'</div></article>';
  };
  const menuCard=menuDays?'<section class="card nutrition-week-card"><div class="section-kicker">TU SEMANA EN LA MESA</div><h2>Planeación semanal</h2><p class="muted">Cada platillo incluye su fotografía, cantidades para tu plan y preparación.</p><div class="nutrition-week-wrap"><table class="nutrition-week-table"><thead><tr><th>Día</th>'+mealCols.map(m=>'<th>'+m[1]+'</th>').join('')+'</tr></thead><tbody>'+menuDays.map((day,i)=>{
@@ -851,19 +815,21 @@ function vAlimentacion(){
   const caution=goal==='ae'&&/^(Pechuga de pavo horneada|Pan de masa madre|Pasta cocida|Crema|Mantequilla de vaca)$/i.test(row[0]);
   return '<label class="shopping-item"><input type="checkbox" data-shop-check="'+key+'" '+(bought.includes(key)?'checked':'')+'><span class="shopping-item-name">'+esc(row[0])+(caution?' <sup>*</sup>':'')+'</span><span class="shopping-item-amount">'+esc(amount||'—')+'</span></label>';
  }).join('')+'</div></details>').join('')+'</div><p class="muted shopping-footnote">Cantidades acumuladas para la semana 1, calculadas con tu plan asignado.</p>'+(goal==='ae'?'<p class="shopping-footnote"><b>* Para moderar, no para eliminar.</b> Puedes incluir estos alimentos; procura cuidar frecuencia y porción, y cuando sea posible elige versiones integrales, magras o menos procesadas.</p>':'')+'</section>':'';
- const subGroups=['Verduras','Frutas','Cereales','Leguminosas','Proteínas','Grasas'].filter(name=>eq&&eq[name]);
+ const subGroups=['Verduras','Frutas','Cereales','Leguminosas','Proteínas','Leche','Grasas'].filter(name=>(nutritionCatalog?.[goal]?.[name]||[]).length);
  const subCard=assigned?'<section class="card"><div class="section-kicker">FLEXIBILIDAD</div><h2>Intercambios de alimentos</h2><p class="muted">Si quieres variar, elige otra opción del mismo grupo y conserva la porción equivalente.</p><label for="nutrition-sub-group">Grupo de alimentos</label><select id="nutrition-sub-group">'+subGroups.map(name=>'<option value="'+name+'">'+name+'</option>').join('')+'</select><ul id="nutrition-sub-options" class="nutrition-guidance">'+nutritionSubstitutionOptions(goal,subGroups[0]||'')+'</ul><p class="muted">Solo aparecen opciones verificadas para este objetivo. Si un alimento no está en la lista, no asumas que equivale a otro.</p></section>':'';
  const mealNames={desayuno:'Desayuno',colacion1:'Colación 1',comida:'Comida',colacion2:'Colación 2',cena:'Cena'};
  const eqCard=eq?'<section class="card"><div class="section-kicker">TU DISTRIBUCIÓN</div><h2>Equivalentes diarios</h2><p class="muted">Esta tabla te ayuda a reconocer cómo se distribuyen los grupos de alimentos durante el día.</p><div class="nutrition-equivalence-wrap"><table class="nutrition-equivalence"><thead><tr><th>Grupo</th>'+Object.keys(eq[Object.keys(eq)[0]]).map(k=>'<th>'+mealNames[k]+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+Object.entries(eq).map(([name,vals])=>'<tr><th>'+name+'</th>'+Object.values(vals).map(v=>'<td>'+(v===0?'—':v)+'</td>').join('')+'<td><b>'+Object.values(vals).reduce((a,b)=>a+b,0)+'</b></td></tr>').join('')+'</tbody></table></div></section>':'';
+ const pdfGuidance=nutritionGuidance?.[goal]||null;
+ const mealLabels={breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'};
  let guidance='';
- if(goal==='ae')guidance='<div class="guidance-grid"><article><span>01</span><div><b>Prioriza variedad</b><p>Incluye diferentes frutas, verduras, cereales y fuentes de proteína a lo largo de la semana.</p></div></article><article><span>02</span><div><b>Elige con mayor frecuencia</b><p>Proteínas magras, cereales integrales y alimentos frescos o mínimamente procesados.</p></div></article><article><span>03</span><div><b>Modera, sin prohibir</b><p>Embutidos y productos con exceso de azúcares añadidos, harinas refinadas y grasas saturadas o trans. No necesitas eliminar alimentos.</p></div></article></div>';
- if(goal==='cc')guidance='<div class="guidance-grid"><article><span>01</span><div><b>Incluye proteína suficiente</b><p>Prioriza opciones magras y lácteos bajos en grasa. El huevo entero también puede formar parte de tu alimentación.</p></div></article><article><span>02</span><div><b>Elige tus fuentes de grasa</b><p>Utiliza las porciones indicadas de aguacate, aceite de oliva y oleaginosas.</p></div></article><article><span>03</span><div><b>Cuida la calidad</b><p>Prefiere alimentos frescos o mínimamente procesados y limita las grasas saturadas y trans.</p></div></article></div>';
- if(goal==='be')guidance='<div class="guidance-stages"><article><span>SEMANA 1</span><b>Una pausa a ciertos alimentos</b><p>Sin lácteos, harinas, azúcares añadidos, embutidos, carnes rojas ni productos ultraprocesados. Las opciones de cereales y tubérculos son quinoa, tortilla de maíz, tostadas deshidratadas, Salmas, elote, avena y camote. Un paquete individual de Salmas (3 piezas) equivale a 1 tostada regular.</p></article><article><span>SEMANA 2</span><b>Ampliamos algunas opciones</b><p>Se incorporan arroz, pan pita, papa y kéfir natural sin azúcar. Se mantienen las indicaciones de la primera semana; el kéfir es la única incorporación láctea de esta etapa.</p></article><article><span>SEMANA 3</span><b>Integramos con intención</b><p>Se incorporan lácteos bajos en grasa, como panela, y carne roja hasta una vez por semana. Los embutidos continúan excluidos y se mantienen las demás indicaciones.</p></article></div>';
+ if(pdfGuidance){
+  guidance='<div class="guidance-grid">'+Object.entries(pdfGuidance.mealTimes||{}).map(([key,items])=>'<article><span>'+esc(mealLabels[key]||key)+'</span><div><b>Recomendaciones</b><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></article>').join('')+'</div><div class="nutrition-guidance-general"><h3>Recomendaciones generales</h3><ul>'+((pdfGuidance.general||[]).map(t=>'<li>'+esc(String(t).replace(/^[-•]\\s*/,''))+'</li>').join(''))+'</ul></div>';
+ }
  const guidanceCard=assigned?'<section class="card nutrition-guidance-card"><div class="section-kicker">PARA ACOMPAÑARTE</div><h2>Recomendaciones para tu objetivo</h2>'+guidance+'</section>':'';
  let admin='';
  if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada. Aquí aparecen las valoraciones que requieren revisión profesional o un plan nuevo.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><p class="muted">'+esc(calcNutrition(r.intake||{}).reason||'Revisión pendiente')+'</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona plan</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'">'+n+' kcal</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
  const statusCard=assigned?'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>'+esc(goalName)+'</h2><p>Tu planeación está lista. Encuentra aquí tus comidas, recetas, porciones y recomendaciones para acompañar tu proceso.</p><div class="nutrition-hero-note">Una semana organizada, con espacio para disfrutar y adaptar tus comidas.</div></section>':'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>Estamos preparando tu recomendación</h2><p>'+(nutritionIntake?'Tu valoración inicial ya está guardada.':'No encontramos una valoración inicial asociada a esta cuenta.')+'</p><p class="muted">'+esc(nutritionAssignment?.review_reason||'Si tu valoración requiere una revisión profesional, te avisaremos antes de liberar un plan.')+'</p></section>';
- return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+statusCard+menuCard+guidanceCard+eqCard+subCard+shoppingCard+admin;
+ return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+statusCard+menuCard+guidanceCard+subCard+shoppingCard+admin;
 }
 async function saveNutritionIntake(ev){
  ev.preventDefault();const val=id=>document.getElementById('ni-'+id)?.value||'',goal=val('goal');
@@ -883,6 +849,8 @@ async function saveNutritionAssignment(id,goal){
 async function loadNutritionData(){
  if(!nutritionMenus){try{const mr=await fetch('data/nutrition-week1-menus.json');if(mr.ok)nutritionMenus=await mr.json();}catch(e){console.warn('No se pudo cargar menú semanal',e);}}
  if(!nutritionEquivalences){try{const nr=await fetch('data/nutrition-week1-equivalents.json');if(nr.ok)nutritionEquivalences=await nr.json();}catch(e){console.warn('No se pudieron cargar equivalencias',e);}}
+ if(!nutritionCatalog){try{const cr=await fetch('data/nutrition-week1-catalog.json');if(cr.ok)nutritionCatalog=await cr.json();}catch(e){console.warn('No se pudo cargar el catálogo de equivalentes',e);}}
+ if(!nutritionGuidance){try{const gr=await fetch('data/nutrition-week1-guidance.json');if(gr.ok)nutritionGuidance=await gr.json();}catch(e){console.warn('No se pudieron cargar las recomendaciones de los PDF',e);}}
  if(!nutritionShoppingBe){try{const sr=await fetch('data/nutrition-week1-shopping-be.json');if(sr.ok)nutritionShoppingBe=await sr.json();}catch(e){console.warn('No se pudo cargar la lista del súper',e);}}
  if(!nutritionShoppingAe){try{const sr=await fetch('data/nutrition-week1-shopping-ae.json');if(sr.ok)nutritionShoppingAe=await sr.json();}catch(e){console.warn('No se pudo cargar la lista AE',e);}}
  if(!nutritionShoppingCc){try{const sr=await fetch('data/nutrition-week1-shopping-cc.json');if(sr.ok)nutritionShoppingCc=await sr.json();}catch(e){console.warn('No se pudo cargar la lista CC',e);}}
@@ -908,7 +876,7 @@ async function loadNutritionData(){
      if(cream){cream[3]='1 1/2 cucharada';cream[4]='1 1/2 cucharada';}
     }
     nutritionRecipes[goal]=data;
-   }catch(e){console.warn('No se pudo cargar el recetario '+goal,e);}
+   }catch(e){nutritionRecipeErrors[goal]=e?.message||String(e);console.warn('No se pudo cargar el recetario '+goal,e);}
   }));
  }
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
