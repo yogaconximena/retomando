@@ -781,7 +781,9 @@ function vAlimentacion(){
    be:{desayuno:'extra-alimentacion-2.webp',colacion1:'mi-despensa-base.webp',comida:'extra-alimentacion-3.webp',colacion2:'planeacion-flexible-comidas.webp',cena:'extra-alimentacion.webp'},
    cc:{desayuno:'extra-alimentacion-3.webp',colacion1:'seis-formas-comer-verduras.webp',comida:'extra-alimentacion-2.webp',colacion2:'mi-despensa-base.webp',cena:'mi-plato-base.webp'}
   };
-  const photoHtml='<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
+  const photoIndex=code.startsWith('D-')?Number(code.split('-')[1])-1:code.startsWith('M-')?6+Number(code.split('-')[1]):code.startsWith('C2-')?13+Number(code.split('-')[1]):code.startsWith('N-')?18+Number(code.split('-')[1]):null;
+  const photoCol=photoIndex===null?0:photoIndex%5,photoRow=photoIndex===null?0:Math.floor(photoIndex/5);
+  const photoHtml=photoIndex!==null?'<div class="nutrition-food-photo" role="img" aria-label="'+esc(title)+'" style="background-image:url(assets/nutrition-'+goal+'-photos.webp);background-repeat:no-repeat;background-size:500% 600%;background-position:'+((photoCol/4)*100)+'% '+((photoRow/5)*100)+'%"></div>':'<img class="nutrition-food-photo" src="assets/guias/'+(photoSets[goal]?.[photoGroup]||'mi-plato-base.webp')+'" alt="'+esc(title)+'" loading="lazy">';
   if(!recipe)return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><span class="recipe-note">'+esc(nutritionRecipeErrors[goal]?'No se pudo cargar el recetario: '+nutritionRecipeErrors[goal]:'No encontramos la receta vinculada a este platillo. Requiere revisión.')+'</span></div></article>';
   const sourceRows=(recipe.ingredients||[]).filter(row=>!/(chorrito de leche|topping:)/i.test(row[0]));
   const ingredientHtml=sourceRows.map(row=>{
