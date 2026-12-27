@@ -6689,7 +6689,7 @@ async function saveAdminAccess(id){
  const status=$('[data-admin-status="'+id+'"]').value,en=adminData.enrollments.find(x=>x.user_id===id);
  if(!confirm((en?'¿Confirmas cambiar':'¿Confirmas dar')+' el acceso de '+adminUserName(id)+' a '+status+'?'))return;
  const payload={user_id:id,program_id:PID,status,granted_at:en?.granted_at||new Date().toISOString()};
- const {error}=await sb.from('enrollments').upsert(payload,{onConflict:'user_id,program_id'});
+ const result=en?await sb.from('enrollments').update({status}).eq('id',en.id):await sb.from('enrollments').insert(payload);const error=result.error;
  if(error)return say('No se pudo actualizar el acceso: '+error.message);say('Acceso actualizado.');await loadAdminData();draw();
 }
 function draw(){
@@ -6777,7 +6777,7 @@ async function run(){
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
   $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
-  if (ok) { await loadNutritionData(); if(isAdmin){await loadAdminData();$('tabs').innerHTML='';} draw(); }
+  if (ok) { await loadNutritionData(); if(isAdmin){await loadAdminData();if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw(); }
 }
 start();
 </script>
