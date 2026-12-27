@@ -373,6 +373,9 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
  .nutrition-meal--library{grid-template-columns:82px minmax(0,1fr);gap:9px}
  .nutrition-meal--library .nutrition-food-photo{width:82px;max-width:82px;aspect-ratio:16/9}
 }
+
+/* Centro de administración privado */
+.admin-shell{max-width:1100px}.admin-shell>.metric-grid{margin:18px 0}.admin-person{box-shadow:none;border-radius:15px;padding:17px;margin:12px 0}.admin-person h3{margin:0}.admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.admin-actions label{font-size:12px;color:var(--olive);font-weight:600}.admin-actions select{margin:4px 0}.admin-actions button{align-self:end}.admin-content-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.admin-content-row .muted{text-align:right}@media(max-width:600px){.admin-actions{grid-template-columns:1fr}.admin-content-row{align-items:flex-start;flex-direction:column}.admin-content-row .muted{text-align:left}}
 </style>
 </head>
 <body>
@@ -6658,7 +6661,7 @@ async function loadAdminData(){
   sb.from('nutrition_intakes').select('user_id,goal,intake,submitted_at').eq('program_id',PID),
   sb.from('nutrition_assignments').select('user_id,goal,plan_code,energy_target_kcal,status,review_reason').eq('program_id',PID),
   sb.from('habit_logs').select('user_id,day,strength,yoga,meditation,base_plate,mini_challenge,affirmations,minimum,joker,water_ml,energy,mood,stress').eq('program_id',PID),
-  sb.from('wellbeing_assessments').select('user_id,moment,submitted_at,responses').eq('program_id',PID),
+  sb.from('wellbeing_assessments').select('user_id,moment,submitted_at').eq('program_id',PID),
   sb.from('content_items').select('id,kind,title,description,url,body,day,week,release_at,sort,group_name,tag').eq('program_id',PID).order('day',{nullsFirst:true}).order('sort'),
   sb.from('journal_prompts').select('day,moment,title,prompt,release_at').eq('program_id',PID).order('day').order('sort')
  ]);
@@ -6756,9 +6759,9 @@ async function run(){
     sb.from('programs').select('access_until').eq('id',PID).single(),
     sb.from('content_items').select('*').eq('program_id',PID).order('day',{nullsFirst:true}).order('sort'),
     sb.from('journal_prompts').select('day,moment,title,prompt,release_at').eq('program_id',PID).order('day').order('sort'),
-    sb.from('journal_entries').select('day,moment,answer').eq('program_id',PID),
-    sb.from('habit_logs').select('*').eq('program_id',PID),
-    sb.from('wellbeing_assessments').select('moment,responses,open_answer,submitted_at').eq('program_id',PID)]);
+    sb.from('journal_entries').select('day,moment,answer').eq('program_id',PID).eq('user_id',user.id),
+    sb.from('habit_logs').select('*').eq('program_id',PID).eq('user_id',user.id),
+    sb.from('wellbeing_assessments').select('moment,responses,open_answer,submitted_at').eq('program_id',PID).eq('user_id',user.id)]);
   if (program.error) return say('No se pudo cargar la configuración del reto: '+program.error.message);
   if (ci.error) return say('No se pudo cargar el contenido: '+ci.error.message);
   if (pr.error) return say('No se pudieron cargar las preguntas: '+pr.error.message);
