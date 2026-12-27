@@ -347,7 +347,23 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 
 .guidance-grid ul,.nutrition-guidance-general ul{margin:6px 0 0;padding-left:18px}.guidance-grid li,.nutrition-guidance-general li{margin:4px 0;line-height:1.45}.nutrition-guidance-general{margin-top:16px}.nutrition-recipe-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.nutrition-recipe-book-grid .nutrition-meal{padding:10px;border:1px solid var(--line);border-radius:14px;background:#fffdf9}.nutrition-recipe-book-grid .nutrition-food-photo{max-width:125px;aspect-ratio:16/9}.nutrition-recipe-book-grid .nutrition-meal-copy{padding:9px 0 0}
 @media(max-width:760px){.nutrition-recipe-book-grid{grid-template-columns:1fr}}
- .equivalent-portion-key{padding:10px 12px;margin:10px 0 14px;background:#f5f1e9;border-left:3px solid var(--terra);border-radius:0 9px 9px 0;font-size:12px;line-height:1.5}.nutrition-guidance-card ul{padding-left:18px}.nutrition-guidance-card li{margin:4px 0;line-height:1.5}</style>
+ .equivalent-portion-key{padding:10px 12px;margin:10px 0 14px;background:#f5f1e9;border-left:3px solid var(--terra);border-radius:0 9px 9px 0;font-size:12px;line-height:1.5}.nutrition-guidance-card ul{padding-left:18px}.nutrition-guidance-card li{margin:4px 0;line-height:1.5}
+/* Planeación compacta y biblioteca de recetas desplegable */
+.nutrition-meal--planner .nutrition-food-photo{max-width:112px;aspect-ratio:16/10}
+.nutrition-meal--planner .nutrition-meal-copy{gap:6px}
+.nutrition-recipe-link{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;font-size:11px;font-weight:650;color:var(--terra);text-decoration:none;border-bottom:1px solid #d9b8aa;padding:3px 0}
+.nutrition-recipe-link:hover{color:var(--olive);border-color:var(--olive)}
+.nutrition-recipe-book-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+.nutrition-meal--library{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fffdf9;scroll-margin-top:100px}
+.nutrition-meal--library .nutrition-food-photo{width:116px;max-width:116px;aspect-ratio:1/1;margin:0}
+.nutrition-meal--library .nutrition-meal-copy{padding:0;gap:7px}
+.nutrition-meal--library .nutrition-meal-copy>b{font-size:15px}
+.nutrition-meal--library .nutrition-recipe summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0}
+.nutrition-meal--library .nutrition-recipe summary:after{content:'+';font-size:16px;color:var(--olive)}
+.nutrition-meal--library .nutrition-recipe[open] summary:after{content:'−'}
+.nutrition-meal--library .nutrition-recipe-body{margin-top:5px}
+@media(max-width:600px){.nutrition-meal--library{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:9px}.nutrition-meal--library .nutrition-food-photo{width:88px;max-width:88px}.nutrition-meal--library .nutrition-meal-copy>b{font-size:13px}}
+</style>
 </head>
 <body>
 <main>
@@ -6246,7 +6262,7 @@ function vAlimentacion(){
  const allMealCols=[['D','Desayuno'],['C1','Colación 1'],['M','Comida'],['C2','Colación 2'],['N','Cena']];
  const presentMeals=new Set((menuDays||[]).flatMap(day=>day.map(item=>item[0].split('-')[0])));
  const mealCols=allMealCols.filter(m=>presentMeals.has(m[0]));
- const renderMeal=(item,openRecipe=true)=>{
+ const renderMeal=(item,mode='planner')=>{
   if(!item)return '<div class="nutrition-empty-meal">—</div>';
   const code=item[0],recipe=recipeData[code]||null;
   let title=item[1];
@@ -6275,15 +6291,18 @@ function vAlimentacion(){
   const recipeNote=recipe.notes?'<p class="recipe-note"><b>Nota del plan original:</b> '+esc(recipe.notes)+'</p>':'';
   const steps=String(recipe.preparation||'').replace(/\s+(?=\d+\.\s)/g,'\n');
   const turkeyNote=goal==='be'&&code==='D-4'?'<p class="recipe-note">Utiliza pechuga de pavo rostizada. Porción de la guía: 2 rebanadas delgadas en los niveles de 1,400 y 1,600; 3 en 1,800 y 2,000.</p>':'';
-  const detail='<details class="nutrition-recipe"'+(openRecipe?' open':'')+'><summary>Ingredientes y preparación</summary><div class="nutrition-recipe-body"><h4>Ingredientes</h4>'+ingredientHtml+incompleteNote+noAmount+recipeNote+turkeyNote+'<h4>Preparación</h4>'+(steps?fmt(steps):'<p>La guía no incluye una preparación para este platillo.</p>')+'</div></details>';
-  return '<article class="nutrition-meal">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b>'+detail+'</div></article>';
+  const recipeBody='<div class="nutrition-recipe-body"><h4>Ingredientes</h4>'+ingredientHtml+incompleteNote+noAmount+recipeNote+turkeyNote+'<h4>Preparación</h4>'+(steps?fmt(steps):'<p>La guía no incluye una preparación para este platillo.</p>')+'</div>';
+  const recipeId='receta-'+code.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  if(mode==='planner')return '<article class="nutrition-meal nutrition-meal--planner">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b><a class="nutrition-recipe-link" href="#'+recipeId+'">Ingredientes y preparación <span aria-hidden="true">→</span></a></div></article>';
+  const detail='<details class="nutrition-recipe"><summary>Ver ingredientes y preparación</summary>'+recipeBody+'</details>';
+  return '<article class="nutrition-meal nutrition-meal--library" id="'+recipeId+'">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b>'+detail+'</div></article>';
  };
- const menuCard=menuDays?'<section id="plan-semanal" class="card nutrition-week-card"><div class="section-kicker">TU SEMANA EN LA MESA</div><h2>Planeación semanal</h2><p class="muted">Cada platillo incluye su fotografía, cantidades para tu plan y preparación.</p><div class="nutrition-week-wrap"><table class="nutrition-week-table"><thead><tr><th>Día</th>'+mealCols.map(m=>'<th>'+m[1]+'</th>').join('')+'</tr></thead><tbody>'+menuDays.map((day,i)=>{
+ const menuCard=menuDays?'<section id="plan-semanal" class="card nutrition-week-card"><div class="section-kicker">TU SEMANA EN LA MESA</div><h2>Planeación semanal</h2><p class="muted">Consulta la foto y el nombre de cada platillo. Para ver ingredientes y cantidades, abre su receta en la biblioteca.</p><div class="nutrition-week-wrap"><table class="nutrition-week-table"><thead><tr><th>Día</th>'+mealCols.map(m=>'<th>'+m[1]+'</th>').join('')+'</tr></thead><tbody>'+menuDays.map((day,i)=>{
   const byMeal={};day.forEach(item=>byMeal[item[0].split('-')[0]]=item);
   return '<tr><th>'+dayNames[i]+'</th>'+mealCols.map(m=>'<td>'+renderMeal(byMeal[m[0]])+'</td>').join('')+'</tr>';
  }).join('')+'</tbody></table></div></section>':'';
  const recipeBookItems=[...new Map((menuDays||[]).flatMap(day=>day).map(item=>[item[0],item])).values()];
- const recipeBookCard=recipeBookItems.length?'<section id="recetario" class="card nutrition-recipe-book"><div class="section-kicker">PARA CONSULTAR CUANDO QUIERAS</div><h2>Recetario de la semana</h2><p class="muted">Aquí puedes consultar ingredientes, cantidades de tu plan y preparación de cada platillo.</p><div class="nutrition-recipe-book-grid">'+recipeBookItems.map(item=>renderMeal(item,true)).join('')+'</div></section>':'';
+ const recipeBookCard=recipeBookItems.length?'<section id="recetario" class="card nutrition-recipe-book"><div class="section-kicker">PARA CONSULTAR CUANDO QUIERAS</div><h2>Recetario de la semana</h2><p class="muted">Aquí puedes consultar ingredientes, cantidades de tu plan y preparación de cada platillo.</p><div class="nutrition-recipe-book-grid">'+recipeBookItems.map(item=>renderMeal(item,'library')).join('')+'</div></section>':'';
 
  const shoppingData=assigned?(goal==='be'?nutritionShoppingBe:goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
  let bought=[];
