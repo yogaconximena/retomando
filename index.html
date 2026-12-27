@@ -363,6 +363,16 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .nutrition-meal--library .nutrition-recipe[open] summary:after{content:'−'}
 .nutrition-meal--library .nutrition-recipe-body{margin-top:5px}
 @media(max-width:600px){.nutrition-meal--library{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:9px}.nutrition-meal--library .nutrition-food-photo{width:88px;max-width:88px}.nutrition-meal--library .nutrition-meal-copy>b{font-size:13px}}
+
+/* Biblioteca: miniaturas con proporción original y foto fija al abrir */
+.nutrition-meal--library{grid-template-columns:104px minmax(0,1fr);align-items:start;gap:12px}
+.nutrition-meal--library .nutrition-food-photo{width:104px;max-width:104px;height:auto;aspect-ratio:16/9;align-self:start;object-fit:contain;background-color:#eeeae1;background-size:500% 600%;border-radius:9px}
+.nutrition-meal--library .nutrition-meal-copy{min-width:0;align-self:start}
+.nutrition-meal--library .nutrition-recipe-body{margin-top:7px}
+@media(max-width:600px){
+ .nutrition-meal--library{grid-template-columns:82px minmax(0,1fr);gap:9px}
+ .nutrition-meal--library .nutrition-food-photo{width:82px;max-width:82px;aspect-ratio:16/9}
+}
 </style>
 </head>
 <body>
