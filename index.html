@@ -500,7 +500,7 @@ const SUPABASE_KEY = 'sb_publishable_kCALz7rZQh4EXowHiNqZ1g_VQaz7TOz';
 const PID = 'nuevo-ritmo-21', START = '2027-01-04', TZ = 'America/Mexico_City';
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let authMode = 'signup';
+let authMode = 'login';
 function renderAuth(){
   const signup = authMode === 'signup';
   $('auth-title').textContent = signup ? 'Crea tu cuenta de RETOmando' : 'Entra a RETOmando';
