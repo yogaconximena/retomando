@@ -6695,13 +6695,17 @@ function buildToolResult(){
   const box=$('tool-result');if(box){box.innerHTML='<b>'+title+'</b>'+(body||'<p>Completa al menos un campo para crear tu recurso.</p>');box.classList.remove('hidden');}
 }
 
+.journal-week-image{width:100%;height:190px;overflow:hidden;border-radius:18px;margin:0 0 16px}.journal-week-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}@media(max-width:600px){.journal-week-image{height:155px}}
 function vDia(){
   if (today < 1 && !PREV) return '<div class="card"><h2 style="margin-top:0">Tu diario comienza el 4 de enero</h2><p>Tu primera reflexión estará disponible cuando comience el reto. Mientras tanto, puedes completar tu evaluación inicial desde Hoy.</p><button data-go="hoy">Volver a Hoy</button></div>';
   const j = jr[sel] || {}, ro = !access || today >= 22;
+  const journalWeek=Math.min(2,Math.max(0,Math.floor((sel-1)/7)));
+  const journalImages=['pausa-y-descanso.webp','ritual-de-escritura.webp','extra-pausa-y-descanso.webp'];
+  const journalImage='<div class="journal-week-image"><img src="assets/guias/'+journalImages[journalWeek]+'?v=20261228" alt="Imagen de acompañamiento del diario · semana '+(journalWeek+1)+'" loading="lazy"></div>';
   const box = m => { const p=prompts.find(x=>x.day===sel && x.moment===m); if(!p) return ''; return `<div class="card"><div class="muted">Día ${sel}: ${m==='morning'?'mañana':'noche'}</div><h3>${esc(p.title)}</h3><div class="journal-prompt">${fmt(p.prompt)}</div><textarea id="t-${m}" rows="6" ${ro?'disabled':''} placeholder="Escribe aquí. Tus respuestas no son visibles para otras participantes.">${esc(j[m]||'')}</textarea>${ro ? '<p class="muted">Solo consulta: el periodo para responder terminó.</p>' : `<button data-sj="${m}">Guardar</button>`}</div>`; };
   const special=prompts.find(x=>x.day===sel && x.moment==='special');
   const extra=special?`<div class="card special-journal"><div class="muted">Día ${sel}: actividad especial</div><h3>${esc(special.title)}</h3><div class="special-prompt">${fmt(special.prompt)}</div><textarea id="t-special" rows="8" ${ro?'disabled':''} placeholder="Escribe aquí.">${esc(j.special||'')}</textarea>${ro?'<p class="muted">Solo consulta: el periodo para responder terminó.</p>':'<button data-sj="special">Guardar actividad</button>'}</div>`:'';
-  return box('morning') + box('night') + extra;
+  return journalImage + box('morning') + box('night') + extra;
 }
 const ring = (on, t) => `<div class="rg ${on?'on':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25"/></svg><span>${t}${on?' ✓':''}</span></div>`;
 const opt = v => '<option value="">Elige</option>' + Array.from({length:10},(_,i) => `<option ${v===i+1?'selected':''}>${i+1}</option>`).join('');
