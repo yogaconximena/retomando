@@ -12986,32 +12986,6 @@ function movementEnsurePdf(){
  });
  return movementPdfPromise;
 }
-async function movementRenderPages(day,mode){
- const d=MOVEMENT_DAYS.find(x=>x.d===day);if(!d)return;
- const pages=d.type==='strength'?[d.pages[MOVEMENT_MODES.findIndex(x=>x[0]===mode)],d.pages[MOVEMENT_MODES.findIndex(x=>x[0]===mode)]+1]:d.pages;
- const host=$('movement-pages');if(!host)return;
- host.innerHTML='<p class="muted">Preparando ilustraciones…</p>';
- try{
-  const pdf=await movementEnsurePdf();if(movementOpen?.day!==day)return;
-  host.innerHTML=pages.map((p,i)=>'<canvas class="movement-page-canvas" id="movement-page-'+i+'" aria-label="Ilustraciones de la página '+p+'"></canvas>').join('');
-  for(let i=0;i<pages.length;i++){
-   const page=await pdf.getPage(pages[i]),canvas=$('movement-page-'+i),ctx=canvas.getContext('2d');
-   const base=page.getViewport({scale:1}),cols=window.matchMedia('(max-width:700px)').matches?1:Math.max(1,pages.length),scale=Math.min(1.7,Math.max(1.1,(host.clientWidth/cols-12)/base.width));
-   const viewport=page.getViewport({scale:scale*1.35});canvas.width=viewport.width;canvas.height=viewport.height;
-   await page.render({canvasContext:ctx,viewport}).promise;
-  }
-  if(d.type==='strength'){
-   const first=await pdf.getPage(pages[0]),second=await pdf.getPage(pages[1]);
-   const names=[];
-   for(const pg of [first,second]){
-    const tc=await pg.getTextContent();
-    tc.items.forEach(it=>{const m=String(it.str||'').trim().match(/^(?:([1-9]|10))\.\s*(.+?)(?:\s*·\s*OPCIONAL)?$/);if(m)names.push({n:+m[1],name:m[2].replace(/\s*·\s*OPCIONAL$/,'')})});
-   }
-   const list=$('movement-exercises');
-   if(list){const checked=movementRead(day,mode);list.innerHTML=Array.from({length:10},(_,i)=>{const x=names.find(n=>n.n===i+1),label=x?.name||('Ejercicio '+(i+1));return '<label class="movement-exercise-check"><input type="checkbox" data-mov-check="'+(i+1)+'" '+(checked.includes(i+1)?'checked':'')+'><span><b>'+String(i+1).padStart(2,'0')+'</b> · '+esc(label)+'</span></label>'}).join('');}list.querySelectorAll('[data-mov-check]').forEach(b=>b.onchange=()=>movementUpdateCheck(b));
-  }
- }catch(e){host.innerHTML='<p class="muted">No pudimos cargar las ilustraciones. Recarga la sección para intentarlo de nuevo.</p>';console.error(e)}
-}
 function movementDetailHtml(d){
  const mode=movementOpen?.mode||'pc',modeIndex=MOVEMENT_MODES.findIndex(x=>x[0]===mode),selected=d.type==='strength'?d.pages[modeIndex]:d.pages[0];
  const checked=movementRead(d.d,d.type==='strength'?mode:'activity'),total=d.type==='strength'?10:1,done=checked.length;
