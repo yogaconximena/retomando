@@ -6508,7 +6508,7 @@ function movementRecordForm(){
 function movementStrengthLibrary(){
  const weekDays=MOVEMENT_DAYS.filter(x=>x.type==='strength'&&Math.ceil(x.d/7)===movementWeek);
  const guidePages={start:2,pace:4,effort:5},guideNames={start:'Antes de empezar',pace:'Calentamiento ilustrado',effort:'Estiramientos y recuperación'};
- const guide=movementUIState.guideOpen?'<section class="movement-guide-panel"><div class="movement-guide-head"><b>'+guideNames[movementUIState.guideOpen]+'</b><button class="alt" data-mov-guide-close>Cerrar</button></div><div id="movement-guide-page" class="movement-guide-page">Cargando guía original…</div></section>':'';
+ const guide=movementUIState.guideOpen?'<section class="movement-guide-panel"><div class="movement-guide-head"><b>'+guideNames[movementUIState.guideOpen]+'</b><button class="alt" data-mov-guide-close>Cerrar</button></div><div id="movement-guide-page" class="movement-guide-page">Preparando guía dentro de RETOmando…</div></section>':'';
  return '<section class="card movement-library-panel"><div class="muted">BIBLIOTECA DE FUERZA</div><h2>Entrena a tu ritmo</h2><p class="muted">Cada semana se desbloquean tres sesiones. En cada una eliges una sola modalidad: peso corporal, mancuernas o ligas.</p><div class="movement-week-tabs">'+[1,2,3].map(w=>'<button data-mov-week="'+w+'" class="'+(w===movementWeek?'active':'')+'" '+(!(PREV||today>=(w-1)*7+1)?'disabled':'')+'>Semana '+w+(PREV||today>=(w-1)*7+1?'':' · Cerrada')+'</button>').join('')+'</div><div class="movement-routine-grid">'+weekDays.map((d,i)=>'<article class="movement-routine-card"><div class="muted">SESIÓN '+(i+1)+' · DÍA '+d.d+'</div><h3>'+esc(d.t.replace('Fuerza · ',''))+'</h3><p class="muted">Elige la versión que tengas disponible.</p><div class="movement-mode-picks">'+MOVEMENT_MODES.map(([k,label])=>'<button data-mov-open="'+d.d+'" data-mov-pick="'+k+'">'+label+'</button>').join('')+'</div></article>').join('')+'</div><div class="movement-guides-grid"><button data-mov-guide="start">Antes de empezar</button><button data-mov-guide="pace">Calentamiento</button><button data-mov-guide="effort">Estiramientos y recuperación</button></div>'+guide+(movementOpen&&weekDays.some(d=>d.d===movementOpen.day)?movementDetailHtml(MOVEMENT_DAYS.find(d=>d.d===movementOpen.day)):'')+'</section>';
 }
 function movementYogaLibrary(){const ys=items.filter(x=>['yoga','yoga_video','video_yoga'].includes(String(x.kind||'').toLowerCase())||(['video'].includes(String(x.kind||'').toLowerCase())&&String(x.category||'').toLowerCase()==='yoga')).sort((a,b)=>(a.sort||0)-(b.sort||0));return '<section class="card movement-library-panel"><div class="muted">BIBLIOTECA AUDIOVISUAL</div><h2>Yoga</h2><p class="muted">Prácticas para respirar, fortalecer y recuperar energía. Puedes repetirlas cuando quieras.</p>'+(ys.length?'<div class="yoga-video-grid">'+ys.map((x,i)=>'<article class="card yoga-video-card"><h3>'+esc(x.title||'Práctica de yoga '+(i+1))+'</h3>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+link(x)+'</article>').join('')+'</div>':'<div class="yoga-library-empty"><h3>Tu biblioteca de yoga</h3><p class="muted">Aquí aparecerán los videos guiados del reto. Aún no hay videos cargados.</p></div>')+'</section><section class="card movement-live"><div class="muted">PRÁCTICA EN COMUNIDAD</div><h3>Yoga en vivo · Lunes 7:00 p. m.</h3><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(PREV?3:Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7))))+'" target="_blank" rel="noopener">Ver sesión en vivo</a></section>';}
@@ -6522,44 +6522,57 @@ function movementEnsurePdf(){
  movementPdfPromise=new Promise((resolve,reject)=>{
   const ready=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfjsLib.getDocument('assets/guias/retomando-21-dias-rutinas-ilustradas.pdf').promise.then(resolve,reject)};
   if(window.pdfjsLib){ready();return}
-  const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';script.onload=ready;script.onerror=()=>reject(new Error('No se pudo cargar el motor de ilustraciones'));document.head.appendChild(script);
+  const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';script.onload=ready;script.onerror=()=>reject(new Error('No se pudo cargar el material ilustrado'));document.head.appendChild(script);
  });
  return movementPdfPromise;
 }
-function movementRenderGuide(key){
- const host=$('movement-guide-page'),pages={start:2,pace:4,effort:5},pageNo=pages[key];if(!host||!pageNo)return;
- movementEnsurePdf().then(async pdf=>{if(!document.body.contains(host))return;const page=await pdf.getPage(pageNo),viewport=page.getViewport({scale:1.2}),canvas=document.createElement('canvas');canvas.className='movement-page-canvas';canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);host.innerHTML='';host.appendChild(canvas);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;}).catch(()=>{if(document.body.contains(host)){movementPdfPromise=null;host.textContent='No fue posible cargar esta página de la guía. Inténtalo de nuevo.';}});
+async function movementPageLines(page,viewport){
+ const content=await page.getTextContent(),lines=[];
+ for(const item of content.items){if(!item.str||!item.str.trim())continue;const point=viewport.convertToViewportPoint(item.transform[4],item.transform[5]),y=point[1];let line=lines.find(x=>Math.abs(x.y-y)<2.5);if(!line){line={y,parts:[]};lines.push(line);}line.parts.push({x:point[0],text:item.str});}
+ return lines.map(x=>({y:x.y,text:x.parts.sort((a,b)=>a.x-b.x).map(p=>p.text).join(' ').replace(/\s+/g,' ').trim()})).sort((a,b)=>a.y-b.y);
 }
-function movementRenderPages(day,mode){
- const d=MOVEMENT_DAYS.find(x=>x.d===Number(day)),host=$('movement-pages'),exerciseHost=$('movement-exercises');
- if(!d||!host)return;
- host.innerHTML='<p class="muted">Cargando las ilustraciones originales…</p>';
- if(exerciseHost&&d.type==='strength'){
-  const checked=movementRead(d.d,mode||'pc');
-  exerciseHost.innerHTML='<div class="movement-checklist-title"><b>Mi seguimiento de la sesión</b><span class="muted">Marca cada ejercicio al terminar. Los ejercicios 9 y 10 son opcionales.</span></div><div class="movement-exercise-checklist">'+Array.from({length:10},(_,i)=>'<label class="movement-exercise-check"><input type="checkbox" data-mov-check="'+(i+1)+'" '+(checked.includes(i+1)?'checked':'')+'><span>Ejercicio '+(i+1)+(i>=8?' · opcional':'')+'</span></label>').join('')+'</div>';exerciseHost.querySelectorAll('[data-mov-check]').forEach(b=>b.onchange=()=>movementUpdateCheck(b));
- }
- movementEnsurePdf().then(async pdf=>{
-  if(!document.body.contains(host))return;
-  const ix=MOVEMENT_MODES.findIndex(x=>x[0]===(mode||'pc'));
-  const first=d.type==='strength'?d.pages[ix]:d.pages[0],pages=d.type==='strength'?[first,first+1]:[first];
-  host.innerHTML='';
-  for(const pageNo of pages){
-   const page=await pdf.getPage(pageNo),viewport=page.getViewport({scale:1.25}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-   canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);canvas.className='movement-page-canvas';canvas.setAttribute('aria-label','Ilustración original, página '+pageNo);
-   const frame=document.createElement('figure');frame.className='movement-pdf-page';frame.appendChild(canvas);
-   const cap=document.createElement('figcaption');cap.textContent='Guía original · página '+pageNo;frame.appendChild(cap);host.appendChild(frame);
-   await page.render({canvasContext:ctx,viewport}).promise;
+function movementCropImage(source,x,y,w,h){
+ const crop=document.createElement('canvas'),ctx=crop.getContext('2d'),sx=Math.max(0,Math.min(source.width-1,Math.round(x))),sy=Math.max(0,Math.min(source.height-1,Math.round(y))),sw=Math.max(1,Math.min(source.width-sx,Math.round(w))),sh=Math.max(1,Math.min(source.height-sy,Math.round(h)));
+ crop.width=sw;crop.height=sh;ctx.drawImage(source,sx,sy,sw,sh,0,0,sw,sh);return crop.toDataURL('image/webp',.78);
+}
+function movementParseExercise(lines,index,nextIndex){
+ const raw=lines.slice(index+1,nextIndex).map(x=>x.text).filter(Boolean),doseAt=raw.findIndex(x=>/^(P:|I:)/.test(x)),name=lines[index].text.replace(/^\d+\.\s*/,'').trim(),dose=doseAt>=0?raw[doseAt]:'',body=(doseAt>=0?raw.slice(doseAt+1):raw).join(' '),careAt=body.indexOf('Cuida:'),adaptAt=body.indexOf('Adapta:'),cut=[careAt,adaptAt].filter(x=>x>=0).sort((x,y)=>x-y)[0]??body.length;
+ return {name:name.replace(/\s*·\s*OPCIONAL/i,''),optional:/OPCIONAL/i.test(name),dose,description:body.slice(0,cut).trim(),care:careAt>=0?body.slice(careAt+6,adaptAt>=0?adaptAt:body.length).trim():'',adapt:adaptAt>=0?body.slice(adaptAt+7).trim():''};
+}
+async function movementRenderGuide(key){
+ const host=$('movement-guide-page');if(!host)return;const pageNo={start:2,pace:4,effort:5}[key];if(!pageNo)return;host.innerHTML='<p class="muted">Preparando la guía…</p>';
+ try{
+  const pdf=await movementEnsurePdf();if(!document.body.contains(host))return;const page=await pdf.getPage(pageNo),scale=1.35,viewport=page.getViewport({scale}),canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const lines=await movementPageLines(page,viewport);host.innerHTML='';
+  if(key==='start'){
+   const intro=lines.find(x=>x.text.startsWith('Elige una modalidad cada día'));if(intro){const p=document.createElement('p');p.className='movement-guide-intro';p.textContent=intro.text;host.appendChild(p);}
+   const heads=lines.map((x,i)=>({x,i,m:x.text.match(/^([1-5])\.\s*(.+)$/)})).filter(x=>x.m);
+   heads.forEach((h,i)=>{const end=heads[i+1]?.i??lines.length,body=lines.slice(h.i+1,end).map(x=>x.text).filter(Boolean).join(' '),card=document.createElement('article');card.className='movement-guide-info-card';card.innerHTML='<span class="movement-guide-number">'+h.m[1]+'</span><div><h4></h4><p></p></div>';card.querySelector('h4').textContent=h.m[2];card.querySelector('p').textContent=body;host.appendChild(card);});
+   const note=lines.find(x=>x.text.startsWith('Las ilustraciones son orientativas'));if(note){const p=document.createElement('p');p.className='movement-guide-note';p.textContent=note.text;host.appendChild(p);}return;
   }
- }).catch(err=>{if(document.body.contains(host))host.innerHTML='<div class="notice">No fue posible cargar la guía ilustrada. Verifica tu conexión e inténtalo de nuevo.</div>';});
+  const heads=lines.map((x,i)=>({x,i,m:x.text.match(/^(\d+)\.\s*(.+)$/)})).filter(x=>x.m),intro=lines.find(x=>x.text.startsWith(key==='pace'?'Cada rutina indica':'Camina suave'));
+  if(intro){const p=document.createElement('p');p.className='movement-guide-intro';p.textContent=intro.text;host.appendChild(p);}
+  heads.forEach((h,i)=>{const next=heads[i+1],end=next?.i??lines.length,ex=movementParseExercise(lines,h.i,end),y0=Math.max(0,h.x.y-28*viewport.scale),y1=Math.min(canvas.height,(next?.x.y??h.x.y+92*viewport.scale)-22*viewport.scale),img=movementCropImage(canvas,27*viewport.scale,y0,140*viewport.scale,Math.max(55*viewport.scale,y1-y0)),care=lines.slice(h.i+1,end).find(x=>x.text.startsWith('Cuida:')),card=document.createElement('article');card.className='movement-guide-exercise';card.innerHTML='<img alt=""><div><h4></h4><span class="movement-guide-dose"></span><p></p><small></small></div>';card.querySelector('img').src=img;card.querySelector('h4').textContent=ex.name;card.querySelector('.movement-guide-dose').textContent=ex.dose;card.querySelector('p').textContent=ex.description;card.querySelector('small').textContent=care?care.text.replace(/^Cuida:\s*/,''):'';host.appendChild(card);});
+ }catch(err){if(document.body.contains(host))host.innerHTML='<div class="notice">No fue posible cargar esta guía. Inténtalo de nuevo.</div>';console.error(err);}
+}
+async function movementRenderPages(day,mode){
+ const d=MOVEMENT_DAYS.find(x=>x.d===Number(day)),host=$('movement-pages'),exerciseHost=$('movement-exercises');if(!d||!exerciseHost)return;if(d.type!=='strength'){if(host)host.innerHTML='';return;}exerciseHost.innerHTML='<p class="muted">Preparando tus ejercicios…</p>';
+ try{
+  const ix=MOVEMENT_MODES.findIndex(x=>x[0]===(mode||'pc')),first=d.pages[ix],pdf=await movementEnsurePdf();if(!document.body.contains(exerciseHost))return;const all=[];
+  for(const pageNo of [first,first+1]){const page=await pdf.getPage(pageNo),scale=1.35,viewport=page.getViewport({scale}),canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const lines=await movementPageLines(page,viewport),heads=lines.map((x,i)=>({x,i,m:x.text.match(/^(\d+)\.\s*(.+)$/)})).filter(x=>x.m);
+   heads.forEach((h,i)=>{const next=heads[i+1],end=next?.i??lines.length,ex=movementParseExercise(lines,h.i,end),y0=Math.max(0,h.x.y-28*scale),y1=Math.min(canvas.height,(next?.x.y??h.x.y+100*scale)-22*scale);ex.number=Number(h.m[1]);ex.image=movementCropImage(canvas,27*scale,y0,165*scale,Math.max(58*scale,y1-y0));all.push(ex);});
+  }
+  all.sort((a,b)=>a.number-b.number);const checked=movementRead(d.d,mode||'pc');
+  exerciseHost.innerHTML='<div class="movement-checklist-title"><b>Mi seguimiento de la sesión</b><span class="muted">Marca cada ejercicio al terminar. Los ejercicios 9 y 10 son opcionales.</span></div><div class="movement-exercise-cards">'+all.map(ex=>'<article class="movement-exercise-card '+(ex.optional?'optional':'')+'"><img src="'+ex.image+'" alt="Ilustración de '+esc(ex.name)+'"><div class="movement-exercise-copy"><div class="movement-exercise-top"><h4>'+ex.number+'. '+esc(ex.name)+'</h4>'+(ex.optional?'<span class="movement-optional-tag">Opcional</span>':'')+'</div>'+(ex.dose?'<div class="movement-exercise-dose">'+esc(ex.dose)+'</div>':'')+'<p>'+esc(ex.description)+'</p>'+(ex.care?'<p class="movement-care"><b>Cuida:</b> '+esc(ex.care)+'</p>':'')+(ex.adapt?'<p class="movement-adapt"><b>Adapta:</b> '+esc(ex.adapt)+'</p>':'')+'</div><label class="movement-exercise-check"><input type="checkbox" data-mov-check="'+ex.number+'" '+(checked.includes(ex.number)?'checked':'')+'><span>Completado</span></label></article>').join('');
+  exerciseHost.querySelectorAll('[data-mov-check]').forEach(b=>b.onchange=()=>movementUpdateCheck(b));if(host)host.innerHTML='';
+ }catch(err){if(document.body.contains(exerciseHost))exerciseHost.innerHTML='<div class="notice">No fue posible cargar las rutinas. Inténtalo de nuevo.</div>';console.error(err);}
 }
 function movementDetailHtml(d){
- const mode=movementOpen?.mode||'pc',modeIndex=MOVEMENT_MODES.findIndex(x=>x[0]===mode),selected=d.type==='strength'?d.pages[modeIndex]:d.pages[0];
- const checked=movementRead(d.d,d.type==='strength'?mode:'activity'),total=d.type==='strength'?10:1,done=checked.length;
- return '<section class="card movement-detail" id="movement-detail"><div class="movement-detail-head"><div><div class="muted">DÍA '+String(d.d).padStart(2,'0')+' · '+(d.type==='strength'?'RUTINA ILUSTRADA':'MOVIMIENTO Y BIENESTAR')+'</div><h3>'+esc(d.t)+'</h3><p class="muted">'+(d.type==='strength'?'Elige una modalidad. Revisa las ilustraciones y marca cada ejercicio al terminar.':'Consulta la guía de este día y marca la actividad cuando la hayas realizado.')+'</p></div><button class="movement-close" data-mov-back>← Volver al calendario</button></div>'+
+ const mode=movementOpen?.mode||'pc',checked=movementRead(d.d,d.type==='strength'?mode:'activity'),total=d.type==='strength'?10:1,done=checked.length;
+ return '<section class="card movement-detail" id="movement-detail"><div class="movement-detail-head"><div><div class="muted">DÍA '+String(d.d).padStart(2,'0')+' · '+(d.type==='strength'?'RUTINA DE FUERZA':'MOVIMIENTO Y BIENESTAR')+'</div><h3>'+esc(d.t)+'</h3><p class="muted">'+(d.type==='strength'?'Rutina dentro de RETOmando. Elige una modalidad y sigue cada ejercicio con su ilustración, dosis y adaptación.':'Consulta la actividad de este día y marca cuando la hayas realizado.')+'</p></div><button class="movement-close" data-mov-back>← Volver a la biblioteca</button></div>'+
  (d.type==='strength'?'<div class="movement-modality">'+MOVEMENT_MODES.map(([key,label])=>'<button data-mov-mode="'+key+'" class="'+(mode===key?'active':'')+'">'+label+'</button>').join('')+'</div>':'')+
  '<div class="movement-progress"><i id="movement-progress-bar" style="width:'+(done/total*100)+'%"></i></div><p id="movement-progress-label" class="muted">'+done+' de '+total+(d.type==='strength'?' ejercicios completados':' actividad registrada')+'</p>'+
- (d.type==='strength'?'<div class="movement-exercises" id="movement-exercises"><p class="muted">Cargando ejercicios…</p></div>':'<label class="movement-exercise-check"><input type="checkbox" data-mov-check="1" '+(checked.includes(1)?'checked':'')+'><span>Marcar '+(d.type==='walk'?'caminata':d.type==='mobility'?'movilidad':'recuperación')+' como realizada</span></label>')+
- '<div class="movement-pages" id="movement-pages"><p class="muted">Cargando ilustraciones originales…</p></div><p class="movement-detail-note">Ilustraciones y descripciones tomadas de la guía original de RETOmando. Ajusta el esfuerzo a tu nivel; no es necesario completar todos los ejercicios opcionales.</p></section>';
+ (d.type==='strength'?'<div class="movement-exercises" id="movement-exercises"><p class="muted">Preparando ejercicios…</p></div>':'<label class="movement-exercise-check"><input type="checkbox" data-mov-check="1" '+(checked.includes(1)?'checked':'')+'><span>Marcar '+(d.type==='walk'?'caminata':d.type==='mobility'?'movilidad':'recuperación')+' como realizada</span></label>')+
+ '<div class="movement-pages" id="movement-pages" hidden></div><p class="movement-detail-note">Ajusta el esfuerzo a tu nivel. No es necesario completar todos los ejercicios opcionales; una sesión adaptada también cuenta.</p></section>';
 }
 function vMov(){
  const section=movementSection||'registro';
