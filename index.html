@@ -427,8 +427,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
     <label for="auth-email">Correo electrónico</label>
     <input id="auth-email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
     <label for="auth-password">Contraseña</label>
-    <input id="auth-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
-    </div>
+    <input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
     <button id="auth-submit" type="button">Crear cuenta</button>
     <button id="auth-toggle" class="alt" type="button" style="margin-left:6px">Ya tengo una cuenta</button>
     <button id="forgot-password" class="alt hidden" type="button" style="margin-top:12px">¿Olvidaste tu contraseña?</button>
@@ -501,7 +500,7 @@ const SUPABASE_KEY = 'sb_publishable_kCALz7rZQh4EXowHiNqZ1g_VQaz7TOz';
 const PID = 'nuevo-ritmo-21', START = '2027-01-04', TZ = 'America/Mexico_City';
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let authMode = 'signup';
+let authMode = 'login';
 function renderAuth(){
   const signup = authMode === 'signup';
   $('auth-title').textContent = signup ? 'Crea tu cuenta de RETOmando' : 'Entra a RETOmando';
