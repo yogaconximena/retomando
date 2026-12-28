@@ -259,7 +259,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .guide-card-image{object-fit:cover!important;object-position:center 45%!important;background:#f5f0e8}
 .affirmation-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:16px;align-items:start}
 .affirmation-column{display:grid;gap:14px}
-.affirmation-photo{background-image:url('assets/guias/pausa-y-descanso.webp')!important;background-position:center 52%!important;min-height:340px}
+.affirmation-photo{background-position:center 52%!important;min-height:340px}
 .affirmation-choices h2{margin-bottom:6px}
 .affirmation-list{display:grid;gap:7px;margin-top:14px}
 .affirmation-option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;font-size:13px;cursor:pointer}
@@ -6088,15 +6088,15 @@ let user, access=false, enrolled=false, isAdmin=false, items=[], prompts=[], jr=
 const IMAGE_FRAME_ITEMS=[
 {id:'welcome-cover',title:'Bienvenida · portada',src:'assets/guias/portada-inicio.webp'},
 {id:'home-cover',title:'Inicio · imagen principal',src:'assets/guias/portada-inicio.webp'},
-{id:'affirmation-1',title:'Afirmaciones · INICIA',src:'assets/guias/afirmaciones-semana-1.webp'},
-{id:'affirmation-2',title:'Afirmaciones · FORTALECE',src:'assets/guias/afirmaciones-semana-2.webp'},
-{id:'affirmation-3',title:'Afirmaciones · INTEGRA',src:'assets/guias/afirmaciones-semana-3.webp'},
-{id:'meditation-1-midweek',title:'Meditaciones · INICIA · entre semana',src:'assets/guias/meditacion-semana-1-entre-semana.webp'},
-{id:'meditation-1-weekend',title:'Meditaciones · INICIA · fin de semana',src:'assets/guias/meditacion-semana-1-fin-de-semana.webp'},
-{id:'meditation-2-midweek',title:'Meditaciones · FORTALECE · entre semana',src:'assets/guias/meditacion-semana-2-entre-semana.webp'},
-{id:'meditation-2-weekend',title:'Meditaciones · FORTALECE · fin de semana',src:'assets/guias/meditacion-semana-2-fin-de-semana.webp'},
-{id:'meditation-3-midweek',title:'Meditaciones · INTEGRA · entre semana',src:'assets/guias/meditacion-semana-3-entre-semana.webp'},
-{id:'meditation-3-weekend',title:'Meditaciones · INTEGRA · fin de semana',src:'assets/guias/meditacion-semana-3-fin-de-semana.webp'}
+{id:'affirmation-1',title:'Afirmaciones · INICIA',src:'assets/guias/afirmaciones-semana-1.webp?v=20261228'},
+{id:'affirmation-2',title:'Afirmaciones · FORTALECE',src:'assets/guias/afirmaciones-semana-2.webp?v=20261228'},
+{id:'affirmation-3',title:'Afirmaciones · INTEGRA',src:'assets/guias/afirmaciones-semana-3.webp?v=20261228'},
+{id:'meditation-1-midweek',title:'Meditaciones · INICIA · entre semana',src:'assets/guias/meditacion-semana-1-entre-semana.webp?v=20261228'},
+{id:'meditation-1-weekend',title:'Meditaciones · INICIA · fin de semana',src:'assets/guias/meditacion-semana-1-fin-de-semana.webp?v=20261228'},
+{id:'meditation-2-midweek',title:'Meditaciones · FORTALECE · entre semana',src:'assets/guias/meditacion-semana-2-entre-semana.webp?v=20261228'},
+{id:'meditation-2-weekend',title:'Meditaciones · FORTALECE · fin de semana',src:'assets/guias/meditacion-semana-2-fin-de-semana.webp?v=20261228'},
+{id:'meditation-3-midweek',title:'Meditaciones · INTEGRA · entre semana',src:'assets/guias/meditacion-semana-3-entre-semana.webp?v=20261228'},
+{id:'meditation-3-weekend',title:'Meditaciones · INTEGRA · fin de semana',src:'assets/guias/meditacion-semana-3-fin-de-semana.webp?v=20261228'}
 ];
 const IMAGE_FRAME_DEFAULT={x:50,y:50,zoom:1};
 let imageFrameDraft={},sharedImageFrames={};
@@ -6645,7 +6645,7 @@ function vAfirmaciones(){
  if(!AF[w].includes(selectedAffirmation))selectedAffirmation=AF[w][0];
  const affirmationAudios=['assets/afirmaciones-semana-1.mp3','assets/afirmaciones-semana-2.mp3','assets/afirmaciones-semana-3.mp3'];
  const audioHtml='<div class="card soft affirmation-audio"><div class="eyebrow">AUDIO DE LA ETAPA</div><h3>Afirmaciones · '+weekNames[w]+'</h3><p class="muted">Escucha esta práctica y vuelve a ella cuando quieras durante la semana.</p><audio controls preload="metadata" style="width:100%;margin-top:10px" src="'+affirmationAudios[w]+'"><source src="'+affirmationAudios[w]+'" type="audio/mpeg">Tu navegador no puede reproducir este audio. Intenta abrirlo en otro navegador.</audio></div>';
- const weekImages=['afirmaciones-semana-1.webp','afirmaciones-semana-2.webp','afirmaciones-semana-3.webp'];
+ const weekImages=['afirmaciones-semana-1.webp?v=20261228','afirmaciones-semana-2.webp?v=20261228','afirmaciones-semana-3.webp?v=20261228'];
  const stages='<div class="affirmation-stages">'+weekNames.map((n,i)=>'<button class="'+(w===i?'active':'')+'" data-affirm-week="'+i+'" '+(!PREV&&i>wk(Math.min(21,Math.max(1,today)))?'disabled':'')+'>'+n+'</button>').join('')+'</div>';
  return stages+'<div class="affirmation-layout"><section class="card affirmation-hero"><div class="affirmation-photo" data-frame-image="affirmation-'+(w+1)+'" style="background-image:linear-gradient(180deg,rgba(24,29,23,.22),rgba(24,29,23,.68)),url(assets/guias/'+weekImages[w]+')" role="img" aria-label="Paisaje de la semana para acompañar la afirmación"><div class="affirmation-overlay"><div class="muted">TU AFIRMACIÓN ELEGIDA</div><h2>'+weekNames[w]+'</h2><div class="quote">“'+esc(selectedAffirmation)+'”</div></div></div><p class="muted">'+descriptions[w]+'</p></section><div class="affirmation-column">'+audioHtml+'<section class="card affirmation-choices"><div class="eyebrow">ELIGE TU FRASE</div><h2 style="font-size:22px">¿Qué afirmación quieres llevar contigo?</h2><p class="muted">Selecciona la frase que más resuene contigo hoy.</p><div class="affirmation-list">'+AF[w].map(x=>'<label class="affirmation-option '+(selectedAffirmation===x?'selected':'')+'"><input type="radio" name="daily-affirmation" data-affirm-choice="'+esc(x)+'" '+(selectedAffirmation===x?'checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div></section></div></div>';
 }
