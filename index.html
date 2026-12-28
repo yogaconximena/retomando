@@ -6404,6 +6404,28 @@ async function saveNutritionIntake(ev){
  if(e)return say('Valoración guardada; error al crear la recomendación: '+e.message);
  nutritionIntake=intake;nutritionAssignment={...q,goal,energy_target_kcal:q.status==='assigned'?q.chosen:null};say(q.status==='assigned'?'Tu plan fue recomendado automáticamente.':'Tu valoración necesita revisión profesional antes de asignar un plan.');draw();
 }
+async function saveFirstNutritionIntake(){
+ const form=$('signup-nutrition');
+ if(form&&!form.querySelectorAll('input,select,textarea').length)return;
+ const required=['su-goal','su-age','su-sex','su-weight','su-height','su-activity','su-pattern','su-preg','su-lact','su-condition','su-ed'];
+ for(const id of required){const el=$(id);if(!el||!el.value){el?.focus();el?.reportValidity?.();return say('Completa los campos obligatorios para continuar.');}}
+ const val=id=>$(id)?.value?.trim()||'',goal=val('su-goal');
+ const intake={goal,age:+val('su-age'),equation_sex:val('su-sex'),weight:+val('su-weight'),height:+val('su-height'),activity:+val('su-activity'),pattern:val('su-pattern'),allergies:val('su-allergies'),avoid:val('su-avoid'),pregnancy:val('su-preg'),lactation:val('su-lact'),condition:val('su-condition'),medications:val('su-meds'),ed_history:val('su-ed')};
+ const button=$('save-first-nutrition');if(button){button.disabled=true;button.textContent='Guardando…';}
+ try{
+  const {error}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)return say('No se pudo guardar tu valoración: '+error.message);
+  const q=calcNutrition(intake);
+  const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(e)return say('Valoración guardada; no se pudo crear la recomendación: '+e.message);
+  nutritionIntake=intake;nutritionAssignment={...q,goal,energy_target_kcal:q.status==='assigned'?q.chosen:null};
+  $('nutrition-onboarding')?.classList.add('hidden');
+  $('main')?.classList.toggle('hidden',!(access||enrolled||isAdmin));
+  say(q.status==='assigned'?'Tu valoración se guardó y tu plan fue recomendado automáticamente.':'Tu valoración se guardó. Ximena revisará tus respuestas antes de asignar un plan.');
+  draw();
+ }catch(e){say('No se pudo guardar tu valoración: '+(e.message||e));}
+ finally{if(button){button.disabled=false;button.textContent='Guardar valoración y continuar';}}
+}
 async function saveNutritionAssignment(id,goal){
  const kcal=Number(document.querySelector('[data-plan-user="'+id+'"]')?.value);if(!kcal)return say('Selecciona un plan.');
  if(!confirm('¿Confirmas cambiar el plan de esta persona a '+goal.toUpperCase()+' · '+kcal+' kcal? El cambio se guardará en su cuenta.'))return; const {error}=await sb.from('nutrition_assignments').upsert({user_id:id,program_id:PID,goal,plan_code:goal+'-'+kcal,energy_target_kcal:kcal,status:'assigned',assigned_by:user.id,assigned_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
