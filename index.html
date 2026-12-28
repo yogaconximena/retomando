@@ -6498,27 +6498,15 @@ async function loadNutritionData(){
 
 
 const MOVEMENT_DAYS=[
- {d:1,t:'Fuerza · tren superior',type:'strength',pages:[6,24,42]},
- {d:2,t:'Caminata',type:'walk',pages:[60]},
- {d:3,t:'Fuerza · tren inferior',type:'strength',pages:[8,26,44]},
- {d:4,t:'Movilidad',type:'mobility',pages:[61]},
- {d:5,t:'Fuerza · cuerpo completo',type:'strength',pages:[10,28,46]},
- {d:6,t:'Caminata',type:'walk',pages:[62]},
- {d:7,t:'Recuperación',type:'rest',pages:[63]},
- {d:8,t:'Fuerza · cuerpo completo',type:'strength',pages:[12,30,48]},
- {d:9,t:'Caminata',type:'walk',pages:[64]},
- {d:10,t:'Fuerza · core',type:'strength',pages:[14,32,50]},
- {d:11,t:'Movilidad',type:'mobility',pages:[65]},
- {d:12,t:'Fuerza · tren inferior',type:'strength',pages:[16,34,52]},
- {d:13,t:'Caminata',type:'walk',pages:[66]},
- {d:14,t:'Recuperación',type:'rest',pages:[67]},
- {d:15,t:'Fuerza · tren inferior',type:'strength',pages:[18,36,54]},
- {d:16,t:'Caminata',type:'walk',pages:[68]},
- {d:17,t:'Fuerza · tren superior',type:'strength',pages:[20,38,56]},
- {d:18,t:'Movilidad',type:'mobility',pages:[69]},
- {d:19,t:'Fuerza · cuerpo completo + core',type:'strength',pages:[22,40,58]},
- {d:20,t:'Caminata',type:'walk',pages:[70]},
- {d:21,t:'Recuperación y cierre',type:'rest',pages:[71]}
+ {d:1,t:'Fuerza · tren superior',type:'strength'},
+ {d:3,t:'Fuerza · tren inferior',type:'strength'},
+ {d:5,t:'Fuerza · cuerpo completo',type:'strength'},
+ {d:8,t:'Fuerza · cuerpo completo',type:'strength'},
+ {d:10,t:'Fuerza · core',type:'strength'},
+ {d:12,t:'Fuerza · tren inferior',type:'strength'},
+ {d:15,t:'Fuerza · tren inferior',type:'strength'},
+ {d:17,t:'Fuerza · tren superior',type:'strength'},
+ {d:19,t:'Fuerza · cuerpo completo + core',type:'strength'}
 ];
 const MOVEMENT_MODES=[['pc','Peso corporal'],['db','Mancuernas'],['band','Ligas']];
 let movementSection='registro',movementWeek=1,movementLogs=[],movementSelectedDate=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
