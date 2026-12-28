@@ -13431,6 +13431,7 @@ async function run(){
   const ok = access || enrolled;
   $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
   await loadNutritionData();
+  $('save-first-nutrition').onclick=saveFirstNutritionIntake;
   const needsNutritionOnboarding=!isAdmin&&!nutritionIntake;
   $('nutrition-onboarding').classList.toggle('hidden',!needsNutritionOnboarding);
   $('main').classList.toggle('hidden',!ok||needsNutritionOnboarding);
