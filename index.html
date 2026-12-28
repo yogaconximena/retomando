@@ -428,6 +428,32 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
     <input id="auth-email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
     <label for="auth-password">Contraseña</label>
     <input id="auth-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+    </div>
+    <button id="auth-submit" type="button">Crear cuenta</button>
+    <button id="auth-toggle" class="alt" type="button" style="margin-left:6px">Ya tengo una cuenta</button>
+    <button id="forgot-password" class="alt hidden" type="button" style="margin-top:12px">¿Olvidaste tu contraseña?</button>
+    <p class="muted">Si ya te inscribiste al reto, después de registrarte Ximena activará tu acceso.</p>
+  </section>
+
+  <section id="password-reset" class="card hidden">
+    <h2 style="margin-top:0">Restablecer contraseña</h2>
+    <p>Escribe una contraseña nueva para tu cuenta de RETOmando.</p>
+    <label for="new-password">Nueva contraseña</label>
+    <input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+    <button id="save-password" type="button">Guardar nueva contraseña</button>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="row"><span id="hello" class="muted"></span><button id="out" class="alt">Salir</button></div>
+    <div id="gate" class="card hidden" style="margin-top:16px">
+      <h2 style="margin-top:0">Aún no tienes acceso al reto</h2>
+      <p>Cuando hayas pagado, Ximena activa tu acceso. Escríbele por WhatsApp y vuelve a entrar.</p>
+      <a class="btn" href="https://wa.me/523335778317" target="_blank" rel="noopener">Escribir a Ximena</a>
+    </div>
+    <section id="nutrition-onboarding" class="card hidden" style="margin-top:16px">
+      <div class="eyebrow">TU PUNTO DE PARTIDA</div>
+      <h2 style="margin-top:6px">Antes de comenzar, cuéntanos un poco sobre ti</h2>
+      <p class="muted">Completa esta valoración dentro de tu sesión. Con esta información podremos recomendarte una planeación adecuada a tus objetivos y necesidades.</p>
     <div id="signup-nutrition" class="signup-nutrition">
       <div class="signup-divider"></div>
       <div class="eyebrow">TU PUNTO DE PARTIDA</div>
@@ -453,28 +479,10 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
         <label>¿Tomas medicamentos que debamos considerar?<textarea id="su-meds" rows="2" placeholder="Escribe el nombre o déjalo vacío si no aplica"></textarea></label>
         <label>¿Has tenido dificultades importantes con tu relación con la comida o un TCA?<select id="su-ed" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí / prefiero hablarlo en privado</option></select></label>
       </div>
-    </div>
-    <button id="auth-submit" type="button">Crear cuenta</button>
-    <button id="auth-toggle" class="alt" type="button" style="margin-left:6px">Ya tengo una cuenta</button>
-    <button id="forgot-password" class="alt hidden" type="button" style="margin-top:12px">¿Olvidaste tu contraseña?</button>
-    <p class="muted">Si ya te inscribiste al reto, después de registrarte Ximena activará tu acceso.</p>
-  </section>
 
-  <section id="password-reset" class="card hidden">
-    <h2 style="margin-top:0">Restablecer contraseña</h2>
-    <p>Escribe una contraseña nueva para tu cuenta de RETOmando.</p>
-    <label for="new-password">Nueva contraseña</label>
-    <input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
-    <button id="save-password" type="button">Guardar nueva contraseña</button>
-  </section>
-
-  <section id="app" class="hidden">
-    <div class="row"><span id="hello" class="muted"></span><button id="out" class="alt">Salir</button></div>
-    <div id="gate" class="card hidden" style="margin-top:16px">
-      <h2 style="margin-top:0">Aún no tienes acceso al reto</h2>
-      <p>Cuando hayas pagado, Ximena activa tu acceso. Escríbele por WhatsApp y vuelve a entrar.</p>
-      <a class="btn" href="https://wa.me/523335778317" target="_blank" rel="noopener">Escribir a Ximena</a>
-    </div>
+      <button id="save-first-nutrition" type="button">Guardar valoración y continuar</button>
+      <p class="muted">Tus respuestas se guardan de forma privada en tu cuenta.</p>
+    </section>
     <div id="main" class="hidden">
       <div class="tabs" id="tabs"></div>
       <div id="days" class="days"></div>
@@ -501,8 +509,6 @@ function renderAuth(){
   $('auth-name').classList.toggle('hidden', !signup);
   $('auth-name-label').classList.toggle('hidden', !signup);
   $('auth-name').required = signup;
-  $('signup-nutrition').classList.toggle('hidden', !signup);
-  $('signup-nutrition').querySelectorAll('input,select,textarea').forEach(el=>{el.disabled=!signup;el.required=signup&&['su-goal','su-age','su-sex','su-weight','su-height','su-activity','su-pattern','su-preg','su-lact','su-condition','su-ed'].includes(el.id);});
   $('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
   $('auth-submit').textContent = signup ? 'Crear cuenta' : 'Entrar';
   $('auth-toggle').textContent = signup ? 'Ya tengo una cuenta' : 'Crear una cuenta nueva';
@@ -517,15 +523,10 @@ async function submitAuth(){
   $('auth-submit').disabled = true;
   try {
     if(authMode==='signup'){
-      const signupNutrition=$('signup-nutrition'),invalidSignup=signupNutrition.querySelector(':invalid');
-      if(invalidSignup){invalidSignup.reportValidity();return;}
-      const val=id=>$('su-'+id).value;
-      const intake={goal:val('goal'),age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
-      if(!intake.goal||!intake.age||!intake.equation_sex||!intake.weight||!intake.height||!intake.activity||!intake.pattern||!intake.pregnancy||!intake.lactation||!intake.condition||!intake.ed_history)return say('Completa tu valoración inicial para crear la cuenta.');
-      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,nutrition_intake:intake},emailRedirectTo:window.location.origin+window.location.pathname}});
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:window.location.origin+window.location.pathname}});
       if(error) return say('No se pudo crear la cuenta: '+error.message);
-      if(data.session){ say('Cuenta creada. Ya puedes continuar.'); await start(); }
-      else say('Te enviamos un correo para confirmar tu cuenta. Confírmalo y después inicia sesión aquí.');
+      if(data.session){ say('Cuenta creada. Ahora completa tu valoración inicial para continuar.'); await start(); }
+      else say('Te enviamos un correo para confirmar tu cuenta. Después inicia sesión y completa tu valoración dentro de RETOmando.');
     } else {
       const {error}=await sb.auth.signInWithPassword({email,password});
       if(error) return say('No se pudo iniciar sesión: '+error.message);
@@ -6381,6 +6382,19 @@ function vAlimentacion(){
  const jumpItems=[menuCard?['plan-semanal','Planeación']:null,recipeBookCard?['recetario','Recetario']:null,guidanceCard?['recomendaciones','Recomendaciones']:null,subCard?['intercambios','Intercambios']:null,shoppingCard?['lista-super','Lista del súper']:null].filter(Boolean);
  const jumpNav=jumpItems.length?'<nav class="nutrition-jump-nav" aria-label="Ir directamente a una sección">'+jumpItems.map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join('')+'</nav>':'';
  return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+statusCard+jumpNav+menuCard+recipeBookCard+guidanceCard+subCard+shoppingCard+admin;
+}
+async function saveFirstNutritionIntake(){
+ const form=$('signup-nutrition'),invalid=form.querySelector(':invalid');if(invalid){invalid.reportValidity();return;}
+ const val=id=>$('su-'+id).value,goal=val('goal');
+ const intake={goal,age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
+ if(!intake.goal||!intake.age||!intake.equation_sex||!intake.weight||!intake.height||!intake.activity||!intake.pattern||!intake.pregnancy||!intake.lactation||!intake.condition||!intake.ed_history)return say('Completa los campos obligatorios de tu valoración.');
+ $('save-first-nutrition').disabled=true;
+ try{
+  const {error}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)return say('No se pudo guardar tu valoración: '+error.message);
+  const q=calcNutrition(intake);
+  const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.chosen&&q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(e)return say('Tu valoración se guardó, pero no se pudo generar la recomendación: '+e.message);
+  nutritionIntake=intake;nutritionAssignment={...q,goal,energy_target_kcal:q.status==='assigned'?q.chosen:null};$('nutrition-onboarding').classList.add('hidden');$('main').classList.toggle('hidden',!(access||enrolled));say(q.status==='assigned'?'¡Listo! Tu plan fue recomendado automáticamente.':'Tu valoración quedó guardada y necesita revisión profesional antes de asignar un plan.');draw();
+ }finally{$('save-first-nutrition').disabled=false;}
 }
 async function saveNutritionIntake(ev){
  ev.preventDefault();const val=id=>document.getElementById('ni-'+id)?.value||'',goal=val('goal');
@@ -13321,6 +13335,7 @@ function draw(){
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
   if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
   const nf=$('nutrition-intake-form'); if(nf) nf.onsubmit=saveNutritionIntake;
+  if($('save-first-nutrition'))$('save-first-nutrition').onclick=saveFirstNutritionIntake;
   document.querySelectorAll('[data-assign-user]').forEach(b=>b.onclick=()=>saveNutritionAssignment(b.dataset.assignUser,b.dataset.goal));
   const updateNutritionExchange=()=>{
    const meal=$('nutrition-eq-meal')?.value||'desayuno',goal=nutritionAssignment?.goal||'ae';
@@ -13415,7 +13430,11 @@ async function run(){
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
   $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
-  if (ok) { await loadNutritionData(); if(isAdmin){await loadAdminData();if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw(); }
+  await loadNutritionData();
+  const needsNutritionOnboarding=!isAdmin&&!nutritionIntake;
+  $('nutrition-onboarding').classList.toggle('hidden',!needsNutritionOnboarding);
+  $('main').classList.toggle('hidden',!ok||needsNutritionOnboarding);
+  if (ok) { if(isAdmin){await loadAdminData();if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw(); }
 }
 start();
 </script>
