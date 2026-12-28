@@ -411,7 +411,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .movement-free-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .movement-free-grid button{display:grid;text-align:left;gap:7px;padding:16px}.movement-free-grid small{opacity:.75}
 @media(max-width:650px){.movement-log-form{grid-template-columns:1fr}.movement-routine-grid{grid-template-columns:1fr}.movement-guides-grid{grid-template-columns:1fr}.movement-free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.movement-month-grid{gap:4px}.movement-month-grid button{padding:6px 4px}.movement-month-grid b{font-size:11px}}
-</style>
+.movement-routine-intro{padding:16px;border-radius:14px;background:#edf0e5;margin:12px 0;color:var(--ink)}.movement-routine-intro p{margin:7px 0}.movement-routine-intro div{display:grid;gap:5px;font-size:13px}.movement-exercise-cards{display:grid;gap:12px}.movement-exercise-card{display:grid;grid-template-columns:minmax(115px,30%) 1fr;gap:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:10px;align-items:center}.movement-exercise-card>img{width:100%;aspect-ratio:1.45;object-fit:contain;background:#f7f2ec;border-radius:10px}.movement-exercise-content p{margin:6px 0;font-size:13px;line-height:1.45}.movement-exercise-title{display:flex;gap:9px;align-items:flex-start}.movement-exercise-title input{margin-top:4px;accent-color:var(--brown)}.movement-exercise-title span{display:grid;gap:3px}.movement-exercise-title small{font-size:10px;color:var(--olive)}.movement-dose{color:var(--brown);font-weight:600}.movement-cue b{color:#65764d}.movement-adapt b{color:var(--brown)}.movement-cooldown{background:#f2e8df}.movement-guide-image img{width:100%;height:auto;border-radius:14px}@media(max-width:600px){.movement-exercise-card{grid-template-columns:1fr}.movement-exercise-card>img{max-height:170px}}</style>
 </head>
 <body>
 <main>
@@ -6484,27 +6484,43 @@ async function movementRenderPages(day,mode){
  const d=MOVEMENT_DAYS.find(x=>x.d===day);if(!d)return;
  const pages=d.type==='strength'?[d.pages[MOVEMENT_MODES.findIndex(x=>x[0]===mode)],d.pages[MOVEMENT_MODES.findIndex(x=>x[0]===mode)]+1]:d.pages;
  const host=$('movement-pages');if(!host)return;
- host.innerHTML='<p class="muted">Preparando ilustraciones…</p>';
+ host.innerHTML='<p class="muted">Preparando las fichas de la rutina…</p>';
  try{
-  const pdf=await movementEnsurePdf();if(movementOpen?.day!==day)return;
-  host.innerHTML=pages.map((p,i)=>'<canvas class="movement-page-canvas" id="movement-page-'+i+'" aria-label="Ilustraciones de la página '+p+'"></canvas>').join('');
-  for(let i=0;i<pages.length;i++){
-   const page=await pdf.getPage(pages[i]),canvas=$('movement-page-'+i),ctx=canvas.getContext('2d');
-   const base=page.getViewport({scale:1}),cols=window.matchMedia('(max-width:700px)').matches?1:Math.max(1,pages.length),scale=Math.min(1.7,Math.max(1.1,(host.clientWidth/cols-12)/base.width));
-   const viewport=page.getViewport({scale:scale*1.35});canvas.width=viewport.width;canvas.height=viewport.height;
-   await page.render({canvasContext:ctx,viewport}).promise;
+  const pdf=await movementEnsurePdf();if(movementOpen?.day!==day||movementOpen?.mode!==mode&&d.type==='strength')return;
+  if(d.type!=='strength'){
+   const page=await pdf.getPage(pages[0]),scale=Math.min(1.5,Math.max(1,(host.clientWidth-16)/page.getViewport({scale:1}).width)),vp=page.getViewport({scale});
+   const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+   host.innerHTML='<div class="movement-guide-image"><img alt="Guía de actividad del día '+day+'" src="'+c.toDataURL('image/webp',.86)+'"></div>';return;
   }
-  if(d.type==='strength'){
-   const first=await pdf.getPage(pages[0]),second=await pdf.getPage(pages[1]);
-   const names=[];
-   for(const pg of [first,second]){
-    const tc=await pg.getTextContent();
-    tc.items.forEach(it=>{const m=String(it.str||'').trim().match(/^(?:([1-9]|10))\.\s*(.+?)(?:\s*·\s*OPCIONAL)?$/);if(m)names.push({n:+m[1],name:m[2].replace(/\s*·\s*OPCIONAL$/,'')})});
-   }
-   const list=$('movement-exercises');
-   if(list){const checked=movementRead(day,mode);list.innerHTML=Array.from({length:10},(_,i)=>{const x=names.find(n=>n.n===i+1),label=x?.name||('Ejercicio '+(i+1));return '<label class="movement-exercise-check"><input type="checkbox" data-mov-check="'+(i+1)+'" '+(checked.includes(i+1)?'checked':'')+'><span><b>'+String(i+1).padStart(2,'0')+'</b> · '+esc(label)+'</span></label>'}).join('');}list.querySelectorAll('[data-mov-check]').forEach(b=>b.onchange=()=>movementUpdateCheck(b));
+  const exercises=[];
+  for(let pi=0;pi<pages.length;pi++){
+   const page=await pdf.getPage(pages[pi]),tc=await page.getTextContent(),groups=[];
+   tc.items.forEach(it=>{const str=String(it.str||'').trim();if(!str)return;const y=Math.round(it.transform?.[5]||0);let line=groups.find(x=>Math.abs(x.y-y)<=2);if(!line){line={y,x:it.transform?.[4]||0,parts:[]};groups.push(line);}line.parts.push({x:it.transform?.[4]||0,str});});
+   const lines=groups.sort((x,y)=>y.y-x.y).map(g=>g.parts.sort((x,y)=>x.x-y.x).map(x=>x.str).join(' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+   const found=[];let current=null;
+   lines.forEach(line=>{const m=line.match(/^\s*(10|[1-9])\.\s*(.+)$/);if(m){if(current)found.push(current);current={number:Number(m[1]),title:m[2],lines:[]};}else if(current)current.lines.push(line);});
+   if(current)found.push(current);
+   const canvas=document.createElement('canvas'),base=page.getViewport({scale:1}),scale=Math.min(1.7,Math.max(1.1,(host.clientWidth/2-12)/base.width)),vp=page.getViewport({scale:scale*1.35});
+   canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+   found.forEach((x,idx)=>{
+    const all=x.lines.join(' '),rep=(all.match(/P:\s*[^|]+\|\s*I:\s*[^.]+(?:\.)?/i)||[])[0]||'';
+    const desc=(all.split(/Cuida:/i)[0].replace(rep,'').trim());
+    const care=(all.match(/Cuida:\s*(.*?)(?=Adapta:|$)/i)||[])[1]||'';
+    const adapt=(all.match(/Adapta:\s*(.*)$/i)||[])[1]||'';
+    const crop=document.createElement('canvas'),cw=canvas.width*.28,ch=canvas.height*.122,cy=canvas.height*(.307+idx*.126);
+    crop.width=Math.max(1,Math.round(cw));crop.height=Math.max(1,Math.round(ch));
+    crop.getContext('2d').drawImage(canvas,canvas.width*.052,cy,cw,ch,0,0,crop.width,crop.height);
+    exercises.push({number:x.number,title:x.title.replace(/\s*·\s*OPCIONAL$/i,''),rep,desc,care,adapt,image:crop.toDataURL('image/webp',.82),optional:/OPCIONAL/i.test(x.title)});
+   });
   }
- }catch(e){host.innerHTML='<p class="muted">No pudimos cargar las ilustraciones. Recarga la sección para intentarlo de nuevo.</p>';console.error(e)}
+  exercises.sort((a,b)=>a.number-b.number);
+  if(movementOpen?.day!==day||movementOpen?.mode!==mode)return;
+  const checked=movementRead(day,mode);
+  host.innerHTML='<div class="movement-routine-intro"><b>Antes de comenzar</b><p>Calienta de 4 a 5 minutos. Realiza los movimientos con control, respira de forma continua y descansa entre 30 y 60 segundos o lo que necesites.</p><div><span>Principiante: 1 serie de ejercicios 1–8.</span><span>Intermedio: 1–2 series de ejercicios 1–8.</span><span>Los ejercicios 9 y 10 son complementarios.</span></div></div><div class="movement-exercise-cards">'+exercises.map(x=>'<article class="movement-exercise-card"><img src="'+x.image+'" alt="Ilustración de '+esc(x.title)+'" loading="lazy"><div class="movement-exercise-content"><label class="movement-exercise-title"><input type="checkbox" data-mov-check="'+x.number+'" '+(checked.includes(x.number)?'checked':'')+'><span><b>'+x.number+'. '+esc(x.title)+'</b>'+(x.optional?'<small>Complementario</small>':'')+'</span></label>'+(x.rep?'<p class="movement-dose">'+esc(x.rep)+'</p>':'')+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+(x.care?'<p class="movement-cue"><b>Cuida:</b> '+esc(x.care)+'</p>':'')+(x.adapt?'<p class="movement-adapt"><b>Adapta:</b> '+esc(x.adapt)+'</p>':'')+'</div></article>').join('')+'</div><div class="movement-routine-intro movement-cooldown"><b>Vuelta a la calma · 3–5 minutos</b><p>Termina con respiración tranquila y estiramientos suaves, sin rebotes ni dolor. Mantén cada posición dentro de un rango cómodo.</p></div>';
+  const list=$('movement-exercises');if(list){list.innerHTML='';}
+  host.querySelectorAll('[data-mov-check]').forEach(box=>box.onchange=()=>movementUpdateCheck(box));
+  const total=exercises.length,label=$('movement-progress-label'),bar=$('movement-progress-bar');if(label)label.textContent=checked.length+' de '+total+' ejercicios completados';if(bar)bar.style.width=(checked.length/total*100)+'%';
+ }catch(e){host.innerHTML='<p class="muted">No pudimos preparar las fichas de ejercicios. Recarga la sección para intentarlo de nuevo.</p>';console.error(e)}
 }
 function movementDetailHtml(d){
  const mode=movementOpen?.mode||'pc',modeIndex=MOVEMENT_MODES.findIndex(x=>x[0]===mode),selected=d.type==='strength'?d.pages[modeIndex]:d.pages[0];
