@@ -501,7 +501,8 @@ const PID = 'nuevo-ritmo-21', START = '2027-01-04', TZ = 'America/Mexico_City';
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let authMode = 'login';
-let movementOpen=null, movementGuideOpen='', movementPdfPromise=null;
+let movementOpen=null, movementPdfPromise=null;
+const movementUIState = globalThis.__retomandoMovementUI || (globalThis.__retomandoMovementUI = {guideOpen:''});
 function renderAuth(){
   const signup = authMode === 'signup';
   $('auth-title').textContent = signup ? 'Crea tu cuenta de RETOmando' : 'Entra a RETOmando';
@@ -6507,7 +6508,7 @@ function movementRecordForm(){
 function movementStrengthLibrary(){
  const weekDays=MOVEMENT_DAYS.filter(x=>x.type==='strength'&&Math.ceil(x.d/7)===movementWeek);
  const guidePages={start:2,pace:4,effort:5},guideNames={start:'Antes de empezar',pace:'Calentamiento ilustrado',effort:'Estiramientos y recuperación'};
- const guide=movementGuideOpen?'<section class="movement-guide-panel"><div class="movement-guide-head"><b>'+guideNames[movementGuideOpen]+'</b><button class="alt" data-mov-guide-close>Cerrar</button></div><div id="movement-guide-page" class="movement-guide-page">Cargando guía original…</div></section>':'';
+ const guide=movementUIState.guideOpen?'<section class="movement-guide-panel"><div class="movement-guide-head"><b>'+guideNames[movementUIState.guideOpen]+'</b><button class="alt" data-mov-guide-close>Cerrar</button></div><div id="movement-guide-page" class="movement-guide-page">Cargando guía original…</div></section>':'';
  return '<section class="card movement-library-panel"><div class="muted">BIBLIOTECA DE FUERZA</div><h2>Entrena a tu ritmo</h2><p class="muted">Cada semana se desbloquean tres sesiones. En cada una eliges una sola modalidad: peso corporal, mancuernas o ligas.</p><div class="movement-week-tabs">'+[1,2,3].map(w=>'<button data-mov-week="'+w+'" class="'+(w===movementWeek?'active':'')+'" '+(!(PREV||today>=(w-1)*7+1)?'disabled':'')+'>Semana '+w+(PREV||today>=(w-1)*7+1?'':' · Cerrada')+'</button>').join('')+'</div><div class="movement-routine-grid">'+weekDays.map((d,i)=>'<article class="movement-routine-card"><div class="muted">SESIÓN '+(i+1)+' · DÍA '+d.d+'</div><h3>'+esc(d.t.replace('Fuerza · ',''))+'</h3><p class="muted">Elige la versión que tengas disponible.</p><div class="movement-mode-picks">'+MOVEMENT_MODES.map(([k,label])=>'<button data-mov-open="'+d.d+'" data-mov-pick="'+k+'">'+label+'</button>').join('')+'</div></article>').join('')+'</div><div class="movement-guides-grid"><button data-mov-guide="start">Antes de empezar</button><button data-mov-guide="pace">Calentamiento</button><button data-mov-guide="effort">Estiramientos y recuperación</button></div>'+guide+(movementOpen&&weekDays.some(d=>d.d===movementOpen.day)?movementDetailHtml(MOVEMENT_DAYS.find(d=>d.d===movementOpen.day)):'')+'</section>';
 }
 function movementYogaLibrary(){const ys=items.filter(x=>['yoga','yoga_video','video_yoga'].includes(String(x.kind||'').toLowerCase())||(['video'].includes(String(x.kind||'').toLowerCase())&&String(x.category||'').toLowerCase()==='yoga')).sort((a,b)=>(a.sort||0)-(b.sort||0));return '<section class="card movement-library-panel"><div class="muted">BIBLIOTECA AUDIOVISUAL</div><h2>Yoga</h2><p class="muted">Prácticas para respirar, fortalecer y recuperar energía. Puedes repetirlas cuando quieras.</p>'+(ys.length?'<div class="yoga-video-grid">'+ys.map((x,i)=>'<article class="card yoga-video-card"><h3>'+esc(x.title||'Práctica de yoga '+(i+1))+'</h3>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+link(x)+'</article>').join('')+'</div>':'<div class="yoga-library-empty"><h3>Tu biblioteca de yoga</h3><p class="muted">Aquí aparecerán los videos guiados del reto. Aún no hay videos cargados.</p></div>')+'</section><section class="card movement-live"><div class="muted">PRÁCTICA EN COMUNIDAD</div><h3>Yoga en vivo · Lunes 7:00 p. m.</h3><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(PREV?3:Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7))))+'" target="_blank" rel="noopener">Ver sesión en vivo</a></section>';}
@@ -6886,7 +6887,7 @@ function draw(){
     e.preventDefault();e.stopPropagation();
     const next=button.getAttribute('data-mov-section');
     if(!['registro','fuerza','yoga','libre'].includes(next))return;
-    movementSection=next;movementOpen=null;movementGuideOpen='';
+    movementSection=next;movementOpen=null;movementUIState.guideOpen='';
     draw();
   };
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
@@ -6917,7 +6918,7 @@ function draw(){
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
 
 
-  document.querySelectorAll('[data-mov-section]').forEach(b=>b.onclick=()=>{movementSection=b.dataset.movSection;movementOpen=null;draw();});
+  // La navegación de secciones se maneja de forma delegada en #v.
   document.querySelectorAll('[data-mov-week]').forEach(b=>b.onclick=()=>{movementWeek=Number(b.dataset.movWeek);movementOpen=null;draw();});
   document.querySelectorAll('[data-mov-pick]').forEach(b=>b.onclick=()=>{const d=Number(b.dataset.movOpen),mode=b.dataset.movPick;movementOpen={day:d,mode};draw();movementRenderPages(d,mode);});
   document.querySelectorAll('[data-mov-date]').forEach(b=>b.onclick=()=>{movementSelectedDate=b.dataset.movDate;movementSection='registro';draw();});
@@ -6926,9 +6927,9 @@ function draw(){
   if($('movement-log-form'))$('movement-log-form').onsubmit=async e=>{e.preventDefault();const type=$('movement-type').value,name=type==='otro'?$('movement-other').value.trim():({fuerza:'Fuerza',yoga:'Yoga',movilidad:'Movilidad',caminata:'Caminata'}[type]);if(type==='otro'&&!name)return say('Escribe el nombre de la actividad.');const payload={user_id:user.id,program_id:PID,activity_date:movementDateValue(),challenge_day:movementChallengeDay(movementDateValue()),activity_type:type,activity_name:name||null,duration_minutes:$('movement-duration').value?Number($('movement-duration').value):null,notes:$('movement-notes').value.trim()||null,updated_at:new Date().toISOString()};const {data,error}=await sb.from('movement_activity_logs').insert(payload).select().single();if(error)return say('No se pudo guardar la actividad: '+error.message);movementLogs=[data,...movementLogs];say('Actividad guardada ✓');draw();};
   document.querySelectorAll('[data-mov-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Eliminar este registro de movimiento?'))return;const {error}=await sb.from('movement_activity_logs').delete().eq('id',b.dataset.movDelete).eq('user_id',user.id);if(error)return say('No se pudo eliminar: '+error.message);movementLogs=movementLogs.filter(x=>x.id!==b.dataset.movDelete);draw();});
   document.querySelectorAll('[data-mov-free]').forEach(b=>b.onclick=()=>{movementSection='registro';movementSelectedDate=new Date().toLocaleDateString('en-CA',{timeZone:TZ});draw();if($('movement-type'))$('movement-type').value='otro';$('movement-other-wrap')?.classList.remove('hidden');if($('movement-other'))$('movement-other').value=b.dataset.movFree==='Otra actividad'?'':b.dataset.movFree;$('movement-duration')?.focus();});
-  document.querySelectorAll('[data-mov-guide]').forEach(b=>b.onclick=()=>{movementGuideOpen=movementGuideOpen===b.dataset.movGuide?'':b.dataset.movGuide;draw();});
-  document.querySelectorAll('[data-mov-guide-close]').forEach(b=>b.onclick=()=>{movementGuideOpen='';draw();});
-  if(movementGuideOpen)movementRenderGuide(movementGuideOpen);
+  document.querySelectorAll('[data-mov-guide]').forEach(b=>b.onclick=()=>{movementUIState.guideOpen=movementUIState.guideOpen===b.dataset.movGuide?'':b.dataset.movGuide;draw();});
+  document.querySelectorAll('[data-mov-guide-close]').forEach(b=>b.onclick=()=>{movementUIState.guideOpen='';draw();});
+  if(movementUIState.guideOpen)movementRenderGuide(movementUIState.guideOpen);
   document.querySelectorAll('[data-mov-open]').forEach(b=>b.onclick=()=>{const d=MOVEMENT_DAYS.find(x=>x.d===Number(b.dataset.movOpen));movementOpen={day:d.d,mode:b.dataset.movPick||'pc'};draw();movementRenderPages(d.d,b.dataset.movPick||'pc');});
   document.querySelectorAll('[data-mov-back]').forEach(b=>b.onclick=()=>{movementOpen=null;draw();});
   document.querySelectorAll('[data-mov-mode]').forEach(b=>b.onclick=()=>{const d=movementOpen?.day;if(!d)return;movementOpen={day:d,mode:b.dataset.movMode};draw();movementRenderPages(d,b.dataset.movMode);});
