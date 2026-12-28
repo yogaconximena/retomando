@@ -379,7 +379,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 
 /* Movimiento interactivo RETOmando */
 .movement-day{position:relative}.movement-day .movement-open{margin-top:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--olive);font-weight:700;cursor:pointer}.movement-day .movement-open:hover{background:#f4f5ec}.movement-detail{margin:18px 0;padding:clamp(14px,3vw,24px)}.movement-detail-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}.movement-detail h3{margin:4px 0}.movement-modality{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.movement-modality button{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#fff;color:var(--ink);cursor:pointer}.movement-modality button.active{background:var(--olive);color:#fff;border-color:var(--olive)}.movement-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.movement-page-canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fbfaf5}.movement-exercises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.movement-exercise-check{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px}.movement-exercise-check input{width:19px;height:19px;accent-color:var(--olive);flex:none}.movement-exercise-check:has(input:checked){background:#f0f3e8;border-color:#b7c29a}.movement-progress{height:8px;border-radius:99px;background:#e9eadf;overflow:hidden;margin:10px 0}.movement-progress i{display:block;height:100%;width:0;background:var(--olive);transition:width .2s}.movement-detail-note{font-size:12px;color:var(--muted);margin-top:12px}.movement-close{border:0;background:transparent;color:var(--olive);font-weight:700;cursor:pointer;padding:8px 0}@media(max-width:700px){.movement-pages,.movement-exercises{grid-template-columns:1fr}.movement-detail-head{display:block}}
-<style id="movement-redesign">
+
 .movement-subnav,.movement-week-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .movement-subnav button,.movement-week-tabs button,.movement-mode-picks button,.movement-guides-grid button,.movement-free-grid button{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .movement-subnav button.active,.movement-week-tabs button.active,.movement-mode-picks button:focus{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -411,7 +411,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 .movement-free-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .movement-free-grid button{display:grid;text-align:left;gap:7px;padding:16px}.movement-free-grid small{opacity:.75}
 @media(max-width:650px){.movement-log-form{grid-template-columns:1fr}.movement-routine-grid{grid-template-columns:1fr}.movement-guides-grid{grid-template-columns:1fr}.movement-free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.movement-month-grid{gap:4px}.movement-month-grid button{padding:6px 4px}.movement-month-grid b{font-size:11px}}
-</style></style>
+</style>
 </head>
 <body>
 <main>
@@ -6458,7 +6458,7 @@ const MOVEMENT_DAYS=[
  {d:21,t:'Recuperación y cierre',type:'rest',pages:[71]}
 ];
 const MOVEMENT_MODES=[['pc','Peso corporal'],['db','Mancuernas'],['band','Ligas']];
-let movementSection='registro',movementWeek=1,movementLogs=[],movementSelectedDate=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+let movementSection='registro',movementWeek=1,movementLogs=[],movementGuideOpen='',movementSelectedDate=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
 function movementChallengeDay(date){const a=new Date(START+'T12:00:00'),b=new Date(date+'T12:00:00');const n=Math.floor((b-a)/86400000)+1;return n>=1&&n<=21?n:null;}
 async function loadMovementLogs(){if(!user)return;const {data,error}=await sb.from('movement_activity_logs').select('*').eq('program_id',PID).eq('user_id',user.id).order('activity_date',{ascending:false});if(error){console.warn('Movimiento: no se pudieron cargar registros',error.message);movementLogs=[];}else movementLogs=data||[];}
 function movementSectionTabs(){return '<nav class="movement-subnav" aria-label="Secciones de movimiento">'+[['registro','Mi registro','calendar-check'],['fuerza','Fuerza','dumbbell'],['yoga','Yoga','flower-2'],['libre','Movimiento libre','footprints']].map(([k,t])=>'<button data-mov-section="'+k+'" class="'+(movementSection===k?'active':'')+'">'+t+'</button>').join('')+'</nav>';}
@@ -13353,6 +13353,17 @@ function draw(){
   });
   document.querySelectorAll('[data-assess-mode]').forEach(b => b.onclick = () => { assessMode=b.dataset.assessMode; draw(); });
 
+
+  document.querySelectorAll('[data-mov-section]').forEach(b=>b.onclick=()=>{movementSection=b.dataset.movSection;movementOpen=null;draw();});
+  document.querySelectorAll('[data-mov-week]').forEach(b=>b.onclick=()=>{movementWeek=Number(b.dataset.movWeek);movementOpen=null;draw();});
+  document.querySelectorAll('[data-mov-pick]').forEach(b=>b.onclick=()=>{const d=Number(b.dataset.movOpen),mode=b.dataset.movPick;movementOpen={day:d,mode};draw();movementRenderPages(d,mode);});
+  document.querySelectorAll('[data-mov-date]').forEach(b=>b.onclick=()=>{movementSelectedDate=b.dataset.movDate;movementSection='registro';draw();});
+  if($('movement-date'))$('movement-date').onchange=()=>{movementSelectedDate=$('movement-date').value;draw();};
+  if($('movement-type'))$('movement-type').onchange=()=>{$('movement-other-wrap')?.classList.toggle('hidden',$('movement-type').value!=='otro');};
+  if($('movement-log-form'))$('movement-log-form').onsubmit=async e=>{e.preventDefault();const type=$('movement-type').value,name=type==='otro'?$('movement-other').value.trim():({fuerza:'Fuerza',yoga:'Yoga',movilidad:'Movilidad',caminata:'Caminata'}[type]);if(type==='otro'&&!name)return say('Escribe el nombre de la actividad.');const payload={user_id:user.id,program_id:PID,activity_date:movementDateValue(),challenge_day:movementChallengeDay(movementDateValue()),activity_type:type,activity_name:name||null,duration_minutes:$('movement-duration').value?Number($('movement-duration').value):null,notes:$('movement-notes').value.trim()||null,updated_at:new Date().toISOString()};const {data,error}=await sb.from('movement_activity_logs').insert(payload).select().single();if(error)return say('No se pudo guardar la actividad: '+error.message);movementLogs=[data,...movementLogs];say('Actividad guardada ✓');draw();};
+  document.querySelectorAll('[data-mov-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Eliminar este registro de movimiento?'))return;const {error}=await sb.from('movement_activity_logs').delete().eq('id',b.dataset.movDelete).eq('user_id',user.id);if(error)return say('No se pudo eliminar: '+error.message);movementLogs=movementLogs.filter(x=>x.id!==b.dataset.movDelete);draw();});
+  document.querySelectorAll('[data-mov-free]').forEach(b=>b.onclick=()=>{movementSection='registro';movementSelectedDate=new Date().toLocaleDateString('en-CA',{timeZone:TZ});draw();if($('movement-type'))$('movement-type').value='otro';$('movement-other-wrap')?.classList.remove('hidden');if($('movement-other'))$('movement-other').value=b.dataset.movFree==='Otra actividad'?'':b.dataset.movFree;$('movement-duration')?.focus();});
+  document.querySelectorAll('[data-mov-guide]').forEach(b=>b.onclick=()=>{const content={start:'Antes de empezar: elige una modalidad y un espacio seguro. Usa una silla firme, pared o colchoneta cuando corresponda. Revisa tu equipo y evita improvisar anclajes.',pace:'Tu guía: tu ritmo. No necesitas completar todas las repeticiones ni entrenar con dolor. Puedes hacer menos ejercicios, descansar más o elegir una variante más sencilla. Una sesión adaptada también cuenta.',effort:'Niveles y progresión: principiante, esfuerzo aproximado 4–6/10; intermedio, 6–7/10 dejando repeticiones en reserva. Progresa una variable a la vez y prioriza la técnica y la recuperación.'};say(content[b.dataset.movGuide]);});
   document.querySelectorAll('[data-mov-open]').forEach(b=>b.onclick=()=>{const d=MOVEMENT_DAYS.find(x=>x.d===Number(b.dataset.movOpen));movementOpen={day:d.d,mode:'pc'};draw();movementRenderPages(d.d,'pc');});
   document.querySelectorAll('[data-mov-back]').forEach(b=>b.onclick=()=>{movementOpen=null;draw();});
   document.querySelectorAll('[data-mov-mode]').forEach(b=>b.onclick=()=>{const d=movementOpen?.day;if(!d)return;movementOpen={day:d,mode:b.dataset.movMode};draw();movementRenderPages(d,b.dataset.movMode);});
@@ -13406,6 +13417,7 @@ async function run(){
   items = ci.data || []; prompts = pr.data || []; jr = {}; hb = {}; assessments = {}; (wa.data||[]).forEach(r => assessments[r.moment]=r);
   (jo.data||[]).forEach(r => (jr[r.day] = jr[r.day] || {})[r.moment] = r.answer);
   (hl.data||[]).forEach(r => hb[r.day] = r);
+  await loadMovementLogs();
   PREV = isAdmin && new URLSearchParams(location.search).get('preview')==='1';
   today = PREV ? (new URLSearchParams(location.search).has('day') ? Number(new URLSearchParams(location.search).get('day')) : 1) : dayNum(); sel = PREV ? (today>=22?21:Math.max(1,today)) : (today < 1 ? 1 : Math.min(today, 21));
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
