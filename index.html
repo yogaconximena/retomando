@@ -6854,6 +6854,16 @@ function draw(){
   $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab || (tab==='assess' && b.dataset.t==='hoy')));
   drawDays();
   $('v').innerHTML = (isAdmin ? '<div class="admin-preview-bar"><span><b>Vista administradora</b> · '+(PREV?'Contenido completo desbloqueado':'Vista de participante')+'</span>'+(PREV?'<nav><a href="?preview=1&day=0">Día 0 · Bienvenida</a><a href="?preview=1&day=1">Día 1</a><a href="?preview=1&day=21">Día 21</a><a href="?preview=1&day=22">Día 22 · Cierre</a><a href="./">Salir</a></nav>':'<a href="?preview=1">Ver todo el reto</a>')+'</div>' : '')
+
+  $('v').onclick = e => {
+    const button=e.target.closest('[data-mov-section]');
+    if(!button)return;
+    e.preventDefault();e.stopPropagation();
+    const next=button.getAttribute('data-mov-section');
+    if(!['registro','fuerza','yoga','libre'].includes(next))return;
+    movementSection=next;movementOpen=null;movementGuideOpen='';
+    draw();
+  };
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
     + {hoy:vHoyRedesigned, assess:vAssess, min:vMin, alimentacion:vAlimentacion, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg, admin:vAdmin}[tab]();
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
