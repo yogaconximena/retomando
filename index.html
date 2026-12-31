@@ -6623,11 +6623,24 @@ function yogaClassCard(x){
  const ready=!!x.videoId&&(!x.pendingConfirmation||isAdmin);
  return '<article class="card yoga-video-card"><span class="muted">Clase '+x.number+(Number.isFinite(x.minutes)?' · '+x.minutes+' min':'')+'</span><h3>'+esc(x.title)+'</h3>'+(x.pendingConfirmation&&isAdmin?'<p class="muted yoga-verify">Enlace por confirmar: coincide con Slow flow (semana 1). Visible solo para administración hasta confirmar.</p>':'')+(ready?yogaPlayer(x.videoId,x.title):'<div class="yoga-library-empty yoga-pending"><b>Próximamente</b><p class="muted">El video estará disponible cuando se publique la práctica.</p></div>')+'</article>';
 }
+function yogaWeekUnlocked(week,day=dayNum(),admin=isAdmin){
+ return admin||Number.isFinite(day)&&day>=1+(week-1)*7;
+}
+function yogaExtraUnlocked(x){
+ if(isAdmin)return true;
+ const week=Number(x.week)||Math.ceil(Number(x.day)/7)||1;
+ const release=x.release_at?Date.parse(x.release_at):null;
+ return yogaWeekUnlocked(Math.max(1,Math.min(3,week)))&&(release===null||Number.isFinite(release)&&Date.now()>=release);
+}
 function movementYogaLibrary(){
  const weekNames=['INICIA','FORTALECE','INTEGRA'];
  const knownIds=new Set(RETOMANDO_YOGA_CLASSES.map(x=>x.videoId).filter(Boolean));
- const ys=items.filter(x=>['yoga','yoga_video','video_yoga'].includes(String(x.kind||'').toLowerCase())||String(x.kind||'').toLowerCase()==='video'&&String(x.category||'').toLowerCase()==='yoga').filter(x=>https(x.url)&&!knownIds.has(yogaVideoId(x.url))).sort((a,b)=>(a.sort||0)-(b.sort||0));
- const weeks=weekNames.map((name,i)=>'<section class="yoga-week"><h3>Semana '+(i+1)+' · '+name+'</h3><div class="yoga-video-grid">'+RETOMANDO_YOGA_CLASSES.filter(x=>x.week===i+1).map(yogaClassCard).join('')+'</div></section>').join('');
+ const ys=items.filter(x=>['yoga','yoga_video','video_yoga'].includes(String(x.kind||'').toLowerCase())||String(x.kind||'').toLowerCase()==='video'&&String(x.category||'').toLowerCase()==='yoga').filter(x=>https(x.url)&&!knownIds.has(yogaVideoId(x.url))&&yogaExtraUnlocked(x)).sort((a,b)=>(a.sort||0)-(b.sort||0));
+ const weeks=weekNames.map((name,i)=>{
+  const week=i+1,unlocked=yogaWeekUnlocked(week);
+  const date=new Date(Date.parse(START)+(week-1)*7*864e5).toLocaleDateString('es-MX',{day:'numeric',month:'long',timeZone:'UTC'});
+  return '<section class="yoga-week"><h3>Semana '+week+' · '+name+'</h3>'+(unlocked?'<div class="yoga-video-grid">'+RETOMANDO_YOGA_CLASSES.filter(x=>x.week===week).map(yogaClassCard).join('')+'</div>':'<div class="yoga-library-empty yoga-pending"><b>Semana bloqueada</b><p class="muted">Disponible a partir del '+esc(date)+'.</p></div>')+'</section>';
+ }).join('');
  const extra=ys.length?'<section class="yoga-week"><h3>Otras prácticas</h3><div class="yoga-video-grid">'+ys.map(x=>'<article class="card yoga-video-card"><h3>'+esc(x.title||'Práctica de yoga')+'</h3>'+(x.description?'<p class="muted">'+esc(x.description)+'</p>':'')+(yogaVideoId(x.url)?yogaPlayer(yogaVideoId(x.url),x.title||'Práctica de yoga'):link(x))+'</article>').join('')+'</div></section>':'';
  return '<section class="card movement-library-panel"><div class="muted">BIBLIOTECA AUDIOVISUAL</div><h2>Yoga</h2><p class="muted">Prácticas para respirar, fortalecer y recuperar energía. Puedes repetirlas cuando quieras.</p>'+weeks+extra+'</section><section class="card movement-live"><div class="muted">PRÁCTICA EN COMUNIDAD</div><h3>Yoga en vivo · Lunes 7:00 p. m.</h3><p>Consulta el enlace de la sesión de esta semana.</p><a class="btn" href="'+liveLink(PREV?3:Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7))))+'" target="_blank" rel="noopener">Ver sesión en vivo</a></section>';
 }
