@@ -593,7 +593,7 @@ let recoveryBusy=false;
 let recoveryEmail='';
 let recoveryEpoch=0;
 if(recoveryMode)storeRecoveryMark({userId:recoveryUserId});
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $ = id => document.getElementById(id);
 let authMode = 'login';
 let movementOpen=null;
@@ -7554,7 +7554,15 @@ async function start(){ if(recoveryMode){showRecovery();return;} try { await run
 async function run(){
   if(recoveryMode)return showRecovery();
   const epoch=recoveryEpoch;
-  const {data:{user:u}} = await sb.auth.getUser();
+  const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+  if(recoveryMode||epoch!==recoveryEpoch)return;
+  if(sessionError)throw sessionError;
+  let u=null;
+  if(sessionData?.session){
+    const {data,error}=await sb.auth.getUser();
+    if(error)throw error;
+    u=data?.user||null;
+  }
   if(recoveryMode||epoch!==recoveryEpoch)return;
   user = u;
   if (!user) { access=false;enrolled=false;PREV=false;nutritionIntake=null;nutritionAssignment=null;assessments={};tab='hoy';isAdmin=false;document.getElementById('nutrition-audit')?.remove();$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy'; $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
