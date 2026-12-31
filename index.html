@@ -6412,6 +6412,107 @@ function calcNutrition(x){
  if(x.goal!=='cc'&&Math.abs(chosen-tdee)/tdee>.07)return {status:'needs_new_plan',reason:'Los niveles disponibles no se aproximan suficientemente al mantenimiento.',bmr,tdee,target,deficit,chosen};
  return {status:'assigned',reason:'Plan recomendado automáticamente con base en la valoración inicial.',bmr,tdee,target,deficit,chosen};
 }
+const BE_WEEK_GUIDANCE = {
+  "2": {
+    "mealTimes": {
+      "breakfast": [
+        "Empieza el día con un desayuno completo que incluya la fuente de proteína indicada en tu menú, como huevo, pollo o pechuga de pavo rostizada. La proteína contribuye a mantener la saciedad y a cubrir las necesidades del organismo.",
+        "Si tu menú incluye un licuado verde o de betabel, prepáralo con agua, aproximadamente 80 % de verduras y 20 % de fruta entera (por ejemplo, manzana, mandarina, piña o fresas), según las porciones del plan. Evita colarlo para conservar la fibra; si el contenido de fibra cruda te provoca molestias, consulta cómo adaptar la preparación.",
+        "En esta etapa se contempla reincorporar kéfir natural sin azúcar. Si está indicado en tu menú y lo toleras, úsalo como parte de tu desayuno o colación; es leche fermentada y no es adecuado si tienes alergia a sus proteínas.",
+        "Continúa con agua o infusiones sin cafeína si te resultan cómodas; no hace falta que sustituyan el desayuno."
+      ],
+      "lunch": [
+        "Procura que aproximadamente la mitad de tu plato sea de verduras, según tu tolerancia. Varía colores y preparaciones: caldo, ensalada, verduras asadas, salteadas o al vapor. Si las verduras crudas te generan distensión o gases, prueba prepararlas cocidas.",
+        "Elige las proteínas del menú, principalmente pollo, huevo y pescado, como pescado blanco, atún o salmón. El salmón y las sardinas aportan omega-3, un tipo de grasa insaturada.",
+        "A los cereales y tubérculos de INICIA (maíz, quinoa, avena, camote y elote) se añaden arroz, pan pita y papa en las opciones de esta etapa. Respeta las cantidades y combinaciones de tu menú; no retires fruta ni leguminosas.",
+        "Prepara las leguminosas, como frijoles, garbanzos y lentejas, bien cocidas; si producen distensión, observa cómo toleras las cantidades del menú y consulta antes de hacer cambios.",
+        "Prioriza preparaciones al horno, al vapor, a la plancha y guisadas con el aceite indicado; las comidas muy grasosas o fritas pueden aumentar la sensación de pesadez o el reflujo en algunas personas."
+      ],
+      "snack": [
+        "Las colaciones ayudan a completar tu alimentación y a mantener energía a lo largo del día. Organízalas según tu horario y apetito.",
+        "Si el kéfir natural sin azúcar aparece en tu menú, puedes incluirlo como parte de una colación, junto con los alimentos que indique el plan. Observa tu tolerancia sin asumir que un alimento es beneficioso para todas las personas.",
+        "Come despacio y observa cómo te sientes con alimentos crudos, semillas y frutos secos. Si aumentan tus molestias, consulta una alternativa equivalente en vez de eliminar grupos de alimentos por tu cuenta."
+      ],
+      "dinner": [
+        "Conserva la fuente de proteína prevista en tu menú, por ejemplo, pollo, atún, salmón, edamame o lentejas, junto con verduras y los demás grupos de alimentos indicados.",
+        "Si corresponde a tu menú, puedes incluir arroz, pan pita o papa en la cena; no es necesario retirar los carbohidratos por la noche.",
+        "Si por la noche notas pesadez, prueba sopas, verduras cocidas o guisados sencillos que toleres. No necesitas reducir la cantidad de alimentos ni saltarte la cena por este motivo.",
+        "Procura cenar antes de las 9:30 p. m., idealmente con tiempo para hacer la digestión antes de acostarte. Si tienes reflujo al acostarte, dejar unas tres horas entre la cena y el descanso puede ayudarte. Adapta el horario a tu rutina sin saltarte la cena ni quedarte con hambre."
+      ]
+    },
+    "general": [
+      "FORTALECE: esta semana ampliamos la variedad para observar cómo te sientan los alimentos que reincorporamos. El objetivo no es prolongar restricciones, sino conocer tu tolerancia y sostener una alimentación suficiente.",
+      "Reincorporaciones de esta etapa: arroz, pan pita, papa y kéfir natural sin azúcar, según el menú y tu tolerancia. El kéfir es el lácteo fermentado previsto en esta etapa; otros lácteos se contemplan en INTEGRA.",
+      "Observa si los alimentos recién incorporados te sientan bien. No necesitas introducirlos todos en el mismo día ni forzarte a comer un alimento que te provoca molestias. Si necesitas un intercambio, consulta con tu nutrióloga para mantener un aporte suficiente.",
+      "Mantén la fruta entera, verduras, leguminosas y fuentes de proteína ya contempladas en tu alimentación. Sigue prefiriendo agua natural, alimentos con poco azúcar añadido, preparaciones caseras y bebidas sin alcohol.",
+      "El menú de esta etapa mantiene como fuentes principales de proteína el pollo, pescado, huevo y leguminosas; la reincorporación de carne roja se contempla en INTEGRA. Si tienes una necesidad individual de adaptación, consúltala.",
+      "Procura realizar las tres comidas principales: desayuno, comida y cena. Incluye especialmente las verduras y la fuente de proteína de cada una, junto con los demás alimentos previstos en tu plan. Evita saltarte comidas o pasar largos periodos sin comer si eso te provoca hambre intensa o falta de energía; organiza también tus colaciones según tu apetito y horario.",
+      "Come con calma, mastica bien y haz pausas para identificar cuándo te sientes cómodamente satisfecho o satisfecha. No es necesario seguir un orden rígido de alimentos ni reducir tus porciones para evitar la distensión.",
+      "Prioriza grasas insaturadas, como aceite de oliva, aguacate, pistaches, nueces, chía y linaza, en las cantidades del menú. Prefiere cocciones sencillas y evita o modera frituras y salsas muy cremosas si te generan pesadez.",
+      "Prioriza el agua natural durante el día y ajusta la hidratación a tu actividad, clima y necesidades. Las bebidas con electrolitos no son imprescindibles a diario; si necesitas reponerlos por sudoración prolongada, puedes preparar agua con limón: una taza grande de agua (300 ml), jugo de 1 a 2 limones y una pizca de sal. Mezcla y sirve fresca. Si el limón te causa reflujo o debes restringir sodio o líquidos, consulta antes. No es un suero de rehidratación oral para enfermedades.",
+      "Incorpora movimiento que disfrutes, como una caminata suave después de comer si te sienta bien, yoga o las rutinas de tu nivel. Mantenerte activo puede favorecer el bienestar general.",
+      "Procura dormir lo suficiente y mantener horarios de descanso regulares. Reserva un momento del día para relajarte, meditar, respirar o leer sin prisas.",
+      "Usa el seguimiento de RETOmando para observar tus sensaciones digestivas, energía, descanso y hábitos. Registra lo que notes sin juzgar los alimentos ni tus respuestas.",
+      "Si persisten o empeoran el dolor abdominal, la distensión, el estreñimiento o la diarrea, consulta con un profesional de salud. Si aparecen sangre en las heces, dolor intenso o vómitos persistentes, busca atención médica. No hagas eliminaciones adicionales por tu cuenta.",
+      "Recuerda: buscamos una alimentación suficiente, variada, sostenible y que disfrutes. Si necesitas una adaptación del menú, consúltala con tu nutrióloga."
+    ]
+  },
+  "3": {
+    "mealTimes": {
+      "breakfast": [
+        "Empieza el día con un desayuno completo que incluya la fuente de proteína indicada en tu menú, como huevo, pollo o pechuga de pavo rostizada. La proteína contribuye a mantener la saciedad y a cubrir las necesidades del organismo.",
+        "Si tu menú incluye un licuado verde o de betabel, prepáralo con agua, aproximadamente 80 % de verduras y 20 % de fruta entera (por ejemplo, manzana, mandarina, piña o fresas), según las porciones del plan. Evita colarlo para conservar la fibra; si el contenido de fibra cruda te provoca molestias, consulta cómo adaptar la preparación.",
+        "Esta semana se incorporan algunas opciones de lácteos bajos en grasa, como queso panela, además del kéfir natural sin azúcar de la etapa anterior, cuando aparezcan en tu menú y los toleres. No los incorpores si tienes alergia a la proteína de leche.",
+        "Desayuna sin prisas y elige bebidas que no empeoren tus síntomas ni afecten tu descanso."
+      ],
+      "lunch": [
+        "Procura que aproximadamente la mitad de tu plato sea de verduras, según tu tolerancia. Varía colores y preparaciones: caldo, ensalada, verduras asadas, salteadas o al vapor. Si las verduras crudas te generan distensión o gases, prueba prepararlas cocidas.",
+        "Continúa alternando pollo, huevo, pescado y leguminosas. En esta etapa el menú contempla una ocasión de carne roja magra durante la semana; puedes elegir cortes con poca grasa visible y prepararlos a la plancha, al horno o guisados.",
+        "Mantén las opciones de cereales y tubérculos incorporadas en las semanas anteriores, incluyendo arroz, pan pita, papa, quinoa, maíz, avena y camote según las cantidades de tu menú.",
+        "Prepara las leguminosas, como frijoles, garbanzos y lentejas, bien cocidas; si producen distensión, observa cómo toleras las cantidades del menú y consulta antes de hacer cambios.",
+        "Prioriza preparaciones al horno, al vapor, a la plancha y guisadas con el aceite indicado; las comidas muy grasosas o fritas pueden aumentar la sensación de pesadez o el reflujo en algunas personas."
+      ],
+      "snack": [
+        "Las colaciones ayudan a completar tu alimentación y a mantener energía a lo largo del día. Organízalas según tu horario y apetito.",
+        "Según el menú, puedes combinar fruta entera con fuentes de proteína y grasas como kéfir natural, queso panela bajo en grasa, nueces o semillas. Elige las alternativas que toleras.",
+        "Come despacio y observa cómo te sientes con alimentos crudos, semillas y frutos secos. Si aumentan tus molestias, consulta una alternativa equivalente en vez de eliminar grupos de alimentos por tu cuenta."
+      ],
+      "dinner": [
+        "Conserva la fuente de proteína prevista en tu menú, por ejemplo, pollo, atún, salmón, edamame o lentejas, junto con verduras y los demás grupos de alimentos indicados.",
+        "Si el menú contempla queso panela bajo en grasa u otra opción de esta etapa, puedes incluirla como parte de una cena completa, con verduras y los demás alimentos indicados, sin reemplazar la comida por un solo lácteo.",
+        "Si por la noche notas pesadez, prueba sopas, verduras cocidas o guisados sencillos que toleres. No necesitas reducir la cantidad de alimentos ni saltarte la cena por este motivo.",
+        "Procura cenar antes de las 9:30 p. m., idealmente con tiempo para hacer la digestión antes de acostarte. Si tienes reflujo al acostarte, dejar unas tres horas entre la cena y el descanso puede ayudarte. Adapta el horario a tu rutina sin saltarte la cena ni quedarte con hambre."
+      ]
+    },
+    "general": [
+      "INTEGRA: esta semana consolidamos los hábitos y ampliamos la diversidad de alimentos. Utiliza lo que has observado sobre tu digestión, energía y descanso para construir una alimentación sostenible.",
+      "Reincorporaciones de esta etapa: lácteos bajos en grasa, como queso panela, junto con las opciones de la semana 2, y una ocasión de carne roja magra durante la semana, conforme al menú y tu tolerancia.",
+      "Si toleraste los alimentos de FORTALECE, puedes conservarlos como parte de una alimentación variada. No es necesario volver a la selección más acotada de INICIA ni mantener exclusiones que no tienen una indicación individual.",
+      "Si detectas que algún alimento se relaciona de forma repetida con molestias, regístralo y consúltalo con tu nutrióloga. No elimines grupos completos sin valorar alternativas que cubran tus necesidades.",
+      "Conserva las preparaciones que disfrutas, las comidas regulares, la hidratación y la variedad de frutas, verduras, cereales, leguminosas, proteínas y grasas. Prioriza la flexibilidad más allá del reto.",
+      "Procura realizar las tres comidas principales: desayuno, comida y cena. Incluye especialmente las verduras y la fuente de proteína de cada una, junto con los demás alimentos previstos en tu plan. Evita saltarte comidas o pasar largos periodos sin comer si eso te provoca hambre intensa o falta de energía; organiza también tus colaciones según tu apetito y horario.",
+      "Come con calma, mastica bien y haz pausas para identificar cuándo te sientes cómodamente satisfecho o satisfecha. No es necesario seguir un orden rígido de alimentos ni reducir tus porciones para evitar la distensión.",
+      "Prioriza grasas insaturadas, como aceite de oliva, aguacate, pistaches, nueces, chía y linaza, en las cantidades del menú. Prefiere cocciones sencillas y evita o modera frituras y salsas muy cremosas si te generan pesadez.",
+      "Prioriza el agua natural durante el día y ajusta la hidratación a tu actividad, clima y necesidades. Las bebidas con electrolitos no son imprescindibles a diario; si necesitas reponerlos por sudoración prolongada, puedes preparar agua con limón: una taza grande de agua (300 ml), jugo de 1 a 2 limones y una pizca de sal. Mezcla y sirve fresca. Si el limón te causa reflujo o debes restringir sodio o líquidos, consulta antes. No es un suero de rehidratación oral para enfermedades.",
+      "Incorpora movimiento que disfrutes, como una caminata suave después de comer si te sienta bien, yoga o las rutinas de tu nivel. Mantenerte activo puede favorecer el bienestar general.",
+      "Procura dormir lo suficiente y mantener horarios de descanso regulares. Reserva un momento del día para relajarte, meditar, respirar o leer sin prisas.",
+      "Usa el seguimiento de RETOmando para observar tus sensaciones digestivas, energía, descanso y hábitos. Registra lo que notes sin juzgar los alimentos ni tus respuestas.",
+      "Si persisten o empeoran el dolor abdominal, la distensión, el estreñimiento o la diarrea, consulta con un profesional de salud. Si aparecen sangre en las heces, dolor intenso o vómitos persistentes, busca atención médica. No hagas eliminaciones adicionales por tu cuenta.",
+      "Recuerda: buscamos una alimentación suficiente, variada, sostenible y que disfrutes. Si necesitas una adaptación del menú, consúltala con tu nutrióloga."
+    ]
+  }
+};
+const BE_GUIDANCE_STAGES=['INICIA','FORTALECE','INTEGRA'];
+function nutritionGuidanceWeek(day){return Math.min(3,Math.max(1,Math.floor((Math.max(1,Number(day)||1)-1)/7)+1));}
+function nutritionGuidanceForWeek(goal,week,base=NUTRITION_INLINE_DATA.guidance){
+ if(goal==='be'&&[2,3].includes(week))return BE_WEEK_GUIDANCE[week];
+ return base?.[goal]||null;
+}
+function nutritionGuidanceAuditMarkup(g){
+ if(!g)return '<p>No disponibles.</p>';
+ const labels={breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'};
+ return Object.entries(g.mealTimes||{}).map(([k,rows])=>'<h3>'+esc(labels[k]||k)+'</h3>'+auditList(rows)).join('')+'<h3>Generales</h3>'+auditList(g.general||[]);
+}
 function vAlimentacion(){
  const assigned=nutritionAssignment?.status==='assigned';
  const goal=nutritionAssignment?.goal||nutritionIntake?.goal||'ae';
@@ -6460,12 +6561,12 @@ function vAlimentacion(){
   const detail='<details class="nutrition-recipe"><summary>Ver ingredientes y preparación</summary>'+recipeBody+'</details>';
   return '<article class="nutrition-meal nutrition-meal--library" id="'+recipeId+'">'+photoHtml+'<div class="nutrition-meal-copy"><b>'+esc(title)+'</b>'+detail+'</div></article>';
  };
- const menuCard=menuDays?'<section id="plan-semanal" class="card nutrition-week-card"><div class="section-kicker">TU SEMANA EN LA MESA</div><h2>Planeación semanal</h2><p class="muted">Consulta la foto y el nombre de cada platillo. Para ver ingredientes y cantidades, abre su receta en la biblioteca.</p><div class="nutrition-week-wrap"><table class="nutrition-week-table"><thead><tr><th>Día</th>'+mealCols.map(m=>'<th>'+m[1]+'</th>').join('')+'</tr></thead><tbody>'+menuDays.map((day,i)=>{
+ const menuCard=menuDays?'<section id="plan-semanal" class="card nutrition-week-card"><div class="section-kicker">TU SEMANA EN LA MESA</div><h2>Planeación semanal'+(goal==='be'?' · Semana '+esc(nutritionMenus?.week||1):'')+'</h2><p class="muted">Consulta la foto y el nombre de cada platillo. Para ver ingredientes y cantidades, abre su receta en la biblioteca.</p><div class="nutrition-week-wrap"><table class="nutrition-week-table"><thead><tr><th>Día</th>'+mealCols.map(m=>'<th>'+m[1]+'</th>').join('')+'</tr></thead><tbody>'+menuDays.map((day,i)=>{
   const byMeal={};day.forEach(item=>byMeal[item[0].split('-')[0]]=item);
   return '<tr><th>'+dayNames[i]+'</th>'+mealCols.map(m=>'<td>'+renderMeal(byMeal[m[0]])+'</td>').join('')+'</tr>';
  }).join('')+'</tbody></table></div></section>':'';
  const recipeBookItems=[...new Map((menuDays||[]).flatMap(day=>day).map(item=>[item[0],item])).values()];
- const recipeBookCard=recipeBookItems.length?'<section id="recetario" class="card nutrition-recipe-book"><div class="section-kicker">PARA CONSULTAR CUANDO QUIERAS</div><h2>Recetario de la semana</h2><p class="muted">Aquí puedes consultar ingredientes, cantidades de tu plan y preparación de cada platillo.</p><div class="nutrition-recipe-book-grid">'+recipeBookItems.map(item=>renderMeal(item,'library')).join('')+'</div></section>':'';
+ const recipeBookCard=recipeBookItems.length?'<section id="recetario" class="card nutrition-recipe-book"><div class="section-kicker">PARA CONSULTAR CUANDO QUIERAS</div><h2>Recetario de la semana'+(goal==='be'?' '+esc(nutritionMenus?.week||1):'')+'</h2><p class="muted">Aquí puedes consultar ingredientes, cantidades de tu plan y preparación de cada platillo.</p><div class="nutrition-recipe-book-grid">'+recipeBookItems.map(item=>renderMeal(item,'library')).join('')+'</div></section>':'';
 
  const shoppingData=assigned?(goal==='be'?nutritionShoppingBe:goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
  let bought=[];
@@ -6483,13 +6584,15 @@ function vAlimentacion(){
  const subGroups=nutritionGroupsForMeal(goal,firstMeal);
  const subCard=assigned?'<section id="intercambios" class="card"><div class="section-kicker">FLEXIBILIDAD</div><h2>Equivalentes por tiempo de comida</h2><p class="muted">Selecciona un tiempo de comida para ver los grupos y el número de equivalentes que te corresponden. Después elige un grupo para consultar con qué alimentos puedes intercambiarlo.</p><label for="nutrition-eq-meal">Tiempo de comida</label><select id="nutrition-eq-meal">'+mealKeys.map(k=>'<option value="'+k+'">'+mealNames[k]+'</option>').join('')+'</select><div id="nutrition-eq-table">'+nutritionMealEquivalenceTable(goal,firstMeal)+'</div><p class="equivalent-portion-key"><b>Porciones:</b> cada alimento de la lista representa 1 equivalente. Si tu comida indica 2 equivalentes, conserva esa cantidad al hacer el intercambio.</p><label for="nutrition-sub-group">Grupo que quieres intercambiar</label><select id="nutrition-sub-group">'+subGroups.map(name=>'<option value="'+name+'">'+name+'</option>').join('')+'</select><p id="nutrition-sub-count" class="muted">'+(subGroups.length?('En '+mealNames[firstMeal].toLowerCase()+': '+(eq?.[subGroups[0]]?.[firstMeal]||0)+' equivalente(s) de '+(subGroups[0]||'')+'.'):'No hay grupos asignados a este tiempo de comida.')+'</p><ul id="nutrition-sub-options" class="nutrition-guidance">'+nutritionSubstitutionOptions(goal,subGroups[0]||'')+'</ul><p class="muted">Las cantidades escritas junto a cada alimento son la porción equivalente, no la cantidad total de toda tu comida.</p></section>':'';
  const eqCard='';
- const pdfGuidance=nutritionGuidance?.[goal]||null;
+ const guidanceWeek=nutritionGuidanceWeek(isAdmin&&PREV?today:dayNum());
+ const pdfGuidance=nutritionGuidanceForWeek(goal,guidanceWeek,nutritionGuidance||NUTRITION_INLINE_DATA.guidance);
  const mealLabels={breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'};
  let guidance='';
  if(pdfGuidance){
   guidance='<div class="guidance-grid">'+Object.entries(pdfGuidance.mealTimes||{}).map(([key,items])=>'<article><span>'+esc(mealLabels[key]||key)+'</span><div><b>Indicaciones y Recomendaciones</b><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></article>').join('')+'</div><div class="nutrition-guidance-general"><h3>Indicaciones y Recomendaciones generales</h3><ul>'+((pdfGuidance.general||[]).map(t=>'<li>'+esc(String(t).replace(/^\s*[-•–—]+\s*/, ''))+'</li>').join(''))+'</ul></div>';
  }
- const guidanceCard=assigned?'<section id="recomendaciones" class="card nutrition-guidance-card"><div class="section-kicker">PARA ACOMPAÑARTE</div><h2>Indicaciones y Recomendaciones</h2>'+guidance+'</section>':'';
+ const stageNote=goal==='be'?'<p class="eyebrow">SEMANA '+guidanceWeek+' · '+BE_GUIDANCE_STAGES[guidanceWeek-1]+'</p>'+(nutritionMenus?.week!==guidanceWeek?'<p class="muted">La planeación, el recetario y la lista del súper disponibles corresponden a la semana '+esc(nutritionMenus?.week||1)+'. Estas indicaciones son de la etapa actual; consulta con tu nutrióloga antes de hacer intercambios hasta que se cargue el menú correspondiente.</p>':''):'';
+ const guidanceCard=assigned?'<section id="recomendaciones" class="card nutrition-guidance-card"><div class="section-kicker">PARA ACOMPAÑARTE</div><h2>Indicaciones y Recomendaciones</h2>'+stageNote+guidance+'</section>':'';
  let admin='';
  if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada. Aquí aparecen las valoraciones que requieren revisión profesional o un plan nuevo.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><p class="muted">'+esc(calcNutrition(r.intake||{}).reason||'Revisión pendiente')+'</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona plan</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'">'+n+' kcal</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
  const statusCard=assigned?'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>'+esc(goalName)+'</h2><p>Tu planeación está lista. Encuentra aquí tus comidas, recetas, porciones y recomendaciones para acompañar tu proceso.</p><div class="nutrition-hero-note">Una semana organizada, con espacio para disfrutar y adaptar tus comidas.</div></section>':'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>Estamos preparando tu recomendación</h2><p>'+(nutritionIntake?'Tu valoración inicial ya está guardada.':'No encontramos una valoración inicial asociada a esta cuenta.')+'</p><p class="muted">'+esc(nutritionAssignment?.review_reason||'Si tu valoración requiere una revisión profesional, te avisaremos antes de liberar un plan.')+'</p></section>';
@@ -6959,7 +7062,7 @@ function auditPlan(goal,kcal,week){
  const d=NUTRITION_INLINE_DATA,r=NUTRITION_RECIPE_DATA[goal],k=String(kcal);
  if(!auditGoals[goal]||!auditLevels.includes(kcal)||d.menus.week!==week||!d.menus.plans?.[goal]?.[k])return null;
  const days=d.menus.plans[goal][k].days, recipes=r?.week===week?r.recipes:{},shop=({ae:d.shoppingAe,cc:d.shoppingCc,be:d.shoppingBe})[goal];
- return {days,recipes:recipes||{},shop:shop?.week===week?shop:null,eq:d.equivalences?.[goal]?.[k]?.equivalents||{},catalog:d.catalog?.[goal]||{},guidance:d.guidance?.[goal],names:d.menus.weekdays,level:auditLevels.indexOf(kcal)+1};
+ return {days,recipes:recipes||{},shop:shop?.week===week?shop:null,eq:d.equivalences?.[goal]?.[k]?.equivalents||{},catalog:d.catalog?.[goal]||{},guidance:nutritionGuidanceForWeek(goal,week,d.guidance),names:d.menus.weekdays,level:auditLevels.indexOf(kcal)+1};
 }
 function auditPhoto(goal,code,title){
  const n=Number(code.split('-')[1]),type=code.split('-')[0];
@@ -7020,7 +7123,7 @@ function vNutritionAudit(){
  const count=[1,2,3].flatMap(w=>Object.keys(auditGoals).flatMap(g=>auditLevels.map(k=>auditPlan(g,k,w)))).filter(Boolean).length;
  const opts=(values,selected)=>values.map(([v,label])=>'<option value="'+esc(v)+'" '+(String(v)===String(selected)?'selected':'')+'>'+esc(label)+'</option>').join('');
  let html='<section class="card audit-panel" id="nutrition-audit"><h2>Auditoría nutricional</h2><p class="muted">Solo administradora · consulta de datos reales, sin editar ni asignar planes.</p><div class="audit-filters"><label>Objetivo<select data-audit-filter="goal">'+opts(Object.entries(auditGoals),goal)+'</select></label><label>Plan interno<select data-audit-filter="kcal">'+opts(auditLevels.map(k=>[k,k+' kcal']),kcal)+'</select></label><label>Semana<select data-audit-filter="week">'+opts([[1,'1 · INICIA'],[2,'2 · FORTALECE'],[3,'3 · INTEGRA']],week)+'</select></label></div><p><b>'+count+' de 36 combinaciones con planeación cargada.</b> Esto no significa que estén revisadas o completas.</p>';
- if(!plan)return html+'<div class="audit-warning"><b>Sin datos cargados</b><p>No hay un plan real para esta combinación. No se reutiliza otra semana ni se inventan datos.</p></div></section>';
+ if(!plan){const staged=goal==='be'&&[2,3].includes(week)?nutritionGuidanceForWeek(goal,week):null;return html+'<div class="audit-warning"><b>Sin planeación cargada</b><p>No hay un plan real para esta combinación. No se reutiliza otra semana ni se inventan datos.</p></div>'+(staged?auditDetails('Indicaciones y Recomendaciones · Semana '+week+' · '+BE_GUIDANCE_STAGES[week-1],'<p class="muted">Indicaciones de la etapa disponibles. Menú, recetas, cantidades, lista del súper y equivalentes de esta semana pendientes de cargar y cotejar.</p>'+nutritionGuidanceAuditMarkup(staged),true):'')+'</section>';}
  const result=auditInspect(plan,goal),{used,assets}=result;
  html+='<div class="metric-grid"><div class="metric"><strong>'+plan.days.length+'/7</strong><span>Días</span></div><div class="metric"><strong>'+used.size+'</strong><span>Platillos distintos</span></div><div class="metric"><strong>'+result.errors.length+'</strong><span>Incidencias</span></div></div>';
  html+=auditDetails('Validaciones automáticas · '+result.errors.length+' incidencias / '+result.notes.length+' avisos','<h4>Datos incompletos o inválidos</h4>'+auditList(result.errors)+'<h4>Avisos para revisión profesional</h4>'+auditList(result.notes)+'<h4>Archivos de imagen</h4><ul>'+[...assets].map(src=>'<li data-audit-image="'+esc(src)+'">'+esc(src)+' · comprobando…</li>').join('')+'</ul><p class="muted">La prueba de carga no comprueba que la foto corresponda al platillo. Las fotos genéricas se marcan como aviso.</p>',true);
@@ -7039,7 +7142,7 @@ function vNutritionAudit(){
  const eqKeys=[...new Set(Object.values(plan.eq).flatMap(x=>Object.keys(x)))];
  html+=auditDetails('Equivalentes del plan (tabla interna)',auditTable(['Grupo',...eqKeys,'Total'],Object.entries(plan.eq).map(([g,v])=>[g,...eqKeys.map(k=>v[k]??'—'),Object.values(v).reduce((a,b)=>a+Number(b),0)])));
  html+=auditDetails('Catálogo de equivalentes / intercambios',Object.entries(plan.catalog).map(([g,rows])=>auditDetails(g+' · '+rows.length,auditList(rows.map(x=>x.food+(x.moderate?' · moderar':'')+(x.note?' · '+x.note:''))))).join(''));
- html+=auditDetails('Indicaciones y Recomendaciones',plan.guidance?Object.entries(plan.guidance.mealTimes||{}).map(([k,rows])=>'<h3>'+esc(({breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'})[k]||k)+'</h3>'+auditList(rows)).join('')+'<h3>Generales</h3>'+auditList(plan.guidance.general||[]):'<p>No disponibles.</p>');
+ html+=auditDetails('Indicaciones y Recomendaciones',nutritionGuidanceAuditMarkup(plan.guidance));
  return html+'</section>';
 }
 function bindNutritionAudit(){
