@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "RETOmando nuevos hábitos",
+  "short_name": "RETOmando",
+  "description": "Programa de bienestar de 21 días: alimentación, movimiento y hábitos.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcf9f3",
+  "theme_color": "#fcf9f3",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/app-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
