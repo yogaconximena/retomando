@@ -5970,12 +5970,16 @@ const NUTRITION_INLINE_DATA={menus:{
       "breakfast": [
         "Procura incluir una fuente de proteína para favorecer la saciedad.",
         "Acompaña tu desayuno con alguna fruta o verdura, según las porciones indicadas en tu plan.",
+        "Puedes iniciar tu desayuno con un licuado a base de verduras (verde o de betabel), preparado con agua y sin colar para conservar la fibra. Usa aproximadamente 80 % de verduras y 20 % de fruta entera, como manzana verde, mandarina, piña o fresas, según la porción de tu plan. Evita utilizar jugo de fruta como base; prefiere incorporar la fruta entera.",
         "Evita que el desayuno se limite únicamente a café, pan o bebidas.",
+        "Si tomas café, procura acompañarlo con el desayuno o beberlo después de comer, especialmente si en ayunas te provoca acidez o molestias digestivas.",
         "Si tienes poco tiempo por la mañana, deja preparada alguna parte de tu desayuno desde la noche anterior."
       ],
       "lunch": [
-        "Procura incluir verduras en tu plato y variar sus colores y preparaciones.",
+        "Procura que aproximadamente el 50 % de tu plato sea de verduras. Varía sus colores y preparaciones: pueden ir en caldo, ensalada, asadas, al vapor o salteadas.",
         "Alterna tus fuentes de proteína: pollo, pescado, huevo, carne magra o leguminosas.",
+        "Procura que la carne roja sea ocasional: idealmente de 0 a 1 ocasión por semana y no más de 2.",
+        "Incluye pescado al menos 2 veces por semana, variando las especies e incluyendo fuentes de omega-3, como el salmón." ,
         "Incluye la porción de cereal o tubérculo indicada en tu plan. No necesitas eliminar tortillas, arroz, papa o pasta.",
         "Come con calma y evita llegar a la comida con hambre excesiva por haber omitido otros tiempos de alimentación."
       ],
@@ -5994,17 +5998,18 @@ const NUTRITION_INLINE_DATA={menus:{
     },
     "general": [
       "Esta primera semana es para comenzar a construir hábitos que puedas mantener. Enfócate en avanzar con constancia.",
-      "- Organiza tus comidas: revisa con anticipación tu menú y procura tener disponibles los ingredientes que necesitas.",
-      "- Respeta las porciones indicadas: utiliza las cantidades de tu plan como guía para mantener el equilibrio y la distribución de alimentos.",
-      "- Incluye variedad: procura consumir diferentes frutas, verduras y fuentes de proteína durante la semana.",
-      "- Aumenta tu consumo de verduras: incorpóralas en tus comidas principales y prueba distintas preparaciones.",
+      "Organiza tus comidas: revisa con anticipación tu menú y procura tener disponibles los ingredientes que necesitas.",
+      "Respeta las porciones indicadas: utiliza las cantidades de tu plan como guía para mantener el equilibrio y la distribución de alimentos.",
+      "Incluye variedad: procura consumir diferentes frutas, verduras y fuentes de proteína durante la semana.",
+      "Aumenta tu consumo de verduras: incorpóralas en tus comidas principales y prueba distintas preparaciones.",
       "Nota: si lo deseas puedes aumentar la porción de verduras ya establecida, o agregar una colación de pura verdura.",
-      "- Prioriza alimentos naturales o mínimamente procesados: elige con mayor frecuencia frutas, verduras, leguminosas, cereales, tubérculos y proteínas frescas.",
-      "- Mantente una hidratación adecuada: prioriza el agua natural durante el día. Ajusta tu consumo de acuerdo con tu actividad física, clima y necesidades.",
-      "- Come con atención: procura comer sin prisas, identifica tus señales de hambre y saciedad y evita distraerte constantemente con el celular.",
-      "- Planea tus colaciones: ten opciones prácticas disponibles para evitar depender de productos ultraprocesados.",
-      "- Sé flexible: si una comida no sale como estaba planeada, continúa con tu siguiente tiempo de comida. No necesitas compensar, saltarte alimentos ni restringirte.",
-      "- Observa cómo te sientes: presta atención a tu energía, digestión, hambre y saciedad. Estos datos te ayudarán a reconocer tus hábitos.",
+      "Prioriza alimentos naturales o mínimamente procesados: elige con mayor frecuencia frutas, verduras, leguminosas, cereales, tubérculos y proteínas frescas.",
+      "Mantén una hidratación adecuada: prioriza el agua natural durante el día. Ajusta tu consumo de acuerdo con tu actividad física, clima y necesidades.",
+      "Come con atención: procura comer sin prisas, identifica tus señales de hambre y saciedad y evita distraerte constantemente con el celular.",
+      "Haz pausas durante la comida para reconocer una saciedad cómoda. El 80 % puede servirte como referencia subjetiva, no como una regla ni un límite: si todavía tienes hambre, continúa comiendo hasta sentirte a gusto y satisfecha o satisfecho.",
+      "Planea tus colaciones: ten opciones prácticas disponibles para evitar depender de productos ultraprocesados.",
+      "Sé flexible: si una comida no sale como estaba planeada, continúa con tu siguiente tiempo de comida. No necesitas compensar, saltarte alimentos ni restringirte.",
+      "Observa cómo te sientes: presta atención a tu energía, digestión, hambre y saciedad. Estos datos te ayudarán a reconocer tus hábitos.",
       "Recuerda: el objetivo de esta semana no es hacerlo perfecto, sino comenzar a alimentarte de una manera más variada, consciente y equilibrada."
     ]
   },
@@ -6465,13 +6470,13 @@ function vAlimentacion(){
  const mealLabels={breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'};
  let guidance='';
  if(pdfGuidance){
-  guidance='<div class="guidance-grid">'+Object.entries(pdfGuidance.mealTimes||{}).map(([key,items])=>'<article><span>'+esc(mealLabels[key]||key)+'</span><div><b>Recomendaciones</b><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></article>').join('')+'</div><div class="nutrition-guidance-general"><h3>Recomendaciones generales</h3><ul>'+((pdfGuidance.general||[]).map(t=>'<li>'+esc(String(t).replace(/^\s*[-•–—]+\s*/, ''))+'</li>').join(''))+'</ul></div>';
+  guidance='<div class="guidance-grid">'+Object.entries(pdfGuidance.mealTimes||{}).map(([key,items])=>'<article><span>'+esc(mealLabels[key]||key)+'</span><div><b>Indicaciones y Recomendaciones</b><ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></article>').join('')+'</div><div class="nutrition-guidance-general"><h3>Indicaciones y Recomendaciones generales</h3><ul>'+((pdfGuidance.general||[]).map(t=>'<li>'+esc(String(t).replace(/^\s*[-•–—]+\s*/, ''))+'</li>').join(''))+'</ul></div>';
  }
- const guidanceCard=assigned?'<section id="recomendaciones" class="card nutrition-guidance-card"><div class="section-kicker">PARA ACOMPAÑARTE</div><h2>Recomendaciones para tu objetivo</h2>'+guidance+'</section>':'';
+ const guidanceCard=assigned?'<section id="recomendaciones" class="card nutrition-guidance-card"><div class="section-kicker">PARA ACOMPAÑARTE</div><h2>Indicaciones y Recomendaciones</h2>'+guidance+'</section>':'';
  let admin='';
  if(isAdmin)admin='<section class="card"><h2>Revisión nutricional</h2><p class="muted">Área privada. Aquí aparecen las valoraciones que requieren revisión profesional o un plan nuevo.</p>'+adminNutritionRows.map(r=>'<article class="nutrition-review"><b>'+esc(r.user_id)+'</b><p>'+esc(r.goal)+' · '+esc(r.intake.age||'—')+' años · '+esc(r.intake.weight||'—')+' kg</p><p class="muted">'+esc(calcNutrition(r.intake||{}).reason||'Revisión pendiente')+'</p><label>Plan interno<select data-plan-user="'+r.user_id+'"><option value="">Selecciona plan</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'">'+n+' kcal</option>').join('')+'</select></label><button data-assign-user="'+r.user_id+'" data-goal="'+r.goal+'">Asignar plan</button></article>').join('')+'</section>';
  const statusCard=assigned?'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>'+esc(goalName)+'</h2><p>Tu planeación está lista. Encuentra aquí tus comidas, recetas, porciones y recomendaciones para acompañar tu proceso.</p><div class="nutrition-hero-note">Una semana organizada, con espacio para disfrutar y adaptar tus comidas.</div></section>':'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>Estamos preparando tu recomendación</h2><p>'+(nutritionIntake?'Tu valoración inicial ya está guardada.':'No encontramos una valoración inicial asociada a esta cuenta.')+'</p><p class="muted">'+esc(nutritionAssignment?.review_reason||'Si tu valoración requiere una revisión profesional, te avisaremos antes de liberar un plan.')+'</p></section>';
- const jumpItems=[menuCard?['plan-semanal','Planeación']:null,recipeBookCard?['recetario','Recetario']:null,guidanceCard?['recomendaciones','Recomendaciones']:null,subCard?['intercambios','Intercambios']:null,shoppingCard?['lista-super','Lista del súper']:null].filter(Boolean);
+ const jumpItems=[menuCard?['plan-semanal','Planeación']:null,recipeBookCard?['recetario','Recetario']:null,guidanceCard?['recomendaciones','Indicaciones y Recomendaciones']:null,subCard?['intercambios','Intercambios']:null,shoppingCard?['lista-super','Lista del súper']:null].filter(Boolean);
  const jumpNav=jumpItems.length?'<nav class="nutrition-jump-nav" aria-label="Ir directamente a una sección">'+jumpItems.map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join('')+'</nav>':'';
  return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+statusCard+jumpNav+menuCard+recipeBookCard+guidanceCard+subCard+shoppingCard+admin;
 }
@@ -7017,7 +7022,7 @@ function vNutritionAudit(){
  const eqKeys=[...new Set(Object.values(plan.eq).flatMap(x=>Object.keys(x)))];
  html+=auditDetails('Equivalentes del plan (tabla interna)',auditTable(['Grupo',...eqKeys,'Total'],Object.entries(plan.eq).map(([g,v])=>[g,...eqKeys.map(k=>v[k]??'—'),Object.values(v).reduce((a,b)=>a+Number(b),0)])));
  html+=auditDetails('Catálogo de equivalentes / intercambios',Object.entries(plan.catalog).map(([g,rows])=>auditDetails(g+' · '+rows.length,auditList(rows.map(x=>x.food+(x.moderate?' · moderar':'')+(x.note?' · '+x.note:''))))).join(''));
- html+=auditDetails('Recomendaciones',plan.guidance?Object.entries(plan.guidance.mealTimes||{}).map(([k,rows])=>'<h3>'+esc(({breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'})[k]||k)+'</h3>'+auditList(rows)).join('')+'<h3>Generales</h3>'+auditList(plan.guidance.general||[]):'<p>No disponibles.</p>');
+ html+=auditDetails('Indicaciones y Recomendaciones',plan.guidance?Object.entries(plan.guidance.mealTimes||{}).map(([k,rows])=>'<h3>'+esc(({breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'})[k]||k)+'</h3>'+auditList(rows)).join('')+'<h3>Generales</h3>'+auditList(plan.guidance.general||[]):'<p>No disponibles.</p>');
  return html+'</section>';
 }
 function bindNutritionAudit(){
