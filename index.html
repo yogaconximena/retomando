@@ -494,10 +494,15 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 
   <section id="password-reset" class="card hidden">
     <h2 style="margin-top:0">Restablecer contraseña</h2>
-    <p>Escribe una contraseña nueva para tu cuenta de RETOmando.</p>
-    <label for="new-password">Nueva contraseña</label>
-    <input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
-    <button id="save-password" type="button">Guardar nueva contraseña</button>
+    <p id="recovery-status" role="status" aria-live="polite">Comprobando el enlace de recuperación…</p>
+    <div id="recovery-fields" class="hidden">
+      <label for="new-password">Nueva contraseña</label>
+      <input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+      <label for="confirm-new-password">Confirma la nueva contraseña</label>
+      <input id="confirm-new-password" type="password" autocomplete="new-password" minlength="8" required>
+      <button id="save-password" type="button" disabled>Guardar nueva contraseña</button>
+    </div>
+    <button id="cancel-password-reset" type="button" class="alt" style="margin-top:12px">Volver a iniciar sesión</button>
   </section>
 
   <section id="app" class="hidden">
@@ -555,6 +560,24 @@ const SUPABASE_URL = 'https://yqfmfprmnbtmelwqjtbc.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_kCALz7rZQh4EXowHiNqZ1g_VQaz7TOz';
 
 const PID = 'nuevo-ritmo-21', START = '2027-01-04', TZ = 'America/Mexico_City';
+// Capture recovery intent BEFORE Supabase consumes the URL fragment.
+// The marker contains no password, token or health information. It keeps a
+// recovery session isolated even if the link has already been consumed or the
+// page is reloaded before the password is changed.
+const RECOVERY_KEY='retomando-recovery-pending-v1';
+function readRecoveryMark(){try{return JSON.parse(localStorage.getItem(RECOVERY_KEY)||'null')}catch{return null}}
+function storeRecoveryMark(value){try{if(value)localStorage.setItem(RECOVERY_KEY,JSON.stringify(value));else localStorage.removeItem(RECOVERY_KEY)}catch{}}
+const recoveryHash=new URLSearchParams(location.hash.slice(1));
+const recoveryQuery=new URLSearchParams(location.search);
+const recoveryLink=recoveryHash.get('type')==='recovery'||recoveryQuery.get('type')==='recovery'||recoveryQuery.get('recuperar')==='1';
+const recoveryLinkError=recoveryHash.has('error_code')||recoveryQuery.has('error_code')||recoveryHash.has('error')||recoveryQuery.has('error');
+const previousRecovery=readRecoveryMark();
+let recoveryMode=!!(recoveryLink||recoveryLinkError||previousRecovery);
+let recoveryUserId=recoveryLink||recoveryLinkError?null:previousRecovery?.userId||null;
+let recoveryPhase=recoveryLinkError?'invalid':'checking';
+let recoveryBusy=false;
+let recoveryEpoch=0;
+if(recoveryMode)storeRecoveryMark({userId:recoveryUserId});
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let authMode = 'login';
@@ -574,6 +597,7 @@ function renderAuth(){
   $('forgot-password').classList.toggle('hidden', signup);
 }
 async function submitAuth(){
+  if(recoveryMode)return;
   const email = $('auth-email').value.trim();
   const password = $('auth-password').value;
   const name = $('auth-name').value.trim();
@@ -6222,6 +6246,7 @@ $('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 's
 $('forgot-password').onclick = async () => {
   const email = $('auth-email').value.trim();
   if (!email) return say('Escribe primero tu correo electrónico para enviarte el enlace.');
+  if(!$('auth-email').checkValidity())return $('auth-email').reportValidity();
   $('forgot-password').disabled = true;
   try {
     const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:'https://yogaconximena.github.io/retomando/'});
@@ -6229,30 +6254,94 @@ $('forgot-password').onclick = async () => {
     say('Si existe una cuenta con ese correo, recibirás un enlace para crear una contraseña nueva. Revisa también Spam o Promociones.');
   } finally { $('forgot-password').disabled = false; }
 };
+function showRecovery(){
+  $('login').classList.add('hidden');$('app').classList.add('hidden');
+  $('gate').classList.add('hidden');$('main').classList.add('hidden');$('nutrition-onboarding').classList.add('hidden');
+  $('password-reset').classList.remove('hidden');
+  $('recovery-fields').classList.toggle('hidden',recoveryPhase!=='ready');
+  $('save-password').disabled=recoveryBusy||recoveryPhase!=='ready';
+  $('cancel-password-reset').disabled=recoveryBusy;
+  $('recovery-status').textContent={
+    checking:'Comprobando el enlace de recuperación…',
+    ready:'Escribe y confirma una contraseña nueva. Después tendrás que iniciar sesión de nuevo.',
+    invalid:'El enlace no es válido o ya caducó. Regresa al inicio y solicita un enlace nuevo.',
+    saved:'La contraseña se actualizó. Vuelve a iniciar sesión para continuar.'
+  }[recoveryPhase];
+}
+function enterRecovery(session){
+  recoveryEpoch++; recoveryMode=true; recoveryUserId=session?.user?.id||null;
+  recoveryPhase=recoveryUserId?'ready':'invalid';
+  storeRecoveryMark({userId:recoveryUserId});
+  access=false;enrolled=false;isAdmin=false;PREV=false;user=null;
+  $('msg').classList.add('hidden');showRecovery();
+  if(recoveryPhase==='ready')$('new-password').focus();
+}
+async function validateRecovery(){
+  if(!recoveryMode)return;
+  showRecovery();
+  // Never enable the password form just because a URL says "recovery":
+  // the SDK must have confirmed a recovery session, or a previous confirmed
+  // recovery in this browser must still match the current session.
+  try{
+    const {data,error}=await sb.auth.getSession();
+    if(!recoveryMode)return;
+    if(recoveryPhase==='saved')return;
+    if(!error&&recoveryUserId&&data?.session?.user?.id===recoveryUserId){
+      recoveryPhase='ready';
+    }else if(recoveryPhase!=='ready'||!data?.session){
+      recoveryPhase='invalid';recoveryUserId=null;storeRecoveryMark({userId:null});
+    }
+  }catch{if(recoveryPhase!=='ready')recoveryPhase='invalid';}
+  showRecovery();
+}
+async function finishRecovery(){
+  // Sign out locally and verify there is no usable session before releasing
+  // the lock. A recovery credential must never open the actual app.
+  try{
+    await sb.auth.signOut({scope:'local'});
+    const {data,error}=await sb.auth.getSession();
+    if(error||data?.session)throw new Error('La sesión de recuperación sigue activa.');
+  }catch(e){say('No se pudo cerrar la sesión de recuperación. Pulsa Volver a iniciar sesión para intentarlo de nuevo.');return false;}
+  recoveryEpoch++;recoveryMode=false;recoveryUserId=null;storeRecoveryMark(null);
+  $('password-reset').classList.add('hidden');
+  $('new-password').value='';$('confirm-new-password').value='';$('auth-password').value='';
+  try{history.replaceState(null,'',location.pathname);}catch{}
+  authMode='login';renderAuth();
+  await start();
+  return true;
+}
 $('save-password').onclick = async () => {
-  const password = $('new-password').value;
-  if (password.length < 8) return say('La contraseña debe tener al menos 8 caracteres.');
-  $('save-password').disabled = true;
-  try {
-    const {error} = await sb.auth.updateUser({password});
-    if (error) return say('No se pudo actualizar la contraseña: '+error.message);
-    $('password-reset').classList.add('hidden');
-    $('new-password').value = '';
-    say('Tu contraseña se actualizó. Ya puedes entrar a RETOmando.');
-    await sb.auth.signOut();
-    authMode = 'login';
-    renderAuth();
-    $('login').classList.remove('hidden');
-    $('app').classList.add('hidden');
-  } finally { $('save-password').disabled = false; }
+  if(!recoveryMode||recoveryPhase!=='ready'||!recoveryUserId||recoveryBusy)return;
+  const password=$('new-password').value;
+  if(password.length<8)return say('La contraseña debe tener al menos 8 caracteres.');
+  if(password!==$('confirm-new-password').value)return say('Las contraseñas no coinciden.');
+  recoveryBusy=true;showRecovery();
+  try{
+    const {data,error:sessionError}=await sb.auth.getUser();
+    if(sessionError||data?.user?.id!==recoveryUserId){recoveryPhase='invalid';return say('Tu enlace ya no está activo. Solicita otro.');}
+    const {error}=await sb.auth.updateUser({password});
+    if(error)return say('No se pudo actualizar la contraseña: '+error.message);
+    recoveryPhase='saved';$('new-password').value='';$('confirm-new-password').value='';
+    showRecovery();
+    if(await finishRecovery())say('Tu contraseña se actualizó. Inicia sesión con tu nueva contraseña.');
+  }catch(e){say('No se pudo completar el proceso. Inténtalo de nuevo.');}
+  finally{recoveryBusy=false;if(recoveryMode)showRecovery();}
 };
-sb.auth.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY') {
-    $('login').classList.add('hidden');
-    $('app').classList.add('hidden');
-    $('password-reset').classList.remove('hidden');
-    $('msg').classList.add('hidden');
-    $('new-password').focus();
+$('cancel-password-reset').onclick=async()=>{
+  if(!recoveryMode||recoveryBusy)return;
+  recoveryBusy=true;showRecovery();
+  try{await finishRecovery();}finally{recoveryBusy=false;if(recoveryMode)showRecovery();}
+};
+sb.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){enterRecovery(session);}
+  else if(event==='SIGNED_OUT'&&recoveryMode&&recoveryPhase!=='saved'){
+    recoveryPhase='invalid';recoveryUserId=null;storeRecoveryMark({userId:null});showRecovery();
+  }
+});
+window.addEventListener('storage',event=>{
+  if(event.key===RECOVERY_KEY&&event.newValue&&!recoveryMode){
+    recoveryEpoch++;recoveryMode=true;recoveryPhase='checking';recoveryUserId=readRecoveryMark()?.userId||null;
+    showRecovery();void validateRecovery();
   }
 });
 renderAuth();
@@ -7250,6 +7339,7 @@ async function saveAdminAccess(id){
  if(error)return say('No se pudo actualizar el acceso: '+error.message);say('Acceso actualizado.');await loadAdminData();draw();
 }
 function draw(){
+ if(recoveryMode)return showRecovery();
  if(mustAssess())tab='assess';
  else if(!tabAllowed(tab))tab='hoy';
  $('tabs').classList.toggle('hidden',mustAssess());
@@ -7345,9 +7435,13 @@ function draw(){
   };
 }
 
-async function start(){ try { await run(); } catch(e) { console.error(e); say('Error al cargar: ' + (e.message || e)); } }
+async function start(){ if(recoveryMode){showRecovery();return;} try { await run(); } catch(e) { if(!recoveryMode){console.error(e); say('Error al cargar: ' + (e.message || e));} } }
 async function run(){
-  const {data:{user:u}} = await sb.auth.getUser(); user = u;
+  if(recoveryMode)return showRecovery();
+  const epoch=recoveryEpoch;
+  const {data:{user:u}} = await sb.auth.getUser();
+  if(recoveryMode||epoch!==recoveryEpoch)return;
+  user = u;
   if (!user) { access=false;enrolled=false;PREV=false;nutritionIntake=null;nutritionAssignment=null;assessments={};tab='hoy';isAdmin=false;document.getElementById('nutrition-audit')?.remove();$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy'; $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
   $('login').classList.add('hidden'); $('app').classList.remove('hidden');
   $('gate').classList.add('hidden');$('main').classList.add('hidden');$('nutrition-onboarding').classList.add('hidden');
@@ -7360,6 +7454,7 @@ async function run(){
     sb.from('journal_entries').select('day,moment,answer').eq('program_id',PID).eq('user_id',user.id),
     sb.from('habit_logs').select('*').eq('program_id',PID).eq('user_id',user.id),
     sb.from('wellbeing_assessments').select('moment,responses,open_answer,submitted_at').eq('program_id',PID).eq('user_id',user.id),sb.from('weekly_mini_challenges').select('week,challenge_id,selected_at,updated_at').eq('program_id',PID).eq('user_id',user.id)]);
+  if(recoveryMode||epoch!==recoveryEpoch)return;
   if (program.error) return say('No se pudo cargar la configuración del reto: '+program.error.message);
   if (ci.error) return say('No se pudo cargar el contenido: '+ci.error.message);
   if (pr.error) return say('No se pudieron cargar las preguntas: '+pr.error.message);
@@ -7368,6 +7463,7 @@ async function run(){
   isAdmin = !!adm.data;
   if(!isAdmin){$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy';document.getElementById('nutrition-audit')?.remove();}
   await loadSharedImageFrames();
+  if(recoveryMode||epoch!==recoveryEpoch)return;
   const granted = !!en.data && en.data.status === 'active' && Date.parse(en.data.granted_at) <= Date.now();
   enrolled = granted;
   const localDate = new Date().toLocaleDateString('en-CA',{timeZone:TZ});
@@ -7376,6 +7472,7 @@ async function run(){
   (jo.data||[]).forEach(r => (jr[r.day] = jr[r.day] || {})[r.moment] = r.answer);
   (hl.data||[]).forEach(r => hb[r.day] = r);
   await loadMovementLogs();
+  if(recoveryMode||epoch!==recoveryEpoch)return;
   PREV = isAdmin && new URLSearchParams(location.search).get('preview')==='1';
   today = PREV ? (new URLSearchParams(location.search).has('day') ? Number(new URLSearchParams(location.search).get('day')) : 1) : dayNum(); sel = PREV ? (today>=22?21:Math.max(1,today)) : (today < 1 ? 1 : Math.min(today, 21));
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
@@ -7383,16 +7480,17 @@ async function run(){
   $('gate').classList.toggle('hidden', ok);
   if(!ok){nutritionIntake=null;nutritionAssignment=null;tab='hoy';return;}
   await loadNutritionData();
+  if(recoveryMode||epoch!==recoveryEpoch)return;
   $('save-first-nutrition').onclick=saveFirstNutritionIntake;
   const needsNutritionOnboarding=access&&!isAdmin&&!nutritionIntake;
   $('nutrition-onboarding').classList.toggle('hidden',!needsNutritionOnboarding);
   $('main').classList.toggle('hidden',!ok||needsNutritionOnboarding);
   if(needsNutritionOnboarding)return;
   if(mustAssess())tab='assess';else if(tab==='assess'&&assessments.initial&&today<22)tab='hoy';
-  if (ok) { if(isAdmin){await loadAdminData();if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw(); }
+  if (ok) { if(isAdmin){await loadAdminData();if(recoveryMode||epoch!==recoveryEpoch)return;if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw(); }
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!PREV&&today!==dayNum())start();});
-start();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!PREV&&!recoveryMode&&today!==dayNum())start();});
+if(recoveryMode){showRecovery();void validateRecovery();}else start();
 </script>
 <script>
 if ('serviceWorker' in navigator && window.isSecureContext) {
