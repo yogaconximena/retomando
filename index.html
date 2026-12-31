@@ -381,6 +381,19 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
  .nutrition-meal--library .nutrition-food-photo{width:82px;max-width:82px;aspect-ratio:16/9}
 }
 
+
+.admin-top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+#admin-notice-bell{display:inline-flex;align-items:center;gap:6px;padding:8px 12px}
+#admin-notice-bell.hidden,.admin-notice-count.hidden{display:none}
+#admin-notice-bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.admin-notice-count{background:var(--olive);color:white;font-size:11px;min-width:20px;padding:2px 5px;border-radius:20px;text-align:center}
+.admin-notice-row{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.admin-notice-row h3{font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}
+.admin-notice-row p{margin:4px 0}
+.admin-notice-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+.admin-notice-actions button{font-size:12px;padding:8px 12px}
+.admin-notice-new{font-weight:600;color:var(--olive)}
+@media(max-width:550px){.admin-notice-row{flex-direction:column}.admin-notice-actions{justify-content:flex-start}#admin-notice-bell .notice-label{display:none}#hello{min-width:0;overflow-wrap:anywhere}.admin-top-actions{gap:6px}}
 /* Centro de administración privado */
 .admin-shell{max-width:1100px}.admin-shell>.metric-grid{margin:18px 0}.admin-editor{border-top:1px solid var(--line);padding:12px 0}.admin-editor summary{font-size:14px}.admin-editor label{display:block;font-size:12px;color:var(--olive);font-weight:600;margin-top:8px}.admin-editor input,.admin-editor textarea{margin:4px 0}.admin-editor button{margin-top:8px}.admin-person{box-shadow:none;border-radius:15px;padding:17px;margin:12px 0}.admin-person h3{margin:0}.admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.admin-actions label{font-size:12px;color:var(--olive);font-weight:600}.admin-actions select{margin:4px 0}.admin-actions button{align-self:end}.admin-content-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.admin-content-row .muted{text-align:right}@media(max-width:600px){.admin-actions{grid-template-columns:1fr}.admin-content-row{align-items:flex-start;flex-direction:column}.admin-content-row .muted{text-align:left}}
 
@@ -512,7 +525,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
   </section>
 
   <section id="app" class="hidden">
-    <div class="row"><span id="hello" class="muted"></span><button id="out" class="alt">Salir</button></div>
+    <div class="row"><span id="hello" class="muted"></span><div class="admin-top-actions"><button id="admin-notice-bell" type="button" class="alt hidden" aria-label="Avisos de administración"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 20a2 2 0 0 0 4 0"/></svg><span class="notice-label">Avisos</span><span id="admin-notice-count" class="admin-notice-count hidden" aria-live="polite"></span></button><button id="out" class="alt">Salir</button></div></div>
     <div id="gate" class="card hidden" style="margin-top:16px">
       <h2 style="margin-top:0">Aún no tienes acceso al reto</h2>
       <p>Cuando hayas pagado, Ximena activa tu acceso. Escríbele por WhatsApp y vuelve a entrar.</p>
@@ -6269,7 +6282,7 @@ const NAV_TABS = [['hoy','Hoy'],['miniretos','Mini retos'],['alimentacion','Alim
 const NAV_ICONS = {miniretos:'<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/>',alimentacion:'<path d="M4 3v7m4-7v7M6 3v18M17 3c-2 3-2 7 0 9h3V3M18.5 12v9"/>',hoy:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',mov:'<path d="M3 12h18M6 8v8m12-8v8M9 6v12m6-12v12"/>',box:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',afirmaciones:'<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>',meditaciones:'<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>',diario:'<path d="M5 4h14v16H7a2 2 0 0 1-2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',prog:'<path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>'};
 $('tabs').innerHTML = [...NAV_TABS,...(isAdmin?[['admin','Administración']]:[])].map(([t,n]) => `<button data-t="${t}"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[t]}</svg></span><span>${n}</span></button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab=b.dataset.t; if(!tabAllowed(b.dataset.t)){tab='hoy';draw();return;} if(tab==='alimentacion')selectedNutritionWeek=null; if(tab==='mov'){movementWeek=Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));movementSelectedDay=(movementWeek-1)*7+1;} if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';libraryTab='guides';} if(tab==='miniretos')miniWeekView=Math.max(1,Math.min(3,wk(Math.min(21,Math.max(1,today)))+1)); if(tab==='afirmaciones'){affirmWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today>=22?21:today)))));selectedAffirmation=AF[affirmWeekSel][0];} if(tab==='meditaciones'&&!PREV)medWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today))))); draw(); });
-$('out').onclick = async () => { await sb.auth.signOut(); start(); };
+$('out').onclick = async () => { await sb.auth.signOut(); resetAdminNotices(); start(); };
 $('auth-submit').onclick = submitAuth;
 $('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 'signup'; renderAuth(); };
 $('forgot-password').onclick = async () => {
@@ -7380,16 +7393,86 @@ function adminNutritionDetail(it,pl){
  return html+'</details>';
 }
 let adminSection='people',adminSearch='',adminStatusFilter='all';
+
+let adminNotices=[],adminNoticeLoading=false,adminNoticeError='',adminNoticeOwner=null;
+function resetAdminNotices(){
+ adminNotices=[];adminNoticeError='';adminNoticeOwner=null;adminNoticeLoading=false;
+ $('admin-notice-bell').classList.add('hidden');$('admin-notice-count').classList.add('hidden');$('admin-notice-count').textContent='';
+}
+function updateAdminNoticeUI(){
+ const bell=$('admin-notice-bell'),count=$('admin-notice-count');
+ if(!isAdmin||!user||recoveryMode){resetAdminNotices();return;}
+ bell.classList.remove('hidden');
+ const unread=adminNotices.filter(x=>!x.is_read).length;
+ count.classList.toggle('hidden',!unread);count.textContent=unread>99?'99+':String(unread);
+ bell.setAttribute('aria-label','Avisos de administración'+(unread?' · '+unread+' sin leer':''));
+ const area=$('admin-notice-content');if(!area)return;
+ const labels={registration:'Nuevo registro · autorizar acceso',review:'Valoración pendiente de revisión',assigned:'Plan recomendado automáticamente'};
+ const desc={registration:'La cuenta necesita autorización para acceder al reto.',review:'Revisa la valoración o completa la asignación desde su ficha.',assigned:'Puedes consultar el plan y su valoración en la ficha.'};
+ const pending=adminNotices.filter(x=>x.kind!=='assigned').length;
+ area.innerHTML='<p class="muted">'+pending+' acciones pendientes · '+unread+' avisos sin leer</p>'+
+ (adminNoticeError?'<p role="alert" class="muted">'+esc(adminNoticeError)+'</p>':'')+
+ (adminNotices.length?adminNotices.map(n=>'<article class="admin-notice-row"><div><h3>'+esc(labels[n.kind]||'Aviso')+(n.is_read?'':' <span class="admin-notice-new">· Nuevo</span>')+'</h3><p><b>'+esc(n.participant_name)+'</b></p><p class="muted">'+esc(desc[n.kind]||'')+' · '+esc(new Date(n.occurred_at).toLocaleString('es-MX',{timeZone:TZ,dateStyle:'short',timeStyle:'short'}))+'</p></div><div class="admin-notice-actions"><button type="button" data-open-notice="'+esc(n.event_key)+'">Abrir ficha</button>'+(n.is_read?'':'<button type="button" class="alt" data-read-notice="'+esc(n.event_key)+'">Marcar leído</button>')+'</div></article>').join(''):'<p class="muted">'+(adminNoticeLoading?'Cargando avisos…':adminNoticeError?'No se pudieron consultar los avisos.':'No hay avisos pendientes.')+'</p>');
+}
+async function refreshAdminNotices(){
+ if(!isAdmin||!user||recoveryMode)return;
+ const owner=user.id;
+ if(adminNoticeOwner!==owner){resetAdminNotices();adminNoticeOwner=owner;}
+ if(adminNoticeLoading)return;
+ adminNoticeLoading=true;updateAdminNoticeUI();
+ try{
+  const {data,error}=await sb.rpc('retomando_admin_notice_feed');
+  if(!isAdmin||user?.id!==owner||adminNoticeOwner!==owner||recoveryMode)return;
+  if(error)throw error;
+  adminNotices=data||[];adminNoticeError='';
+ }catch(e){if(isAdmin&&user?.id===owner&&adminNoticeOwner===owner)adminNoticeError='No se pudieron actualizar los avisos. Intenta de nuevo.';}
+ finally{if(adminNoticeOwner===owner){adminNoticeLoading=false;updateAdminNoticeUI();}}
+}
+async function markAdminNotice(key){
+ const owner=user?.id;
+ if(!isAdmin||!owner||!adminNotices.some(n=>n.event_key===key&&!n.is_read))return;
+ const {error}=await sb.from('admin_notification_reads').upsert({admin_id:owner,event_key:key},{onConflict:'admin_id,event_key',ignoreDuplicates:true});
+ if(!isAdmin||user?.id!==owner)return;
+ if(error)return say('No se pudo marcar el aviso como leído.');
+ adminNotices=adminNotices.map(n=>n.event_key===key?{...n,is_read:true}:n);updateAdminNoticeUI();
+}
+async function openAdminNotice(key){
+ const n=adminNotices.find(x=>x.event_key===key),owner=user?.id;
+ if(!n||!isAdmin||!owner)return;
+ await loadAdminData();
+ if(!isAdmin||user?.id!==owner||recoveryMode)return;
+ adminSearch='';adminStatusFilter='all';adminSection='people';tab='admin';draw();
+ const target=document.querySelector('[data-admin-access="'+n.participant_id+'"]')?.closest('.admin-person');
+ if(target){target.scrollIntoView({behavior:'smooth',block:'start'});await markAdminNotice(key);}
+ else say('No se encontró la ficha. Actualiza el panel y vuelve a intentarlo.');
+}
+function bindAdminNoticePanel(){
+ const section=$('admin-notice-panel');if(!section)return;
+ section.onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='admin-notice-refresh'){await refreshAdminNotices();return;}
+  const key=b.dataset.readNotice||b.dataset.openNotice;if(!key)return;
+  b.disabled=true;
+  try{if(b.dataset.openNotice)await openAdminNotice(key);else await markAdminNotice(key);}
+  catch(e){say('No fue posible completar la acción.');}
+  finally{b.disabled=false;}
+ };
+ updateAdminNoticeUI();
+}
+$('admin-notice-bell').onclick=()=>{if(!isAdmin||!user||recoveryMode)return;adminSection='notices';tab='admin';draw();void refreshAdminNotices();};
+setInterval(()=>{if(!document.hidden&&isAdmin&&user&&!recoveryMode)void refreshAdminNotices();},45000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isAdmin&&user&&!recoveryMode)void refreshAdminNotices();});
+
 function setupAdminMenu(){
  const root=document.querySelector('.admin-shell');if(!root)return;
  const sections=[...root.children].filter(x=>x.tagName==='SECTION');
  const metrics=root.querySelector(':scope > .metric-grid');
- const groups={people:sections.filter(x=>x.querySelector('h2')?.textContent==='Participantes y accesos'),summary:[metrics,...sections.filter(x=>x.querySelector('h2')?.textContent==='Seguimiento y evaluaciones')].filter(Boolean),nutrition:sections.filter(x=>x.id==='nutrition-audit'),content:sections.filter(x=>x.querySelector('h2')?.textContent==='Auditoría de contenido'||x.classList.contains('image-frame-admin'))};
+ const groups={notices:sections.filter(x=>x.id==='admin-notice-panel'),people:sections.filter(x=>x.querySelector('h2')?.textContent==='Participantes y accesos'),summary:[metrics,...sections.filter(x=>x.querySelector('h2')?.textContent==='Seguimiento y evaluaciones')].filter(Boolean),nutrition:sections.filter(x=>x.id==='nutrition-audit'),content:sections.filter(x=>x.querySelector('h2')?.textContent==='Auditoría de contenido'||x.classList.contains('image-frame-admin'))};
  const nav=document.createElement('nav');nav.className='admin-subnav';nav.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:16px 0';
- const labels={people:'Participantes',summary:'Resumen',nutrition:'Nutrición',content:'Contenido e imágenes'};
+ const labels={notices:'Avisos',people:'Participantes',summary:'Resumen',nutrition:'Nutrición',content:'Contenido e imágenes'};
  const filter=()=>{groups.people[0]?.querySelectorAll('.admin-person').forEach(el=>{const id=el.querySelector('[data-admin-access]')?.dataset.adminAccess;const status=adminData.enrollments.find(x=>x.user_id===id)?.status||'none';el.hidden=!(el.textContent.toLowerCase().includes(adminSearch.toLowerCase())&&(adminStatusFilter==='all'||status===adminStatusFilter));el.style.display=el.hidden?'none':'';});};
  const show=()=>{Object.entries(groups).forEach(([k,els])=>els.forEach(el=>{el.hidden=k!==adminSection;el.style.display=el.hidden?'none':'';}));nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('alt',b.dataset.section!==adminSection);b.setAttribute('aria-pressed',String(b.dataset.section===adminSection));});filter();};
- Object.entries(labels).forEach(([k,label])=>{const b=document.createElement('button');b.type='button';b.dataset.section=k;b.textContent=label;b.onclick=()=>{adminSection=k;show();};nav.append(b);});
+ Object.entries(labels).forEach(([k,label])=>{const b=document.createElement('button');b.type='button';b.dataset.section=k;b.textContent=label;b.onclick=()=>{adminSection=k;show();if(k==='notices')void refreshAdminNotices();};nav.append(b);});
  root.insertBefore(nav,metrics||sections[0]||null);
  const people=groups.people[0];if(people){const filters=document.createElement('div');filters.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';const input=document.createElement('input');input.placeholder='Buscar por nombre o correo';input.setAttribute('aria-label',input.placeholder);input.value=adminSearch;input.oninput=()=>{adminSearch=input.value;filter();};const select=document.createElement('select');select.setAttribute('aria-label','Filtrar accesos');[['all','Todos'],['none','Sin acceso'],['active','Activos'],['paused','Pausados'],['cancelled','Cancelados']].forEach(([v,t])=>select.add(new Option(t,v)));select.value=adminStatusFilter;select.onchange=()=>{adminStatusFilter=select.value;filter();};filters.append(input,select);people.insertBefore(filters,people.querySelector('.admin-person'));}
  show();
@@ -7406,7 +7489,7 @@ function vAdmin(){
  const kinds={};d.content.forEach(x=>kinds[x.kind]=(kinds[x.kind]||0)+1);
  const kindList=Object.entries(kinds).map(([k,n])=>'<span class="chip">'+esc(k)+': '+n+'</span>').join('');
  const promptDays=new Set(d.prompts.map(x=>x.day)).size;
- return '<div class="admin-shell"><div class="eyebrow">ESPACIO PRIVADO · ADMINISTRADORA</div><h1>Centro de administración</h1><p class="sub">Control de participantes, planes y contenido de RETOmando.</p><div class="metric-grid"><div class="metric"><strong>'+d.users.length+'</strong><span>Cuentas registradas</span></div><div class="metric"><strong>'+active+'</strong><span>Accesos activos</span></div><div class="metric"><strong>'+pending+'</strong><span>Planes por revisar</span></div></div>' +vNutritionAudit()+'<section class="card"><h2>Participantes y accesos</h2><p class="muted">Puedes activar, pausar o cancelar accesos y corregir el plan asignado. Los cambios requieren confirmación.</p>'+(people||'<p class="muted">Aún no hay cuentas registradas.</p>')+'</section><section class="card"><h2>Auditoría de contenido</h2><p class="muted">'+d.content.length+' elementos de contenido · '+d.prompts.length+' preguntas de diario en '+promptDays+' días.</p><div class="chips">'+kindList+'</div><h3 style="margin-top:18px">Distribución por día</h3><div class="chips">'+days+'</div><h3 style="margin-top:18px">Contenido registrado</h3>'+d.content.map(x=>'<details class="admin-editor"><summary>'+esc(x.title)+' <span class="muted">· '+esc(x.kind)+' · '+(x.day===null?'General':'Día '+x.day)+(x.week?' · Semana '+x.week:'')+'</span></summary><label>Título<input data-content-title="'+x.id+'" value="'+esc(x.title)+'"></label><label>Descripción<textarea data-content-description="'+x.id+'" rows="2">'+esc(x.description||'')+'</textarea></label><label>Enlace / URL<input data-content-url="'+x.id+'" value="'+esc(x.url||'')+'"></label><label>Contenido / cuerpo<textarea data-content-body="'+x.id+'" rows="4">'+esc(x.body||'')+'</textarea></label><label>Fecha de liberación (ISO)<input data-content-release="'+x.id+'" value="'+esc(x.release_at||'')+'" placeholder="2027-01-04T06:00:00Z"></label><button data-content-save="'+x.id+'">Guardar cambios</button></details>').join('')+'<h3 style="margin-top:20px">Preguntas del diario</h3><p class="muted">Puedes corregir el texto o la fecha de liberación de cada pregunta.</p>'+d.prompts.map(x=>'<details class="admin-editor"><summary>Día '+x.day+' · '+esc(x.moment)+' · '+esc(x.title)+'</summary><label>Título<input data-prompt-title="'+x.day+'-'+x.moment+'" value="'+esc(x.title)+'"></label><label>Pregunta<textarea data-prompt-text="'+x.day+'-'+x.moment+'" rows="3">'+esc(x.prompt)+'</textarea></label><label>Fecha de liberación (ISO)<input data-prompt-release="'+x.day+'-'+x.moment+'" value="'+esc(x.release_at||'')+'"></label><button data-prompt-save="'+x.day+'-'+x.moment+'">Guardar pregunta</button></details>').join('')+'</section>'+imageFramePanel()+'<section class="card"><h2>Seguimiento y evaluaciones</h2><p class="muted">Se muestran métricas y estado de evaluaciones, nunca las respuestas privadas del diario.</p><p>'+d.logs.length+' registros de hábitos · '+d.assessments.length+' evaluaciones guardadas.</p></section></div>';
+ return '<div class="admin-shell"><div class="eyebrow">ESPACIO PRIVADO · ADMINISTRADORA</div><h1>Centro de administración</h1><p class="sub">Control de participantes, planes y contenido de RETOmando.</p><div class="metric-grid"><div class="metric"><strong>'+d.users.length+'</strong><span>Cuentas registradas</span></div><div class="metric"><strong>'+active+'</strong><span>Accesos activos</span></div><div class="metric"><strong>'+pending+'</strong><span>Planes por revisar</span></div></div>' +'<section class="card" id="admin-notice-panel"><div class="row"><h2>Avisos</h2><button type="button" class="alt" id="admin-notice-refresh">Actualizar</button></div><div id="admin-notice-content" aria-live="polite"></div></section>'+vNutritionAudit()+'<section class="card"><h2>Participantes y accesos</h2><p class="muted">Puedes activar, pausar o cancelar accesos y corregir el plan asignado. Los cambios requieren confirmación.</p>'+(people||'<p class="muted">Aún no hay cuentas registradas.</p>')+'</section><section class="card"><h2>Auditoría de contenido</h2><p class="muted">'+d.content.length+' elementos de contenido · '+d.prompts.length+' preguntas de diario en '+promptDays+' días.</p><div class="chips">'+kindList+'</div><h3 style="margin-top:18px">Distribución por día</h3><div class="chips">'+days+'</div><h3 style="margin-top:18px">Contenido registrado</h3>'+d.content.map(x=>'<details class="admin-editor"><summary>'+esc(x.title)+' <span class="muted">· '+esc(x.kind)+' · '+(x.day===null?'General':'Día '+x.day)+(x.week?' · Semana '+x.week:'')+'</span></summary><label>Título<input data-content-title="'+x.id+'" value="'+esc(x.title)+'"></label><label>Descripción<textarea data-content-description="'+x.id+'" rows="2">'+esc(x.description||'')+'</textarea></label><label>Enlace / URL<input data-content-url="'+x.id+'" value="'+esc(x.url||'')+'"></label><label>Contenido / cuerpo<textarea data-content-body="'+x.id+'" rows="4">'+esc(x.body||'')+'</textarea></label><label>Fecha de liberación (ISO)<input data-content-release="'+x.id+'" value="'+esc(x.release_at||'')+'" placeholder="2027-01-04T06:00:00Z"></label><button data-content-save="'+x.id+'">Guardar cambios</button></details>').join('')+'<h3 style="margin-top:20px">Preguntas del diario</h3><p class="muted">Puedes corregir el texto o la fecha de liberación de cada pregunta.</p>'+d.prompts.map(x=>'<details class="admin-editor"><summary>Día '+x.day+' · '+esc(x.moment)+' · '+esc(x.title)+'</summary><label>Título<input data-prompt-title="'+x.day+'-'+x.moment+'" value="'+esc(x.title)+'"></label><label>Pregunta<textarea data-prompt-text="'+x.day+'-'+x.moment+'" rows="3">'+esc(x.prompt)+'</textarea></label><label>Fecha de liberación (ISO)<input data-prompt-release="'+x.day+'-'+x.moment+'" value="'+esc(x.release_at||'')+'"></label><button data-prompt-save="'+x.day+'-'+x.moment+'">Guardar pregunta</button></details>').join('')+'</section>'+imageFramePanel()+'<section class="card"><h2>Seguimiento y evaluaciones</h2><p class="muted">Se muestran métricas y estado de evaluaciones, nunca las respuestas privadas del diario.</p><p>'+d.logs.length+' registros de hábitos · '+d.assessments.length+' evaluaciones guardadas.</p></section></div>';
 }
 async function saveAdminPrompt(key){
  const [day,moment]=key.split('-'),value=attr=>document.querySelector('['+attr+'="'+key+'"]')?.value??'';
@@ -7430,14 +7513,14 @@ async function saveAdminPlan(id){
  const goal=document.querySelector('[data-admin-goal="'+id+'"]').value,kcal=Number(document.querySelector('[data-admin-kcal="'+id+'"]').value);if(!kcal)return say('Selecciona un nivel de plan.');
  if(!confirm('¿Confirmas asignar '+goal.toUpperCase()+' · '+kcal+' kcal a '+adminUserName(id)+'?'))return;
  const {error}=await sb.from('nutrition_assignments').upsert({user_id:id,program_id:PID,goal,plan_code:goal+'-'+kcal,energy_target_kcal:kcal,status:'assigned',assigned_by:user.id,assigned_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
- if(error)return say('No se pudo guardar el plan: '+error.message);say('Plan actualizado.');await loadAdminData();draw();
+ if(error)return say('No se pudo guardar el plan: '+error.message);say('Plan actualizado.');await loadAdminData();await refreshAdminNotices();draw();
 }
 async function saveAdminAccess(id){
  const status=document.querySelector('[data-admin-status="'+id+'"]').value,en=adminData.enrollments.find(x=>x.user_id===id);
  if(!confirm((en?'¿Confirmas cambiar':'¿Confirmas dar')+' el acceso de '+adminUserName(id)+' a '+status+'?'))return;
  const payload={user_id:id,program_id:PID,status,granted_at:en?.granted_at||new Date().toISOString()};
  const result=en?await sb.from('enrollments').update({status}).eq('id',en.id).select('id,status').single():await sb.from('enrollments').insert(payload).select('id,status').single();const error=result.error;
- if(error){alert('No se pudo actualizar el acceso: '+error.message);return;}say('Acceso actualizado.');await loadAdminData();draw();
+ if(error){alert('No se pudo actualizar el acceso: '+error.message);return;}say('Acceso actualizado.');await loadAdminData();await refreshAdminNotices();draw();
 }
 function setupMobileMore(){
  const nav=$('tabs');let more=$('mobile-more'),panel=$('mobile-more-panel');
@@ -7459,7 +7542,7 @@ function draw(){
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
     + {hoy:vHoyRedesigned, miniretos:vMini, assess:vAssess, min:vMin, alimentacion:vAlimentacion, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg, admin:vAdmin}[tab]();
   if(isAdmin&&tab==='admin'){
-    setupAdminMenu();
+    setupAdminMenu();bindAdminNoticePanel();
     $('v').querySelectorAll('[data-admin-access]').forEach(b=>{b.type='button';b.onclick=async()=>{b.disabled=true;try{await saveAdminAccess(b.dataset.adminAccess);}catch(e){alert('No se pudo actualizar el acceso: '+e.message);}finally{b.disabled=false;}};});
     $('v').querySelectorAll('[data-content-save]').forEach(b=>b.onclick=()=>saveAdminContent(b.dataset.contentSave));
     $('v').querySelectorAll('[data-prompt-save]').forEach(b=>b.onclick=()=>saveAdminPrompt(b.dataset.promptSave));
@@ -7565,7 +7648,7 @@ async function run(){
   }
   if(recoveryMode||epoch!==recoveryEpoch)return;
   user = u;
-  if (!user) { access=false;enrolled=false;PREV=false;nutritionIntake=null;nutritionAssignment=null;assessments={};tab='hoy';isAdmin=false;document.getElementById('nutrition-audit')?.remove();$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy'; $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
+  if (!user) { access=false;enrolled=false;PREV=false;nutritionIntake=null;nutritionAssignment=null;assessments={};tab='hoy';isAdmin=false;resetAdminNotices();document.getElementById('nutrition-audit')?.remove();$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy'; $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
   $('login').classList.add('hidden'); $('app').classList.remove('hidden');
   $('gate').classList.add('hidden');$('main').classList.add('hidden');$('nutrition-onboarding').classList.add('hidden');
   const [adm, en, program, ci, pr, jo, hl, wa, mc] = await Promise.all([
@@ -7584,6 +7667,7 @@ async function run(){
   if (jo.error) return say('No se pudo cargar el diario: '+jo.error.message);
   if (wa.error) return say('No se pudieron cargar las evaluaciones: '+wa.error.message); if (mc.error) return say('No se pudieron cargar tus mini retos: '+mc.error.message);
   isAdmin = !!adm.data;
+  if(!isAdmin)resetAdminNotices();
   if(!isAdmin){$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy';document.getElementById('nutrition-audit')?.remove();}
   await loadSharedImageFrames();
   if(recoveryMode||epoch!==recoveryEpoch)return;
@@ -7610,7 +7694,7 @@ async function run(){
   $('main').classList.toggle('hidden',!ok||needsNutritionOnboarding);
   if(needsNutritionOnboarding)return;
   if(mustAssess())tab='assess';else if(tab==='assess'&&assessments.initial&&today<22)tab='hoy';
-  if (ok) { if(isAdmin){await loadAdminData();if(recoveryMode||epoch!==recoveryEpoch)return;if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw(); }
+  if (ok) { if(isAdmin){await loadAdminData();if(recoveryMode||epoch!==recoveryEpoch)return;if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw();if(isAdmin)void refreshAdminNotices(); }
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!PREV&&!recoveryMode&&today!==dayNum())start();});
 if(recoveryMode){showRecovery();void validateRecovery();}else start();
