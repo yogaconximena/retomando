@@ -466,6 +466,10 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 <style>
 .yoga-week{margin-top:22px}.yoga-week>h3{margin:0 0 10px}.yoga-embed{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:10px;background:#302c26}.yoga-embed iframe{display:block;width:100%;height:100%;border:0}.yoga-external{display:block;margin-top:9px;color:var(--brown);font-size:12px;text-decoration:underline}.yoga-pending{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:10px}.yoga-pending p{margin:5px 0 0}.yoga-verify{background:#f8eadb;padding:8px;border-radius:8px}
 </style>
+<style>
+#tabs button:disabled {opacity:.48;cursor:not-allowed}
+@media print {body{background:white!important} header,#tabs,#days,#out,#msg, button, .admin-preview-bar {display:none!important} #app,#main,#v{display:block!important} .card{break-inside:avoid;box-shadow:none!important} .welcome-hero{max-height:180px;object-fit:cover} }
+</style>
 </head>
 <body>
 <main>
@@ -508,10 +512,8 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
       <h2 style="margin-top:6px">Antes de comenzar, cuéntanos un poco sobre ti</h2>
       <p class="muted">Completa esta valoración dentro de tu sesión. Con esta información podremos recomendarte una planeación adecuada a tus objetivos y necesidades.</p>
     <div id="signup-nutrition" class="signup-nutrition">
-      <div class="signup-divider"></div>
-      <div class="eyebrow">TU PUNTO DE PARTIDA</div>
-      <h3>Cuéntanos un poco sobre ti</h3>
-      <p class="muted">Esta valoración forma parte de la creación de tu cuenta. Con ella podremos recomendarte automáticamente la planeación más adecuada.</p>
+
+      <p class="muted">Paso 1 de 2 · Valoración nutricional. Después completarás tu encuesta de bienestar.</p>
       <label for="su-goal">¿Qué te gustaría trabajar?</label>
       <select id="su-goal" required><option value="">Selecciona tu objetivo</option><option value="ae">Alimentación equilibrada</option><option value="be">Bienestar y energía</option><option value="cc">Composición corporal</option></select>
       <div class="nutrition-fields">
@@ -533,6 +535,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
         <label>¿Has tenido dificultades importantes con tu relación con la comida o un TCA?<select id="su-ed" required><option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí / prefiero hablarlo en privado</option></select></label>
       </div>
 
+      </div>
       <button id="save-first-nutrition" type="button">Guardar valoración y continuar</button>
       <p class="muted">Tus respuestas se guardan de forma privada en tu cuenta.</p>
     </section>
@@ -564,8 +567,7 @@ function renderAuth(){
   $('auth-name').classList.toggle('hidden', !signup);
   $('auth-name-label').classList.toggle('hidden', !signup);
   $('auth-name').required = signup;
-  $('signup-nutrition').classList.toggle('hidden', !signup);
-  $('signup-nutrition').querySelectorAll('input,select,textarea').forEach(el=>{el.disabled=!signup;el.required=signup&&['su-goal','su-age','su-sex','su-weight','su-height','su-activity','su-pattern','su-preg','su-lact','su-condition','su-ed'].includes(el.id);});
+
   $('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
   $('auth-submit').textContent = signup ? 'Crear cuenta' : 'Entrar';
   $('auth-toggle').textContent = signup ? 'Ya tengo una cuenta' : 'Crear una cuenta nueva';
@@ -576,16 +578,12 @@ async function submitAuth(){
   const password = $('auth-password').value;
   const name = $('auth-name').value.trim();
   if(!email || !password || (authMode==='signup' && !name)) return say('Completa los campos para continuar.');
+  if(!$("auth-email").checkValidity())return $("auth-email").reportValidity();
   if(password.length < 8) return say('La contraseña debe tener al menos 8 caracteres.');
   $('auth-submit').disabled = true;
   try {
     if(authMode==='signup'){
-      const signupNutrition=$('signup-nutrition'),invalidSignup=signupNutrition.querySelector(':invalid');
-      if(invalidSignup){invalidSignup.reportValidity();return;}
-      const val=id=>$('su-'+id).value;
-      const intake={goal:val('goal'),age:+val('age'),equation_sex:val('sex'),weight:+val('weight'),height:+val('height'),activity:+val('activity'),pattern:val('pattern'),allergies:val('allergies'),avoid:val('avoid'),pregnancy:val('preg'),lactation:val('lact'),condition:val('condition'),medications:val('meds'),ed_history:val('ed')};
-      if(!intake.goal||!intake.age||!intake.equation_sex||!intake.weight||!intake.height||!intake.activity||!intake.pattern||!intake.pregnancy||!intake.lactation||!intake.condition||!intake.ed_history)return say('Completa tu valoración inicial para crear la cuenta.');
-      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,nutrition_intake:intake},emailRedirectTo:window.location.origin+window.location.pathname}});
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:window.location.origin+window.location.pathname}});
       if(error) return say('No se pudo crear la cuenta: '+error.message);
       if(data.session){ say('Cuenta creada. Ya puedes continuar.'); await start(); }
       else say('Te enviamos un correo para confirmar tu cuenta. Confírmalo y después inicia sesión aquí.');
@@ -6153,6 +6151,28 @@ function bindFrameDrag(root){root.querySelectorAll('[data-frame-drag]').forEach(
 async function saveImageFrame(id){if(!isAdmin||!user){say('Solo la administradora puede guardar encuadres.');return;}const v={...IMAGE_FRAME_DEFAULT,...(imageFrameDraft[id]||imageFrameValue(id))};const {error}=await sb.from('site_image_frames').upsert({image_key:id,x:Math.round(v.x),y:Math.round(v.y),zoom:Number(v.zoom.toFixed(2)),updated_by:user.id,updated_at:new Date().toISOString()},{onConflict:'image_key'});if(error){console.error(error);say('No se pudo guardar el encuadre: '+error.message);return;}sharedImageFrames[id]={x:Math.round(v.x),y:Math.round(v.y),zoom:Number(v.zoom.toFixed(2))};const all=readImageFrames();all[id]=sharedImageFrames[id];localStorage.setItem(imageFrameKey(),JSON.stringify(all));delete imageFrameDraft[id];say('Encuadre guardado para todas las personas.');draw();}
 
 const dayNum = () => Math.floor((Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:TZ})) - Date.parse(START)) / 864e5) + 1;
+const challengeReadOnly=()=>!access||(!PREV&&(today<1||today>=22));
+const stageUnlocked=w=>PREV||isAdmin||today>=1+(w-1)*7;
+const nutritionWeekOpen=(w,d=today)=>PREV||isAdmin||w===1||d>=1+(w-1)*7-3;
+const latestNutritionWeek=(d=today)=>[1,2,3].filter(w=>w===1||d>=1+(w-1)*7-3).pop()||1;
+let selectedNutritionWeek=null;
+const mustAssess=()=>!isAdmin&&access&&today<22&&!!nutritionIntake&&!assessments.initial;
+function tabAllowed(t){
+ if(isAdmin||PREV)return true;
+ if(!access)return enrolled&&['hoy','diario','prog','assess'].includes(t);
+ if(mustAssess())return t==='assess';
+ if(today<1)return ['hoy','alimentacion','diario','assess'].includes(t);
+ return t!=='admin'&&!(today>=22&&t==='min');
+}
+function goTab(t){
+ if(!tabAllowed(t))return say('Esta sección se habilita al comenzar el reto el 4 de enero.');
+ tab=t;
+ if(t==='alimentacion')selectedNutritionWeek=null;
+ if(t==='mov'){movementWeek=Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));movementSelectedDay=(movementWeek-1)*7+1;}
+ if(t==='afirmaciones'){affirmWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today)))));selectedAffirmation=AF[affirmWeekSel][0];}
+ if(t==='meditaciones')medWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today)))));
+ draw();
+}
 const done = r => r ? RINGS.filter(([k]) => r[k]).length : 0;
 const act = r => !!r && (r.joker || r.minimum || done(r) > 0 || r.mini_challenge);
 const wk = n => Math.floor((n-1)/7);
@@ -6195,7 +6215,7 @@ const link = x => '<div class="card"><b>'+esc(x.title)+'</b>'+(x.description?'<p
 const NAV_TABS = [['hoy','Hoy'],['miniretos','Mini retos'],['alimentacion','Alimentación'],['mov','Movimiento'],['box','Guías y herramientas'],['afirmaciones','Afirmaciones'],['meditaciones','Meditaciones'],['diario','Diario'],['prog','Progreso']];
 const NAV_ICONS = {miniretos:'<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/>',alimentacion:'<path d="M4 3v7m4-7v7M6 3v18M17 3c-2 3-2 7 0 9h3V3M18.5 12v9"/>',hoy:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',mov:'<path d="M3 12h18M6 8v8m12-8v8M9 6v12m6-12v12"/>',box:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',afirmaciones:'<path d="m12 3 1.5 6.5L20 11l-6.5 1.5L12 19l-1.5-6.5L4 11l6.5-1.5L12 3Z"/>',meditaciones:'<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/>',diario:'<path d="M5 4h14v16H7a2 2 0 0 1-2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',prog:'<path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>'};
 $('tabs').innerHTML = [...NAV_TABS,...(isAdmin?[['admin','Administración']]:[])].map(([t,n]) => `<button data-t="${t}"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[t]}</svg></span><span>${n}</span></button>`).join('');
-$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab=b.dataset.t; if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';libraryTab='guides';} if(tab==='miniretos')miniWeekView=Math.max(1,Math.min(3,wk(Math.min(21,Math.max(1,today)))+1)); if(tab==='afirmaciones'){affirmWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today>=22?21:today)))));selectedAffirmation=AF[affirmWeekSel][0];} if(tab==='meditaciones'&&!PREV)medWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today))))); draw(); });
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab=b.dataset.t; if(!tabAllowed(b.dataset.t)){tab='hoy';draw();return;} if(tab==='alimentacion')selectedNutritionWeek=null; if(tab==='mov'){movementWeek=Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));movementSelectedDay=(movementWeek-1)*7+1;} if(tab==='box'){boxView='library';selectedGuide='';selectedTool='';libraryTab='guides';} if(tab==='miniretos')miniWeekView=Math.max(1,Math.min(3,wk(Math.min(21,Math.max(1,today)))+1)); if(tab==='afirmaciones'){affirmWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today>=22?21:today)))));selectedAffirmation=AF[affirmWeekSel][0];} if(tab==='meditaciones'&&!PREV)medWeekSel=Math.max(0,Math.min(2,wk(Math.min(21,Math.max(1,today))))); draw(); });
 $('out').onclick = async () => { await sb.auth.signOut(); start(); };
 $('auth-submit').onclick = submitAuth;
 $('auth-toggle').onclick = () => { authMode = authMode==='signup' ? 'login' : 'signup'; renderAuth(); };
@@ -6254,7 +6274,7 @@ function vWelcome(){
   return `<div class="card welcome-intro"><img class="welcome-hero" data-frame-image="welcome-cover" src="assets/guias/portada-inicio.webp" onerror="this.onerror=null;this.src='assets/guias/pausa-y-descanso.webp'" alt="Cuaderno, tapete de yoga, agua y fruta en un espacio cálido" fetchpriority="high">
     <div class="muted">DÍA 0 · TU PUNTO DE PARTIDA</div>
     <h2 style="margin-top:6px">¡Bienvenida a RETOmando nuevos hábitos!</h2>
-    <p>¡Qué emoción que estés aquí! Hoy comienza una experiencia de 21 días para hacer una pausa, reconectar contigo y darle un nuevo espacio a esos hábitos que te ayudan a sentirte bien.</p>
+    <p>¡Qué emoción que estés aquí! El 4 de enero comienza una experiencia de 21 días para hacer una pausa, reconectar contigo y darle un nuevo espacio a esos hábitos que te ayudan a sentirte bien.</p>
     <p>Durante estos 21 días vas a trabajar hábitos concretos de alimentación, movimiento, descanso y bienestar emocional. Cada etapa está pensada para ayudarte a construir una rutina que puedas sostener y llevar a tu vida cotidiana.</p>
     <h3 style="margin-top:18px">Las tres etapas del reto</h3>
     <div class="welcome-stage"><b>INICIA</b><p>Da el primer paso, crea espacio para ti y comienza a incorporar pequeños cambios.</p></div>
@@ -6269,16 +6289,18 @@ function vWelcome(){
   <div class="card">
     <h2 style="margin-top:0">Antes de comenzar…</h2>
     <p>Te invito a hacer tres cosas:</p>
-    <ol><li>Revisa las secciones de la app para familiarizarte con ellas.</li><li>Elige tu objetivo y conoce tu plan de alimentación.</li><li>Regálate un momento para pensar qué te gustaría conseguir o experimentar durante estos 21 días.</li></ol>
+    <ol><li>Conoce tu plan y organiza tus compras para la primera semana.</li><li>Completa tu valoración inicial y explora tu espacio de bienvenida.</li><li>Regálate un momento para pensar qué te gustaría conseguir o experimentar durante estos 21 días.</li></ol>
     <p>Y, sobre todo, recuerda:</p>
     <p></p>
     <p><b>Cada pequeño paso cuenta. Cada día es una nueva oportunidad para elegirte.</b></p>
     <p>¡Qué gusto acompañarte en este proceso!</p>
     <p class="af">Inicia, fortalece e integra. Este espacio es para ti.</p>
   </div>
+  <div class="card"><h2>Prepara tu primera semana</h2><p>Consulta tu planeación, recetas y lista del súper antes de comenzar. El resto de las actividades se desbloqueará el 4 de enero.</p><button data-go="alimentacion">Ver mi alimentación</button></div>
   ${p ? `<div class="card"><div class="muted">Tu primera reflexión</div><h2 style="margin-top:4px">${esc(p.title)}</h2><p>${esc(p.prompt)}</p><textarea id="t-welcome" rows="7" ${access?'':'disabled'} placeholder="Tu reflexión se guarda en tu cuenta.">${esc(saved)}</textarea>${access?'<button id="save-welcome">Guardar reflexión</button>':'<p class="muted">Puedes consultar tu reflexión guardada. La edición está cerrada.</p>'}</div>` : '<div class="card">La reflexión inicial estará disponible cuando Ximena active tu acceso.</div>'}`;
 }
 async function saveWelcome(){
+  if(!access||(!PREV&&today>=1))return say('La reflexión inicial está en consulta.');
   const a=$('t-welcome').value;
   const {error}=await sb.from('journal_entries').upsert({user_id:user.id,program_id:PID,day:0,moment:'special',answer:a,updated_at:new Date().toISOString()},{onConflict:'user_id,program_id,day,moment'});
   if(error) return say('No se pudo guardar: '+error.message);
@@ -6286,6 +6308,7 @@ async function saveWelcome(){
 }
 function miniWeekStatus(week){const n=dayNum(),start=(week-1)*7+1;if(PREV)return {open:true,label:'Vista de administradora'};if(n<start)return {open:false,label:'La elección abre el lunes de esta semana.'};if(n<=start+2)return {open:true,label:'Puedes elegir o cambiar tu reto hasta el miércoles.'};return {open:false,label:'La elección de esta semana ya está cerrada.'};}
 function vMini(){const week=miniWeekView,selected=miniSelections[week],opts=MINI_CHALLENGE_OPTIONS[week-1],status=miniWeekStatus(week),canChoose=status.open&&access,stages=['INICIA','FORTALECE','INTEGRA'];return '<section class="card"><div class="eyebrow">UN PEQUEÑO PASO A LA VEZ</div><h1>Mini retos semanales</h1><p class="muted">Elige un hábito concreto para acompañarte durante siete días. Puedes cambiar de opción hasta el miércoles; después, tu elección queda fija hasta terminar la semana.</p><div class="mini-week-switch">'+stages.map((w,i)=>'<button class="alt '+(week===i+1?'active':'')+'" data-mini-week="'+(i+1)+'">Semana '+(i+1)+' · '+w+'</button>').join('')+'</div><div class="mini-status">'+status.label+(selected?' Ya elegiste un reto para esta semana.':'')+'</div>'+(selected?'<div class="mini-selected-card"><div class="eyebrow">TU RETO ELEGIDO · '+stages[week-1]+'</div><h3>'+esc(opts.find(x=>x.id===selected.challenge_id)?.title||'Reto elegido')+'</h3><p>'+esc(opts.find(x=>x.id===selected.challenge_id)?.description||'')+'</p><p><b>Durante esta semana:</b> practica este hábito a tu ritmo y registra cada día que lo realices.</p></div>':'<p class="muted">'+(status.open?'Todavía no has elegido un mini reto para esta semana.':'No hay una elección guardada para esta semana.')+'</p>')+'<h2>Elige tu mini reto</h2><div class="mini-challenge-grid">'+opts.map((x,i)=>'<article class="mini-challenge-option '+(selected?.challenge_id===x.id?'selected':'')+'"><div class="eyebrow">OPCIÓN '+(i+1)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p>'+(selected?.challenge_id===x.id?'<button class="alt" disabled>Tu elección</button>':canChoose?'<button data-mini-select="'+x.id+'">'+(selected?'Cambiar a este reto':'Elegir este reto')+'</button>':'<button class="alt" disabled>Elección cerrada</button>')+'</article>').join('')+'</div></section>';} function vHoyRedesigned(){
+  if(today>=22)return vCierre();
   if (today < 1) {
     return vWelcome() + (assessments.initial
       ? '<div class="card"><b>Tu evaluación inicial</b><p class="muted">Tu punto de partida ya quedó guardado. Puedes consultarlo desde aquí.</p><button data-go="assess">Consultar evaluación</button></div>'
@@ -6521,11 +6544,19 @@ function nutritionGuidanceAuditMarkup(g){
  return Object.entries(g.mealTimes||{}).map(([k,rows])=>'<h3>'+esc(labels[k]||k)+'</h3>'+auditList(rows)).join('')+'<h3>Generales</h3>'+auditList(g.general||[]);
 }
 function vAlimentacion(){
+ const chosenWeek=selectedNutritionWeek||nutritionGuidanceWeek(today);
+ const week=Math.min(3,Math.max(1,chosenWeek));
+ const weekNav='<div class="card"><h2>Semanas de alimentación</h2><p class="muted">La siguiente planeación se habilita el viernes anterior para que prepares tus compras.</p><div class="row" style="flex-wrap:wrap">'+[1,2,3].map(w=>'<button class="'+(week===w?'':'alt')+'" data-nutrition-week="'+w+'" '+(nutritionWeekOpen(w)?'':'disabled')+'>Semana '+w+(nutritionWeekOpen(w)?'':' · '+(w===2?'8 ene':'15 ene'))+'</button>').join('')+'</div></div>';
+ if(!nutritionWeekOpen(week)){selectedNutritionWeek=null;return weekNav;}
  const assigned=nutritionAssignment?.status==='assigned';
  const goal=nutritionAssignment?.goal||nutritionIntake?.goal||'ae';
  const kcal=String(nutritionAssignment?.energy_target_kcal||'');
  const levelIndex=({1400:1,1600:2,1800:3,2000:4})[Number(kcal)]||1;
  const goalName=NUTRITION_GOALS.find(o=>o.id===goal)?.name||'Tu plan';
+ if(assigned&&Number(nutritionMenus?.week||1)!==week){
+ const staged=goal==='be'?nutritionGuidanceForWeek(goal,week,nutritionGuidance||NUTRITION_INLINE_DATA.guidance):null;
+ return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación · '+esc(goalName)+'</h1>'+weekNav+'<section class="card"><h2>Semana '+week+' · Planeación pendiente de cargar</h2><p>Tu nutrióloga está preparando las recetas, cantidades y lista del súper de esta semana. No se mostrará un menú de otra semana como si fuera el actual.</p><button data-nutrition-week="1" class="alt">Consultar semana 1</button></section>'+(staged?'<section class="card"><h2>Indicaciones y Recomendaciones · Semana '+week+'</h2>'+nutritionGuidanceAuditMarkup(staged)+'</section>':'');
+ }
  const eq=assigned?nutritionEquivalences?.[goal]?.[kcal]?.equivalents:null;
  const menuDays=assigned?nutritionMenus?.plans?.[goal]?.[kcal]?.days:null;
  const dayNames=nutritionMenus?.weekdays||['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
@@ -6577,7 +6608,7 @@ function vAlimentacion(){
 
  const shoppingData=assigned?(goal==='be'?nutritionShoppingBe:goal==='ae'?nutritionShoppingAe:nutritionShoppingCc):null;
  let bought=[];
- const shoppingKey='retomando-super-'+(user?.id||'usuario')+'-'+goal+'-semana1';
+ const shoppingKey='retomando-super-'+(user?.id||'usuario')+'-'+goal+'-semana'+week;
  try{bought=JSON.parse(localStorage.getItem(shoppingKey)||'[]');}catch(e){bought=[];}
  const shoppingTotal=shoppingData?shoppingData.categories.reduce((n,c)=>n+c[1].length,0):0;
  const shoppingCard=shoppingData?'<section id="lista-super" class="card nutrition-shopping-card"><div class="section-kicker">ORGANIZA TU COMPRA</div><div class="row"><div><h2>Lista del súper</h2><p class="muted">Marca lo que ya tienes en casa o lo que ya compraste.</p></div><div class="shopping-count"><b data-shopping-count>'+bought.length+' / '+shoppingTotal+'</b><span>listos</span></div></div><div class="shopping-progress"><i data-shopping-progress style="width:'+(shoppingTotal?Math.min(100,bought.length/shoppingTotal*100):0)+'%"></i></div><div class="shopping-categories">'+shoppingData.categories.map(([cat,rows],ci)=>'<details class="shopping-category" '+(ci===0?'open':'')+'><summary><span>'+esc(cat)+'</span><small>'+rows.length+' productos</small></summary><div class="shopping-items">'+rows.map((row,ri)=>{
@@ -6591,7 +6622,7 @@ function vAlimentacion(){
  const subGroups=nutritionGroupsForMeal(goal,firstMeal);
  const subCard=assigned?'<section id="intercambios" class="card"><div class="section-kicker">FLEXIBILIDAD</div><h2>Equivalentes por tiempo de comida</h2><p class="muted">Selecciona un tiempo de comida para ver los grupos y el número de equivalentes que te corresponden. Después elige un grupo para consultar con qué alimentos puedes intercambiarlo.</p><label for="nutrition-eq-meal">Tiempo de comida</label><select id="nutrition-eq-meal">'+mealKeys.map(k=>'<option value="'+k+'">'+mealNames[k]+'</option>').join('')+'</select><div id="nutrition-eq-table">'+nutritionMealEquivalenceTable(goal,firstMeal)+'</div><p class="equivalent-portion-key"><b>Porciones:</b> cada alimento de la lista representa 1 equivalente. Si tu comida indica 2 equivalentes, conserva esa cantidad al hacer el intercambio.</p><label for="nutrition-sub-group">Grupo que quieres intercambiar</label><select id="nutrition-sub-group">'+subGroups.map(name=>'<option value="'+name+'">'+name+'</option>').join('')+'</select><p id="nutrition-sub-count" class="muted">'+(subGroups.length?('En '+mealNames[firstMeal].toLowerCase()+': '+(eq?.[subGroups[0]]?.[firstMeal]||0)+' equivalente(s) de '+(subGroups[0]||'')+'.'):'No hay grupos asignados a este tiempo de comida.')+'</p><ul id="nutrition-sub-options" class="nutrition-guidance">'+nutritionSubstitutionOptions(goal,subGroups[0]||'')+'</ul><p class="muted">Las cantidades escritas junto a cada alimento son la porción equivalente, no la cantidad total de toda tu comida.</p></section>':'';
  const eqCard='';
- const guidanceWeek=nutritionGuidanceWeek(isAdmin&&PREV?today:dayNum());
+ const guidanceWeek=week;
  const pdfGuidance=nutritionGuidanceForWeek(goal,guidanceWeek,nutritionGuidance||NUTRITION_INLINE_DATA.guidance);
  const mealLabels={breakfast:'Desayuno',lunch:'Comida',snack:'Colación 2',dinner:'Cena'};
  let guidance='';
@@ -6605,7 +6636,7 @@ function vAlimentacion(){
  const statusCard=assigned?'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>'+esc(goalName)+'</h2><p>Tu planeación está lista. Encuentra aquí tus comidas, recetas, porciones y recomendaciones para acompañar tu proceso.</p><div class="nutrition-hero-note">Una semana organizada, con espacio para disfrutar y adaptar tus comidas.</div></section>':'<section class="card nutrition-assigned-hero"><div class="section-kicker">TU PLAN DE ALIMENTACIÓN</div><h2>Estamos preparando tu recomendación</h2><p>'+(nutritionIntake?'Tu valoración inicial ya está guardada.':'No encontramos una valoración inicial asociada a esta cuenta.')+'</p><p class="muted">'+esc(nutritionAssignment?.review_reason||'Si tu valoración requiere una revisión profesional, te avisaremos antes de liberar un plan.')+'</p></section>';
  const jumpItems=[menuCard?['plan-semanal','Planeación']:null,recipeBookCard?['recetario','Recetario']:null,guidanceCard?['recomendaciones','Indicaciones y Recomendaciones']:null,subCard?['intercambios','Intercambios']:null,shoppingCard?['lista-super','Lista del súper']:null].filter(Boolean);
  const jumpNav=jumpItems.length?'<nav class="nutrition-jump-nav" aria-label="Ir directamente a una sección">'+jumpItems.map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join('')+'</nav>':'';
- return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+statusCard+jumpNav+menuCard+recipeBookCard+guidanceCard+subCard+shoppingCard+admin;
+ return '<div class="eyebrow">TU ESPACIO DE ALIMENTACIÓN</div><h1>Alimentación</h1><p class="sub">Un plan que acompaña tus objetivos, preferencias y vida cotidiana.</p>'+weekNav+statusCard+jumpNav+menuCard+recipeBookCard+guidanceCard+subCard+shoppingCard+admin;
 }
 async function saveNutritionIntake(ev){
  ev.preventDefault();const val=id=>document.getElementById('ni-'+id)?.value||'',goal=val('goal');
@@ -6618,24 +6649,19 @@ async function saveNutritionIntake(ev){
  nutritionIntake=intake;nutritionAssignment={...q,goal,energy_target_kcal:q.status==='assigned'?q.chosen:null};say(q.status==='assigned'?'Tu plan fue recomendado automáticamente.':'Tu valoración necesita revisión profesional antes de asignar un plan.');draw();
 }
 async function saveFirstNutritionIntake(){
+ if(!access||isAdmin)return say('Primero necesitas autorización para continuar.');
  const form=$('signup-nutrition');
  if(form&&!form.querySelectorAll('input,select,textarea').length)return;
  const required=['su-goal','su-age','su-sex','su-weight','su-height','su-activity','su-pattern','su-preg','su-lact','su-condition','su-ed'];
- for(const id of required){const el=$(id);if(!el||!el.value){el?.focus();el?.reportValidity?.();return say('Completa los campos obligatorios para continuar.');}}
+ for(const id of required){const el=$(id);if(!el||!el.value||!el.checkValidity()){el?.focus();el?.reportValidity?.();return say('Completa los campos obligatorios para continuar.');}}
  const val=id=>$(id)?.value?.trim()||'',goal=val('su-goal');
  const intake={goal,age:+val('su-age'),equation_sex:val('su-sex'),weight:+val('su-weight'),height:+val('su-height'),activity:+val('su-activity'),pattern:val('su-pattern'),allergies:val('su-allergies'),avoid:val('su-avoid'),pregnancy:val('su-preg'),lactation:val('su-lact'),condition:val('su-condition'),medications:val('su-meds'),ed_history:val('su-ed')};
  const button=$('save-first-nutrition');if(button){button.disabled=true;button.textContent='Guardando…';}
  try{
   const {error}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
   if(error)return say('No se pudo guardar tu valoración: '+error.message);
-  const q=calcNutrition(intake);
-  const {error:e}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
-  if(e)return say('Valoración guardada; no se pudo crear la recomendación: '+e.message);
-  nutritionIntake=intake;nutritionAssignment={...q,goal,energy_target_kcal:q.status==='assigned'?q.chosen:null};
-  $('nutrition-onboarding')?.classList.add('hidden');
-  $('main')?.classList.toggle('hidden',!(access||enrolled||isAdmin));
-  say(q.status==='assigned'?'Tu valoración se guardó y tu plan fue recomendado automáticamente.':'Tu valoración se guardó. Ximena revisará tus respuestas antes de asignar un plan.');
-  draw();
+  await run();
+  say(nutritionAssignment?.status==='assigned'?'Valoración guardada. Continúa con la encuesta inicial.':'Valoración guardada. Continúa con la encuesta inicial; Ximena revisará tu plan si es necesario.');
  }catch(e){say('No se pudo guardar tu valoración: '+(e.message||e));}
  finally{if(button){button.disabled=false;button.textContent='Guardar valoración y continuar';}}
 }
@@ -6655,20 +6681,18 @@ async function loadNutritionData(){
  nutritionRecipes = NUTRITION_RECIPE_DATA;
  nutritionRecipeErrors = {};
  const [i,a]=await Promise.all([sb.from('nutrition_intakes').select('goal,intake').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle()]);
- if(i.data?.intake&&a.data?.status!=='assigned'){
-  const intake={...i.data.intake,goal:i.data.goal}, q=calcNutrition(intake);
-  if(q.status==='assigned'){
-   const {error:upErr}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal:i.data.goal,plan_code:i.data.goal+'-'+q.chosen,energy_target_kcal:q.chosen,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:'assigned',review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
-   if(!upErr)a.data={goal:i.data.goal,plan_code:i.data.goal+'-'+q.chosen,energy_target_kcal:q.chosen,status:'assigned',review_reason:q.reason};
-  }
+ if(i.error||a.error)throw new Error('No se pudo consultar la valoración nutricional.');
+ if(access&&!isAdmin&&!i.data?.intake&&user.user_metadata?.nutrition_intake){
+   const intake=user.user_metadata.nutrition_intake,goal=intake.goal;
+   const {error}=await sb.from('nutrition_intakes').insert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()});
+   if(!error)i.data={goal,intake};
  }
- if(!i.data?.intake&&user.user_metadata?.nutrition_intake){
-  const intake=user.user_metadata.nutrition_intake, goal=intake.goal, q=calcNutrition(intake);
-  const {error:ie}=await sb.from('nutrition_intakes').upsert({user_id:user.id,program_id:PID,goal,intake,updated_at:new Date().toISOString()},{onConflict:'user_id'});
-  if(!ie){
-   const {error:ae}=await sb.from('nutrition_assignments').upsert({user_id:user.id,program_id:PID,goal,plan_code:q.chosen&&q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()},{onConflict:'user_id'});
-   if(!ae){i.data={goal,intake};a.data={goal,plan_code:q.chosen&&q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,status:q.status,review_reason:q.reason};}
-  }
+ if(access&&i.data?.intake&&!a.data){
+   const intake={...i.data.intake,goal:i.data.goal},q=calcNutrition(intake),goal=i.data.goal;
+   const payload={user_id:user.id,program_id:PID,goal,plan_code:q.status==='assigned'?goal+'-'+q.chosen:null,energy_target_kcal:q.status==='assigned'?q.chosen:null,bmr_kcal:q.bmr||null,tdee_kcal:q.tdee||null,deficit_percent:q.deficit??null,status:q.status,review_reason:q.reason,updated_at:new Date().toISOString()};
+   const result=await sb.from('nutrition_assignments').insert(payload).select('goal,plan_code,energy_target_kcal,status,review_reason').single();
+   if(!result.error)a.data=result.data;
+   else {const retry=await sb.from('nutrition_assignments').select('goal,plan_code,energy_target_kcal,status,review_reason').eq('user_id',user.id).eq('program_id',PID).maybeSingle();a.data=retry.data||null;if(!a.data)console.warn('Valoración guardada, asignación pendiente:',result.error.message);}
  }
  nutritionIntake=i.data?.intake?{...i.data.intake,goal:i.data.goal}:null;nutritionAssignment=a.data||null;adminNutritionRows=[];
  if(isAdmin){
@@ -6702,11 +6726,12 @@ function movementSprite(ex){if(!movementData||!Number.isInteger(ex.imageIndex))r
 function movementRoutineFor(day,mode){return movementData?.routines?.find(r=>r.day===day&&r.modality===mode);}
 function movementStrengthLibrary(){return movementStrengthLibraryRender();}
 function movementStrengthLibraryRender(){
+ if(!stageUnlocked(movementWeek)){movementWeek=Math.max(1,Math.min(3,Math.ceil(Math.max(1,today)/7)));movementSelectedDay=(movementWeek-1)*7+1;}
  if(!movementData){if(!movementDataLoading)loadMovementData();return '<section class="card movement-library-panel"><h2>Entrena a tu ritmo</h2><p class="muted">'+(movementDataError?esc(movementDataError):'Cargando rutinas ilustradas…')+'</p></section>';}
  const weeks=[['INICIA','Aprende los movimientos y encuentra una ejecución cómoda.'],['FORTALECE','Construye confianza y estabilidad con cuidado técnico.'],['INTEGRA','Integra lo aprendido y adapta cada ejercicio a tu energía.']],week=weeks[movementWeek-1]||weeks[0],modes=['PESO CORPORAL Y CALISTENIA','MANCUERNAS','LIGAS DE RESISTENCIA'],days=movementData.routines.filter(r=>r.week===movementWeek&&r.modality===movementStrengthMode),routine=movementRoutineFor(movementSelectedDay,movementStrengthMode),labels={1:'Tren superior',3:'Tren inferior',5:'Cuerpo completo',8:'Cuerpo completo',10:'Core',12:'Tren inferior',15:'Tren inferior',17:'Tren superior',19:'Cuerpo completo + core'};
  let h='<section class="movement-strength-shell"><div class="movement-strength-heading"><div class="muted">BIBLIOTECA DE FUERZA · 9 SESIONES</div><h2>Entrena a tu ritmo</h2><p>Elige el equipo y el nivel que se adapten a ti. No necesitas avanzar de nivel por semana: prioriza el control y una ejecución cómoda.</p></div><div class="movement-view-tabs">'+[['training','Mi entrenamiento'],['library','Biblioteca de ejercicios'],['learn','Aprende a entrenar'],['progress','Mi progreso']].map(([k,t])=>'<button data-mov-view="'+k+'" class="'+(movementStrengthView===k?'active':'')+'">'+t+'</button>').join('')+'</div>';
  if(movementStrengthView==='training'){
- h+='<div class="movement-week-tabs">'+weeks.map((w,i)=>'<button data-mov-week="'+(i+1)+'" class="'+(movementWeek===i+1?'active':'')+'">Semana '+(i+1)+' · '+w[0]+'</button>').join('')+'</div><div class="movement-stage-note"><b>'+week[0]+'</b><span>'+week[1]+'</span></div><div class="movement-day-grid">'+days.map(r=>'<button data-mov-day="'+r.day+'" class="movement-day-card '+(r.day===movementSelectedDay?'active':'')+'"><small>DÍA '+r.day+'</small><b>'+labels[r.day]+'</b><span>'+esc(r.title)+'</span></button>').join('')+'</div><div class="movement-mode-selector"><span>ELIGE TU EQUIPO</span><div>'+modes.map(m=>'<button data-mov-mode="'+m+'" class="'+(m===movementStrengthMode?'active':'')+'">'+(m.startsWith('PESO')?'Peso corporal':m==='MANCUERNAS'?'Mancuernas':'Ligas')+'</button>').join('')+'</div></div><p class="movement-level-note">Cada ficha incluye las variantes principiante, intermedia y avanzada. Abre <b>Ver ficha</b> para consultar las indicaciones de cada nivel.</p>';
+ h+='<div class="movement-week-tabs">'+weeks.map((w,i)=>'<button data-mov-week="'+(i+1)+'" class="'+(movementWeek===i+1?'active':'')+'" '+(stageUnlocked(i+1)?'':'disabled')+'>Semana '+(i+1)+' · '+w[0]+'</button>').join('')+'</div><div class="movement-stage-note"><b>'+week[0]+'</b><span>'+week[1]+'</span></div><div class="movement-day-grid">'+days.map(r=>'<button data-mov-day="'+r.day+'" class="movement-day-card '+(r.day===movementSelectedDay?'active':'')+'"><small>DÍA '+r.day+'</small><b>'+labels[r.day]+'</b><span>'+esc(r.title)+'</span></button>').join('')+'</div><div class="movement-mode-selector"><span>ELIGE TU EQUIPO</span><div>'+modes.map(m=>'<button data-mov-mode="'+m+'" class="'+(m===movementStrengthMode?'active':'')+'">'+(m.startsWith('PESO')?'Peso corporal':m==='MANCUERNAS'?'Mancuernas':'Ligas')+'</button>').join('')+'</div></div><p class="movement-level-note">Cada ficha incluye las variantes principiante, intermedia y avanzada. Abre <b>Ver ficha</b> para consultar las indicaciones de cada nivel.</p>';
  if(routine){const exs=routine.codes.map(c=>movementData.exercises.find(x=>x.code===c)).filter(Boolean);h+='<article class="movement-routine-feature"><small>SESIÓN · DÍA '+routine.day+' · '+week[0]+'</small><h3>'+esc(routine.title)+'</h3><p>'+esc(routine.focus)+'</p><div class="movement-routine-exercises">'+exs.map((x,i)=>'<div class="movement-routine-row"><b>'+(i+1)+'</b>'+movementSprite(x)+'<div><strong>'+esc(x.title)+'</strong><small>'+esc(x.area)+' · '+esc(x.dose)+'</small></div><button data-mov-exercise="'+x.code+'">Ver</button></div>').join('')+'</div><button class="btn movement-start-session" data-mov-start="'+routine.day+'">Comenzar sesión guiada</button></article>';}
  h+='<article class="movement-guidance-card"><small>SEGURIDAD · ANTES DE EMPEZAR</small><h3>Prepara un espacio seguro</h3><p>Usa un piso antideslizante y despeja el espacio. Comprueba que la silla o banco sean firmes y que las ligas no estén desgastadas. No improvises anclajes y elige una carga que puedas controlar.</p><p>Si tienes una condición de salud con restricciones, síntomas al esfuerzo, lesión reciente, dolor persistente, cirugía reciente, embarazo/posparto o limitaciones relevantes, solicita valoración individual antes de entrenar.</p><p>Detente ante dolor agudo o articular, pérdida de equilibrio, mareo, visión borrosa o falta de aire inusual. Ante dolor o presión de pecho, desmayo, dificultad respiratoria intensa o síntomas neurológicos repentinos, busca atención urgente.</p></article><article class="movement-guidance-card"><small>PREPARACIÓN · 4–5 MIN</small><h3>Calentamiento y activación</h3><p>Comienza con marcha suave y moviliza las regiones implicadas. Ensaya el primer movimiento sin carga.</p><ol><li><b>Marcha en el sitio · 60 s:</b> alterna los pies y acompaña con brazos. Eleva las rodillas solo hasta una altura cómoda; usa apoyo o marcha sentado si lo necesitas.</li><li><b>Círculos de hombros · 40 s:</b> lleva hombros arriba, atrás y abajo; después cambia de dirección. Mantén el cuello relajado y círculos pequeños.</li><li><b>Movilidad de tobillos · 20 s por lado:</b> sentado, extiende un pie y alterna punta hacia delante y hacia ti. No bloquees la rodilla.</li><li><b>Bisagra de cadera · 45 s:</b> manos en cadera, lleva glúteos atrás e inclina el tronco; vuelve con rodillas suaves y espalda natural.</li><li><b>Rotación torácica · 40 s:</b> manos cruzadas sobre el pecho, gira suavemente a cada lado sin forzar la zona lumbar.</li><li><b>Gato-vaca · 6–8 repeticiones:</b> en cuatro apoyos, redondea y extiende la espalda lentamente. Si molesta, hazlo sentado.</li></ol><p class="muted">Ajuste específico: superior = hombros y tórax; inferior = tobillos y bisagra; core = rotación torácica suave, gato-vaca y respiración; cuerpo completo = mezcla de marcha, cadera y hombros.</p></article><article class="movement-guidance-card"><small>RECUPERACIÓN · 3–5 MIN</small><h3>Vuelta a la calma y estiramientos</h3><p>Camina despacio y respira. Mantén cada estiramiento 15–30 s por lado, con tensión suave y sin rebotes.</p><ol><li><b>Hombro cruzado · 20 s por lado:</b> acerca un brazo por delante del pecho con ayuda del otro. No jales con fuerza.</li><li><b>Pecho en pared · 20 s por lado:</b> apoya una mano a altura cómoda y gira suavemente el tronco contrario. No fuerces el hombro.</li><li><b>Pantorrilla en pared · 20 s por lado:</b> manos en pared, un pie atrás con talón apoyado; flexiona la pierna delantera sin rebotes.</li><li><b>Cuádriceps con apoyo · 20 s por lado:</b> apoya una mano, flexiona una rodilla y sujeta el tobillo si llegas cómodamente. Omite si duele o pierdes equilibrio.</li><li><b>Isquiotibiales sentado · 20 s por lado:</b> extiende una pierna con talón en el piso e inclina ligeramente desde la cadera, sin forzar rodilla ni espalda.</li><li><b>Glúteos sentado · 20 s por lado:</b> cruza un tobillo sobre el muslo contrario e inclina un poco el tronco. No presiones la rodilla.</li></ol><p class="muted">No necesitas estirar hasta sentir dolor ni forzar articulaciones.</p></article>';
  }else if(movementStrengthView==='library'){
@@ -6728,7 +6753,7 @@ function movementRecordForm(){
 }
 function movementSectionTabs(){return '<nav class="movement-subnav" aria-label="Secciones de movimiento">'+[['registro','Mi registro'],['fuerza','Fuerza'],['yoga','Yoga'],['libre','Movimiento libre']].map(([k,t])=>'<button data-mov-section="'+k+'" class="'+(movementSection===k?'active':'')+'">'+t+'</button>').join('')+'</nav>';}
 function movementSessionPanel(){const s=movementSession,x=s.exercises[s.index],warm=s.stage==='warmup',cool=s.stage==='cooldown';let body='';if(warm)body='<small>PREPARACIÓN · 4–5 MIN</small><h3>Calentamiento y activación</h3><p>Antes de empezar, realiza la secuencia completa para preparar articulaciones y ensayar el patrón sin carga.</p><ol><li>Marcha en el sitio · 60 s</li><li>Círculos de hombros · 40 s</li><li>Movilidad de tobillos · 20 s por lado</li><li>Bisagra de cadera · 45 s</li><li>Rotación torácica · 40 s</li><li>Gato-vaca · 6–8 repeticiones</li></ol><p>Adapta el movimiento a tu comodidad. Si aparece dolor o mareo, detente.</p>';else if(cool)body='<small>RECUPERACIÓN · 3–5 MIN</small><h3>Vuelta a la calma</h3><p>Camina despacio y respira. Realiza estiramientos cómodos, 15–30 s por lado, sin rebotes ni dolor.</p><ol><li>Hombro cruzado</li><li>Pecho en pared</li><li>Pantorrilla en pared</li><li>Cuádriceps con apoyo</li><li>Isquiotibiales sentado</li><li>Glúteos sentado</li></ol><p>Omite cualquier estiramiento que cause molestia o comprometa tu equilibrio.</p>';else body='<small>EJERCICIO '+(s.index+1)+' DE '+s.exercises.length+'</small>'+movementSprite(x)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.objective)+'</p><p><b>Preparación:</b> '+esc(x.setup)+'</p><p><b>Ejecución:</b> '+esc(x.execution)+'</p><p><b>Respiración:</b> '+esc(x.breathing)+'</p><p><b>Alineación:</b> '+esc(x.alignment)+'</p><p><b>Dosis:</b> '+esc(x.dose)+'</p><p class="muted">Las variantes inicial, intermedia y avanzada están disponibles en la ficha completa del ejercicio.</p><label><input type="checkbox" data-mov-done '+(s.done[s.index]?'checked':'')+'> Marcar como realizado</label>';return '<div class="movement-detail-backdrop movement-session-backdrop"><article class="movement-session-panel"><button class="movement-detail-close" data-mov-action="close-session">×</button><small>SESIÓN GUIADA · '+(warm?'PREPARACIÓN':cool?'RECUPERACIÓN':(s.index+1)+' / '+s.exercises.length)+'</small><div class="movement-session-progress"><span style="width:'+Math.round((s.done.filter(Boolean).length+(cool?1:0))/ (s.exercises.length+1)*100)+'%"></span></div>'+body+'<label class="movement-session-rpe">Esfuerzo percibido (RPE) <select id="movement-session-rpe"><option value="">Sin registrar</option>'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'" '+(String(s.rpe)===String(i+1)?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></label><label class="movement-session-feeling">¿Cómo te sentiste? <select id="movement-session-feeling"><option value="">Sin registrar</option><option>Con energía</option><option>Bien</option><option>Con esfuerzo</option><option>Con fatiga</option></select></label><label>Notas <textarea id="movement-session-notes" rows="2" placeholder="Carga, repeticiones o ajustes que quieras recordar">'+esc(s.notes||'')+'</textarea></label><div class="movement-session-controls">'+(!warm?'<button data-mov-action="prev">Anterior</button>':'')+'<button data-mov-action="pause">'+(s.paused?'Continuar':'Pausar')+'</button><button data-mov-action="next">'+(cool?'Terminar':warm?'Comenzar fuerza':'Siguiente')+'</button></div>'+(!warm&&!cool?'<div class="movement-rest-control">Descanso <input id="movement-rest-seconds" type="number" min="15" max="300" value="'+movementRestSeconds+'"> s <button data-mov-action="rest">Iniciar</button><b>'+movementRestRemaining+' s</b></div>':'')+'<button class="btn" data-mov-action="finish-session">Guardar sesión y salir</button></article></div>';}async function saveMovementStrengthSession(){const s=movementSession;if(!s||!user)return say('Inicia sesión para guardar tu progreso.');const n=JSON.stringify({week:s.week,stage:s.stage,modality:s.modality,level:s.level,completedExercises:s.done.filter(Boolean).length,totalExercises:s.exercises.length,exerciseCodes:s.exercises.filter((x,i)=>s.done[i]).map(x=>x.code),status:s.done.every(Boolean)?'completa':'parcial',rpe:s.rpe||null,feeling:s.feeling||'',notes:s.notes||''}),payload={user_id:user.id,program_id:PID,activity_date:movementDateValue(),challenge_day:movementChallengeDay(movementDateValue()),activity_type:'fuerza',activity_name:'Día '+s.day+' · '+s.title,duration_minutes:Math.max(1,Math.round((Date.now()-s.startedAt)/60000)),notes:n};const {error}=await sb.from('movement_activity_logs').insert(payload);if(error)return say('No se pudo guardar la sesión: '+error.message);movementSession=null;if(user)localStorage.removeItem('retomando-strength-session-'+user.id);await loadMovementLogs();draw();say('Tu sesión quedó guardada.');}
-function startMovementStrengthSession(day){const r=movementRoutineFor(day,movementStrengthMode);if(!r)return;movementSession={day:r.day,week:r.week,stage:r.stage,title:r.title,modality:r.modality,level:movementStrengthLevel,exercises:r.codes.map(c=>movementData.exercises.find(x=>x.code===c)).filter(Boolean),index:0,stage:'warmup',done:r.codes.map(()=>false),paused:false,rpe:'',feeling:'',notes:'',startedAt:Date.now()};if(user)localStorage.setItem('retomando-strength-session-'+user.id,JSON.stringify(movementSession));draw();}
+function startMovementStrengthSession(day){if(!access||(!PREV&&!stageUnlocked(Math.ceil(day/7))))return say('Esta sesión aún no está habilitada.');const r=movementRoutineFor(day,movementStrengthMode);if(!r)return;movementSession={day:r.day,week:r.week,stage:r.stage,title:r.title,modality:r.modality,level:movementStrengthLevel,exercises:r.codes.map(c=>movementData.exercises.find(x=>x.code===c)).filter(Boolean),index:0,stage:'warmup',done:r.codes.map(()=>false),paused:false,rpe:'',feeling:'',notes:'',startedAt:Date.now()};if(user)localStorage.setItem('retomando-strength-session-'+user.id,JSON.stringify(movementSession));draw();}
 function persistMovementStrengthSession(){if(user&&movementSession)localStorage.setItem('retomando-strength-session-'+user.id,JSON.stringify(movementSession));}
 // Prácticas grabadas de RETOmando. Completar videoId y minutes al subir cada clase.
 const RETOMANDO_YOGA_CLASSES=[
@@ -6755,8 +6780,8 @@ function yogaClassCard(x){
  const ready=!!x.videoId&&(!x.pendingConfirmation||isAdmin);
  return '<article class="card yoga-video-card"><span class="muted">Clase '+x.number+(Number.isFinite(x.minutes)?' · '+x.minutes+' min':'')+'</span><h3>'+esc(x.title)+'</h3>'+(x.pendingConfirmation&&isAdmin?'<p class="muted yoga-verify">Enlace por confirmar: coincide con Slow flow (semana 1). Visible solo para administración hasta confirmar.</p>':'')+(ready?yogaPlayer(x.videoId,x.title):'<div class="yoga-library-empty yoga-pending"><b>Próximamente</b><p class="muted">El video estará disponible cuando se publique la práctica.</p></div>')+'</article>';
 }
-function yogaWeekUnlocked(week,day=dayNum(),admin=isAdmin){
- return admin||Number.isFinite(day)&&day>=1+(week-1)*7;
+function yogaWeekUnlocked(week,day=PREV?today:dayNum(),admin=isAdmin){
+ return (admin&&PREV)||Number.isFinite(day)&&day>=1+(week-1)*7;
 }
 function yogaExtraUnlocked(x){
  if(isAdmin)return true;
@@ -6829,7 +6854,7 @@ function vBox(){
  return '<div class="card library-intro"><div class="muted">RECURSOS PARA ACOMPAÑARTE</div><h2 style="margin:5px 0">Guías y herramientas</h2><p class="muted">Información práctica y recursos para llevar tus hábitos a la vida cotidiana.</p><div class="library-switch"><button class="'+(libraryTab==='guides'?'active':'')+'" data-library-tab="guides">Guías</button><button class="'+(libraryTab==='tools'?'active':'')+'" data-library-tab="tools">Herramientas</button></div></div>'+(libraryTab==='guides'?vGuias():'<div class="library-grid">'+toolCards+'</div>');
 }
 function vAfirmaciones(){
- const w=Math.max(0,Math.min(2,affirmWeekSel));affirmWeekSel=w;
+ const w=Math.max(0,Math.min(PREV?2:Math.max(0,Math.min(2,wk(Math.max(1,Math.min(21,today))))),affirmWeekSel));affirmWeekSel=w;
  const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
  const descriptions=['Da el primer paso y construye una relación de confianza contigo.','Reconoce tu esfuerzo y fortalece la constancia que estás creando.','Integra lo aprendido y reconoce todo lo que has construido.'];
  if(!AF[w].includes(selectedAffirmation))selectedAffirmation=AF[w][0];
@@ -6844,7 +6869,7 @@ function meditationLocalAudio(week,slot){
  return '<audio controls preload="metadata" style="width:100%;margin-top:12px" src="'+audioPath+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">Tu navegador no puede reproducir este audio.</audio><div class="audio-placeholder" style="display:none" role="status"><span class="play-placeholder">▶</span><span><b>Audio de meditación</b><small>Grabación pendiente de vincular</small></span></div>';
 }
 function vMeditaciones(){
- const w=Math.max(0,Math.min(2,medWeekSel));medWeekSel=w;
+ const w=Math.max(0,Math.min(PREV?2:Math.max(0,Math.min(2,wk(Math.max(1,Math.min(21,today))))),medWeekSel));medWeekSel=w;
  const weekNames=['INICIA · DÍAS 1–7','FORTALECE · DÍAS 8–14','INTEGRA · DÍAS 15–21'];
  const start=w*7+1,end=start+6;
  let medItems=items.filter(x=>x.kind==='meditation'&&(Number(x.week)===w+1||(!x.week&&Number(x.day)>=start&&Number(x.day)<=end)));
@@ -6855,8 +6880,11 @@ function vMeditaciones(){
  return '<section class="card meditation-hero"><img data-frame-image="meditation-'+(w+1)+'-midweek" src="assets/guias/meditacion-semana-'+(w+1)+'-entre-semana.webp?v=20261228" alt="Un espacio sereno para descansar" loading="lazy"><div class="muted">ACOMPAÑARME · '+weekNames[w]+'</div><h2>Un momento para hacer una pausa</h2><p class="muted">Audios guiados para soltar el día, descansar y conectar contigo.</p></section><div class="meditation-stages">'+weekNames.map((n,i)=>'<button class="'+(w===i?'active':'')+'" data-med-week="'+i+'" '+(!PREV&&i>wk(Math.min(21,Math.max(1,today)))?'disabled':'')+'>'+n+'</button>').join('')+'</div><div class="meditation-grid">'+cards+'</div>';
 }
 function vCierre(){
-  if(today<22&&!PREV)return '<div class="card"><div class="muted">TU RECORRIDO</div><h2>Mi cierre</h2><p>Al terminar los 21 días podrás volver aquí para completar tu evaluación final y comparar tu punto de partida con lo que has construido.</p><div class="progress"><i style="width:'+Math.min(100,Math.max(0,today)/21*100)+'%"></i></div><p class="muted">'+Math.max(0,today)+' de 21 días</p></div>';
-  return '<div class="card"><div class="muted">INTEGRA · DÍA 21</div><h2>Lo que construiste continúa contigo</h2><p class="muted">Registra cómo te sientes hoy y compara tus respuestas con las del inicio.</p></div>'+vAssess();
+ if(today<22&&!PREV)return '<div class="card"><h2>Mi cierre</h2><p>Disponible el 25 de enero, al terminar los 21 días.</p></div>';
+ const activeDays=Object.keys(hb).filter(n=>Number(n)>=1&&Number(n)<=21&&act(hb[n])).length;
+ const journalDays=Object.keys(jr).filter(n=>Number(n)>=1&&Number(n)<=21&&Object.values(jr[n]||{}).some(v=>String(v||'').trim())).length;
+ const badges=[['Primer paso',activeDays>=1],['Constancia',activeDays>=5],['Mi compromiso',activeDays>=15]];
+ return '<section class="card welcome-intro"><img class="welcome-hero" src="assets/guias/portada-inicio.webp" alt="Un espacio de bienestar"><div class="eyebrow">DÍA 22 · MI CIERRE</div><h1>Lo que construiste continúa contigo</h1><p>Gracias por regalarte estos 21 días. Reconoce las pequeñas decisiones que te acercaron a ti, incluso los días difíciles. No necesitas haberlo hecho todo perfecto para celebrar tu recorrido.</p><div class="progress"><i style="width:100%"></i></div><b>21 de 21 días del programa recorridos</b><p class="muted">Tu constancia se refleja en tus propios registros, no en una calificación.</p></section><section class="card"><h2>Tu recorrido</h2><div class="metric-grid"><div class="metric"><strong>'+activeDays+'</strong><span>Días con hábitos registrados</span></div><div class="metric"><strong>'+journalDays+'</strong><span>Días con reflexiones</span></div></div><div class="journey-grid">'+Array.from({length:21},(_,i)=>'<div class="journey-day '+(act(hb[i+1])?'done':'')+'">'+(i+1)+'</div>').join('')+'</div><h3>Tus insignias</h3><div class="badges">'+badges.map(([n,done])=>'<div class="badgecard '+(done?'':'locked')+'"><strong>'+n+'</strong><span>'+(done?'Conseguida':'Aún no conseguida')+'</span></div>').join('')+'</div><p><button data-go="prog">Ver mi progreso completo</button> <button class="alt" id="print-closing">Guardar resumen en PDF</button></p></section><section class="card"><h2>Sigue cuidándote</h2><p>Hasta el 31 de enero puedes volver a consultar tus prácticas, alimentación y herramientas. Tu seguimiento de los 21 días queda cerrado.</p><div class="row" style="flex-wrap:wrap"><button data-go="mov">Movimiento y yoga</button><button data-go="afirmaciones">Afirmaciones</button><button data-go="meditaciones">Meditaciones</button><button data-go="alimentacion">Alimentación</button></div></section>'+vAssess();
 }
 function vTool(tool){
   const head='<button class="alt detail-back" data-box-back>← Volver a la biblioteca</button><div class="card"><div class="muted">'+esc(tool[3])+'</div><h2 class="detail-title">'+esc(tool[1])+'</h2><p class="detail-description muted">'+esc(tool[2])+'</p>';
@@ -6891,7 +6919,7 @@ function buildToolResult(){
 
 
 function vDia(){
-  if (today < 1 && !PREV) return '<div class="card"><h2 style="margin-top:0">Tu diario comienza el 4 de enero</h2><p>Tu primera reflexión estará disponible cuando comience el reto. Mientras tanto, puedes completar tu evaluación inicial desde Hoy.</p><button data-go="hoy">Volver a Hoy</button></div>';
+  if (today < 1 && !PREV) {const p=prompts.find(x=>x.day===0&&x.moment==='special');return '<div class="card"><h2>Tu primera reflexión</h2>'+(p?'<h3>'+esc(p.title)+'</h3><div>'+fmt(p.prompt)+'</div><textarea id="t-welcome" rows="7">'+esc(jr[0]?.special||'')+'</textarea><button id="save-welcome">Guardar reflexión</button>':'<p>La reflexión inicial está pendiente de cargar.</p>')+'<p>Las preguntas diarias se desbloquean el 4 de enero.</p><button class="alt" data-go="hoy">Volver a Hoy</button></div>';}
   const j = jr[sel] || {}, ro = !access || today >= 22;
   const journalWeek=Math.min(2,Math.max(0,Math.floor((sel-1)/7)));
   const journalImages=['pausa-y-descanso.webp','ritual-de-escritura.webp','extra-pausa-y-descanso.webp'];
@@ -6916,14 +6944,16 @@ const ASSESS_ITEMS = [
 function vAssess(){
   const initial=assessments.initial, final=assessments.final;
   const mode=PREV ? assessMode : (!initial ? 'initial' : (!final && today>=22 ? 'final' : (final ? 'completed' : 'waiting')));
-  const canEditAssessment = PREV || access;
+  const canEditAssessment = PREV || (access&&(mode==='initial'?today<22:today>=22));
   const intro='<p class="muted">Responde pensando en las últimas dos semanas. No hay respuestas correctas o incorrectas: es una herramienta de autoobservación, no una evaluación médica ni un diagnóstico.</p>';
   const form = m => {
     const saved=assessments[m], values=saved?.responses||{};
     const isInitial=m==='initial';
+    const symptoms=['Distensión abdominal','Gases','Estreñimiento','Diarrea','Reflujo','Dolor o malestar abdominal','Náuseas'];
     const openPrompt=isInitial?'¿Qué te gustaría mejorar, trabajar o experimentar durante estos 21 días?':'¿Qué cambios has notado en ti durante estos 21 días?';
-    return `<div class="card"><div class="muted">${isInitial?'EVALUACIÓN INICIAL · DÍA 0':'EVALUACIÓN FINAL · DÍA 21'}</div><h2 style="margin-top:5px">${isInitial?'Tu punto de partida':'Tu experiencia al terminar'}</h2>${intro}
+    return `<div class="card"><div class="muted">${isInitial?'EVALUACIÓN INICIAL · DÍA 0':'EVALUACIÓN FINAL · DÍA 22'}</div><h2 style="margin-top:5px">${isInitial?'Tu punto de partida':'Tu experiencia al terminar'}</h2>${intro}
       ${ASSESS_ITEMS.map((q,i)=>`<div class="assess-question"><label for="assess-${q.key}"><b>${i+1}. ${q.title}</b><br>${q.question}</label><select id="assess-${q.key}" required ${canEditAssessment?'':'disabled'}><option value="">Selecciona del 1 al 5</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(values[q.key])===n?'selected':''}>${n}${n===1?' · '+q.low:n===5?' · '+q.high:''}</option>`).join('')}</select><div class="row muted"><span>1 · ${q.low}</span><span>5 · ${q.high}</span></div></div>`).join('')}
+      <fieldset class="assess-question"><legend>¿Qué síntomas has notado? (opcional)</legend><p class="muted">Selecciona los que correspondan; si no has tenido síntomas puedes dejarlo vacío.</p>${symptoms.map(t=>`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-assess-symptom value="${esc(t)}" ${values.symptoms?.includes(t)?'checked':''} ${canEditAssessment?'':'disabled'}> ${esc(t)}</label>`).join('')}</fieldset>
       <div class="assess-question"><label for="assess-open"><b>Una reflexión para ti</b><br>${openPrompt}</label><textarea id="assess-open" rows="5" placeholder="Escribe aquí tu respuesta…" ${canEditAssessment?'':'disabled'}>${esc(saved?.open_answer||'')}</textarea></div>
       ${canEditAssessment?`<button id="save-assessment">${saved?'Actualizar evaluación':'Guardar evaluación'}</button>`:'<p class="muted">Tu acceso terminó. Esta evaluación está disponible solo para consulta.</p>'}
       <p class="muted">Tus respuestas son privadas y solo tú y la administración autorizada pueden consultarlas.</p></div>`;
@@ -6941,7 +6971,7 @@ function vAssess(){
   } else if(mode==='completed') {
     body=savedCard('initial')+savedCard('final')+renderAssessmentComparison();
   }
-  return body + '<p><button class="alt" data-go="hoy">← Volver a Hoy</button></p>';
+  return body + (mustAssess()?'':'<p><button class="alt" data-go="hoy">← Volver a Hoy</button></p>');
 }
 function renderAssessmentComparison(){
   const a=assessments.initial?.responses||{}, b=assessments.final?.responses||{};
@@ -6951,16 +6981,18 @@ function renderAssessmentComparison(){
 }
 async function saveAssessment(){
   if(!PREV && !access) return say('Tu acceso terminó. Ya no es posible modificar evaluaciones.');
-  if(!PREV && !assessments.initial && today>=1) return say('La evaluación inicial solo está disponible antes de comenzar el reto.');
+  if(!PREV && !assessments.initial && today>=22) return say("La evaluación inicial debe completarse durante el reto.");
   if(!PREV && assessments.initial && today<22) return say('La evaluación final estará disponible al terminar el día 21.');
   const responses={};
   for(const q of ASSESS_ITEMS){const v=Number($('assess-'+q.key).value);if(!Number.isInteger(v)||v<1||v>5)return say('Contesta los ocho indicadores antes de guardar.');responses[q.key]=v;}
   const mode=PREV?assessMode:(!assessments.initial?'initial':'final');
+  responses.symptoms=Array.from(document.querySelectorAll('[data-assess-symptom]:checked')).map(x=>x.value);
   const open_answer=$('assess-open').value.trim();
   if(!open_answer)return say('Completa también la pregunta abierta.');
   const {data,error}=await sb.from('wellbeing_assessments').upsert({user_id:user.id,program_id:PID,moment:mode,responses,open_answer,submitted_at:new Date().toISOString()},{onConflict:'user_id,program_id,moment'}).select('moment,responses,open_answer,submitted_at').single();
   if(error)return say('No se pudo guardar la evaluación: '+error.message);
   assessments[mode]=data;
+  if(mode==='initial'&&!PREV){tab='hoy';}
   say(mode==='initial'?'Evaluación inicial guardada ✓':'Evaluación final guardada ✓');
   draw();
 }
@@ -6975,7 +7007,7 @@ function vProg(){
  const journalDays=Object.keys(jr).filter(n=>Number(n)>=start&&Number(n)<=last&&Object.values(jr[n]||{}).some(v=>String(v||'').trim())).length;
  const icon=(symbol)=>'<span class="progress-icon" aria-hidden="true">'+symbol+'</span>';
  const journey=Array.from({length:21},(_,i)=>{const n=i+1,done=active(n),cl=(done?'done':'')+(n===today?' current':'');return '<div class="journey-day '+cl+'" title="Día '+n+(done?' · con registro':'')+'">'+n+'</div>';}).join('');
- const dayCaption=day===0?'Tu recorrido comienza cuando inicies el reto.':day>=22?'Has llegado al cierre de tu recorrido.':day+' días recorridos · '+(21-day)+' por delante';
+ const dayCaption=day===0?'Tu recorrido comienza cuando inicies el reto.':today>=22?'Has llegado al cierre de tu recorrido.':day+' días recorridos · '+(21-day)+' por delante';
  const pct=day>=21?100:Math.round(day/21*100);
  const metrics=[['Hábitos registrados',habitCount,'de '+possible+' oportunidades · últimos '+week.length+' días'],['Agua simple',waterAvg?fmt(waterAvg)+' ml':'—','promedio en días con registro'],['Días que escribiste',journalDays,'días con reflexión guardada']];
  const bars=week.length?week.map((n,i)=>{const count=dailyHabits(n),height=CHK.length?count/CHK.length*100:0;return '<div class="week-column"><div class="week-track"><div class="week-fill" style="height:'+height+'%"></div></div><b>Día '+n+'</b><span>'+count+'/'+CHK.length+' hábitos</span></div>';}).join(''):'<p class="muted">Tus registros aparecerán aquí cuando comience el reto.</p>';
@@ -6996,6 +7028,7 @@ function vProg(){
  '<section class="card progress-section joker-summary"><h2>Cuando un día cuesta</h2><p class="muted">También forman parte del proceso los días en los que elegiste una versión mínima o utilizaste un comodín.</p><div class="metric-grid"><div class="metric"><div class="label">Días Hoy me costó</div><div class="value">'+minimumDays.length+'</div><div class="detail">'+(minimumDays.length?minimumDays.map(n=>'Día '+n).join(' · '):'Aún no has usado esta opción')+'</div></div><div class="metric"><div class="label">Comodines utilizados</div><div class="value">'+jokerDays.length+'</div><div class="detail">'+(jokerDays.length?jokerDays.map(n=>'Día '+n).join(' · '):'Aún no has utilizado comodines')+'</div></div></div></section><div class="note">Tu progreso te ayuda a reconocer patrones y avances; no es una calificación. Los gráficos muestran únicamente los registros que has guardado.</div>';
 }
 async function saveRow(p){
+  if(challengeReadOnly()||(!PREV&&sel>today)) {say('El registro de este día no está habilitado.');return false;}
   const before = hb[sel], wasDone = done(before), wasWeek = actDays(wk(sel)); if(p.mini_challenge===true&&!before?.mini_challenge&&!miniSelections[wk(sel)+1]){say('Primero elige tu mini reto semanal para poder registrarlo.');return false;}
   const addingMinimum = p.minimum === true && !before?.minimum;
   const addingJoker = p.joker === true && !before?.joker;
@@ -7030,7 +7063,7 @@ async function saveRow(p){
   else if (actDays(wk(sel))>=5 && wasWeek<5) celebrate('¡Semana completa!');
   draw(); return true;
 }
-async function saveMiniChallenge(challengeId){const week=miniWeekView,status=miniWeekStatus(week),allowed=MINI_CHALLENGE_OPTIONS[week-1].some(x=>x.id===challengeId);if(!allowed)return say('Esta opción no existe para la semana seleccionada.');if(!status.open&&!isAdmin)return say('El periodo para elegir este mini reto ya terminó.');if(!access)return say('Tu acceso está en modo de consulta.');const payload={user_id:user.id,program_id:PID,week,challenge_id:challengeId,updated_at:new Date().toISOString()};const {error}=await sb.from('weekly_mini_challenges').upsert(payload,{onConflict:'user_id,program_id,week'});if(error){say('No se pudo guardar tu elección: '+error.message);return;}miniSelections[week]={...payload,selected_at:miniSelections[week]?.selected_at||new Date().toISOString()};say('Tu mini reto quedó guardado.');draw();} async function saveJ(m){
+async function saveMiniChallenge(challengeId){const week=miniWeekView,status=miniWeekStatus(week),allowed=MINI_CHALLENGE_OPTIONS[week-1].some(x=>x.id===challengeId);if(!allowed)return say('Esta opción no existe para la semana seleccionada.');if(!status.open&&!isAdmin)return say('El periodo para elegir este mini reto ya terminó.');if(!access)return say('Tu acceso está en modo de consulta.');const payload={user_id:user.id,program_id:PID,week,challenge_id:challengeId,updated_at:new Date().toISOString()};const {error}=await sb.from('weekly_mini_challenges').upsert(payload,{onConflict:'user_id,program_id,week'});if(error){say('No se pudo guardar tu elección: '+error.message);return;}miniSelections[week]={...payload,selected_at:miniSelections[week]?.selected_at||new Date().toISOString()};say('Tu mini reto quedó guardado.');draw();} async function saveJ(m){if(challengeReadOnly()||(!PREV&&sel>today))return say('El diario de este día está en consulta.');
   const a = $('t-'+m).value;
   const {error} = await sb.from('journal_entries').upsert({user_id:user.id, program_id:PID, day:sel, moment:m, answer:a, updated_at:new Date().toISOString()}, {onConflict:'user_id,program_id,day,moment'});
   if (error) return say('No se pudo guardar: ' + error.message);
@@ -7038,7 +7071,7 @@ async function saveMiniChallenge(challengeId){const week=miniWeekView,status=min
 }
 
 function drawDays(){
-  $('days').classList.toggle('hidden', ['box','mov','alimentacion','afirmaciones','meditaciones','assess','prog'].includes(tab) || (tab==='hoy' && !PREV && (today<1 || today>=22)));
+  $('days').classList.toggle('hidden', ['box','mov','alimentacion','afirmaciones','meditaciones','assess','prog','miniretos'].includes(tab) || (!PREV && (today<1 || (tab==='hoy'&&today>=22))));
   const cls = n => { const r = hb[n]; if (!r) return ''; if (r.joker) return 'lj'; if (r.minimum) return 'lm'; const k = done(r); return k ? 'l'+k : ''; };
   $('days').innerHTML = Array.from({length:21}, (_,i) => { const n = i+1;
     return `<button data-d="${n}" class="${n===sel?'on':''} ${cls(n)}" ${n>today?'disabled':''} aria-label="Día ${n}">${n}</button>`; }).join('');
@@ -7217,7 +7250,11 @@ async function saveAdminAccess(id){
  if(error)return say('No se pudo actualizar el acceso: '+error.message);say('Acceso actualizado.');await loadAdminData();draw();
 }
 function draw(){
-  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===tab || (tab==='assess' && b.dataset.t==='hoy')));
+ if(mustAssess())tab='assess';
+ else if(!tabAllowed(tab))tab='hoy';
+ $('tabs').classList.toggle('hidden',mustAssess());
+ $('tabs').querySelectorAll('button').forEach(b=>{b.disabled=!tabAllowed(b.dataset.t);b.title=b.disabled?'Disponible al comenzar el reto':'';b.classList.toggle('on', b.dataset.t===tab || (tab==='assess' && b.dataset.t==='hoy'));});
+
   drawDays();
   $('v').innerHTML = (isAdmin ? '<div class="admin-preview-bar"><span><b>Vista administradora</b> · '+(PREV?'Contenido completo desbloqueado':'Vista de participante')+'</span>'+(PREV?'<nav><button class="alt" data-admin-preview-day="0">Día 0 · Bienvenida</button><button class="alt" data-admin-preview-day="1">Día 1</button><button class="alt" data-admin-preview-day="21">Día 21</button><button class="alt" data-admin-preview-day="22">Día 22 · Cierre</button><button class="alt" data-admin-preview-exit>Salir</button></nav>':'<button class="alt" data-admin-preview-start>Ver todo el reto</button>')+'</div>' : '')
 
@@ -7239,6 +7276,9 @@ function draw(){
   const movArea=$('movement-exercise-area');if(movArea)movArea.onchange=()=>{movementExerciseArea=movArea.value;draw();};
   const movModeFilter=$('movement-exercise-modality');if(movModeFilter)movModeFilter.onchange=()=>{movementExerciseModality=movModeFilter.value;draw();};
   if ($('save-welcome')) $('save-welcome').onclick = saveWelcome;
+  if($('print-closing'))$('print-closing').onclick=()=>window.print();
+  document.querySelectorAll('[data-nutrition-week]').forEach(b=>b.onclick=()=>{const w=Number(b.dataset.nutritionWeek);if(nutritionWeekOpen(w)){selectedNutritionWeek=w;draw();}});
+
   if ($('save-assessment')) $('save-assessment').onclick = saveAssessment;
   const nf=$('nutrition-intake-form'); if(nf) nf.onsubmit=saveNutritionIntake;
   if($('save-first-nutrition'))$('save-first-nutrition').onclick=saveFirstNutritionIntake;
@@ -7255,7 +7295,7 @@ function draw(){
   if($('nutrition-eq-meal'))$('nutrition-eq-meal').onchange=updateNutritionExchange;
   if($('nutrition-sub-group'))$('nutrition-sub-group').onchange=()=>{const meal=$('nutrition-eq-meal')?.value||'desayuno',group=$('nutrition-sub-group').value,goal=nutritionAssignment?.goal||'ae';const list=$('nutrition-sub-options');if(list)list.innerHTML=nutritionSubstitutionOptions(goal,group);const value=nutritionEquivalences?.[goal]?.[String(nutritionAssignment?.energy_target_kcal||'')]?.equivalents?.[group]?.[meal]||0;const count=$('nutrition-sub-count');if(count)count.textContent='En '+meal+': '+value+' equivalente(s) de '+group+'.';};
   document.querySelectorAll('[data-shop-check]').forEach(box=>box.onchange=()=>{
-   const key=box.dataset.shopCheck,storageKey='retomando-super-'+(user?.id||'usuario')+'-'+(nutritionAssignment?.goal||'ae')+'-semana1';
+   const key=box.dataset.shopCheck,storageKey='retomando-super-'+(user?.id||'usuario')+'-'+(nutritionAssignment?.goal||'ae')+'-semana'+(selectedNutritionWeek||nutritionGuidanceWeek(today));
    let checked=[];try{checked=JSON.parse(localStorage.getItem(storageKey)||'[]');}catch(e){checked=[];}
    checked=box.checked?[...new Set([...checked,key])]:checked.filter(x=>x!==key);
    localStorage.setItem(storageKey,JSON.stringify(checked));
@@ -7270,10 +7310,11 @@ function draw(){
   document.querySelectorAll('[data-mov-week]').forEach(b=>b.onclick=()=>{movementWeek=Number(b.dataset.movWeek);movementOpen=null;draw();});
 
   document.querySelectorAll('[data-mov-date]').forEach(b=>b.onclick=()=>{movementSelectedDate=b.dataset.movDate;movementSection='registro';draw();});
+  if($('movement-log-form')&&challengeReadOnly()){ $('movement-log-form').classList.add('hidden');document.querySelectorAll('[data-mov-delete]').forEach(b=>b.disabled=true); }
   if($('movement-date'))$('movement-date').onchange=()=>{movementSelectedDate=$('movement-date').value;draw();};
   if($('movement-type'))$('movement-type').onchange=()=>{$('movement-other-wrap')?.classList.toggle('hidden',$('movement-type').value!=='otro');};
-  if($('movement-log-form'))$('movement-log-form').onsubmit=async e=>{e.preventDefault();const type=$('movement-type').value,name=type==='otro'?$('movement-other').value.trim():({fuerza:'Fuerza',yoga:'Yoga',movilidad:'Movilidad',caminata:'Caminata'}[type]);if(type==='otro'&&!name)return say('Escribe el nombre de la actividad.');const payload={user_id:user.id,program_id:PID,activity_date:movementDateValue(),challenge_day:movementChallengeDay(movementDateValue()),activity_type:type,activity_name:name||null,duration_minutes:$('movement-duration').value?Number($('movement-duration').value):null,notes:$('movement-notes').value.trim()||null,updated_at:new Date().toISOString()};const {data,error}=await sb.from('movement_activity_logs').insert(payload).select().single();if(error)return say('No se pudo guardar la actividad: '+error.message);movementLogs=[data,...movementLogs];say('Actividad guardada ✓');draw();};
-  document.querySelectorAll('[data-mov-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Eliminar este registro de movimiento?'))return;const {error}=await sb.from('movement_activity_logs').delete().eq('id',b.dataset.movDelete).eq('user_id',user.id);if(error)return say('No se pudo eliminar: '+error.message);movementLogs=movementLogs.filter(x=>x.id!==b.dataset.movDelete);draw();});
+  if($('movement-log-form'))$('movement-log-form').onsubmit=async e=>{e.preventDefault();if(challengeReadOnly()||(!PREV&&(!movementChallengeDay(movementDateValue())||movementChallengeDay(movementDateValue())>today)))return say('El registro de movimiento de esta fecha está cerrado.');const type=$('movement-type').value,name=type==='otro'?$('movement-other').value.trim():({fuerza:'Fuerza',yoga:'Yoga',movilidad:'Movilidad',caminata:'Caminata'}[type]);if(type==='otro'&&!name)return say('Escribe el nombre de la actividad.');const payload={user_id:user.id,program_id:PID,activity_date:movementDateValue(),challenge_day:movementChallengeDay(movementDateValue()),activity_type:type,activity_name:name||null,duration_minutes:$('movement-duration').value?Number($('movement-duration').value):null,notes:$('movement-notes').value.trim()||null,updated_at:new Date().toISOString()};const {data,error}=await sb.from('movement_activity_logs').insert(payload).select().single();if(error)return say('No se pudo guardar la actividad: '+error.message);movementLogs=[data,...movementLogs];say('Actividad guardada ✓');draw();};
+  document.querySelectorAll('[data-mov-delete]').forEach(b=>b.onclick=async()=>{if(challengeReadOnly())return say('Tus registros están en modo de consulta.');if(!confirm('¿Eliminar este registro de movimiento?'))return;const {error}=await sb.from('movement_activity_logs').delete().eq('id',b.dataset.movDelete).eq('user_id',user.id);if(error)return say('No se pudo eliminar: '+error.message);movementLogs=movementLogs.filter(x=>x.id!==b.dataset.movDelete);draw();});
   document.querySelectorAll('[data-mov-free]').forEach(b=>b.onclick=()=>{movementSection='registro';movementSelectedDate=new Date().toLocaleDateString('en-CA',{timeZone:TZ});draw();if($('movement-type'))$('movement-type').value='otro';$('movement-other-wrap')?.classList.remove('hidden');if($('movement-other'))$('movement-other').value=b.dataset.movFree==='Otra actividad'?'':b.dataset.movFree;$('movement-duration')?.focus();});
 
 
@@ -7290,7 +7331,7 @@ function draw(){
   document.querySelectorAll('[data-affirm-week]').forEach(b=>b.onclick=()=>{affirmWeekSel=Number(b.dataset.affirmWeek);selectedAffirmation=AF[affirmWeekSel][0];draw();});
   document.querySelectorAll('[data-affirm-choice]').forEach(b=>b.onchange=()=>{selectedAffirmation=b.dataset.affirmChoice;draw();});
   document.querySelectorAll('[data-med-week]').forEach(b=>b.onclick=()=>{medWeekSel=Number(b.dataset.medWeek);draw();});
-  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { tab = b.dataset.go; draw(); }); document.querySelectorAll('[data-mini-week]').forEach(b=>b.onclick=()=>{miniWeekView=Number(b.dataset.miniWeek);draw();}); document.querySelectorAll('[data-mini-select]').forEach(b=>b.onclick=()=>saveMiniChallenge(b.dataset.miniSelect));
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goTab(b.dataset.go)); document.querySelectorAll('[data-mini-week]').forEach(b=>b.onclick=()=>{miniWeekView=Number(b.dataset.miniWeek);draw();}); document.querySelectorAll('[data-mini-select]').forEach(b=>b.onclick=()=>saveMiniChallenge(b.dataset.miniSelect));
   document.querySelectorAll('[data-nutrition-goal]').forEach(b=>b.onclick=()=>{nutritionGoal=b.dataset.nutritionGoal;draw();});
   document.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => saveJ(b.dataset.sj));
   if ($('mn')) $('mn').onclick = async () => { if (await saveRow({minimum: true})) { tab = 'hoy'; draw(); } };
@@ -7307,8 +7348,9 @@ function draw(){
 async function start(){ try { await run(); } catch(e) { console.error(e); say('Error al cargar: ' + (e.message || e)); } }
 async function run(){
   const {data:{user:u}} = await sb.auth.getUser(); user = u;
-  if (!user) { isAdmin=false;document.getElementById('nutrition-audit')?.remove();$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy'; $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
+  if (!user) { access=false;enrolled=false;PREV=false;nutritionIntake=null;nutritionAssignment=null;assessments={};tab='hoy';isAdmin=false;document.getElementById('nutrition-audit')?.remove();$('tabs').querySelector('[data-t="admin"]')?.remove();if(tab==='admin')tab='hoy'; $('login').classList.remove('hidden'); $('app').classList.add('hidden'); return; }
   $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  $('gate').classList.add('hidden');$('main').classList.add('hidden');$('nutrition-onboarding').classList.add('hidden');
   const [adm, en, program, ci, pr, jo, hl, wa, mc] = await Promise.all([
     sb.from('admins').select('user_id').eq('user_id',user.id).maybeSingle(),
     sb.from('enrollments').select('status,granted_at').eq('user_id',user.id).eq('program_id',PID).maybeSingle(),
@@ -7338,14 +7380,18 @@ async function run(){
   today = PREV ? (new URLSearchParams(location.search).has('day') ? Number(new URLSearchParams(location.search).get('day')) : 1) : dayNum(); sel = PREV ? (today>=22?21:Math.max(1,today)) : (today < 1 ? 1 : Math.min(today, 21));
   $('hello').textContent = 'Hola, ' + (user.user_metadata?.name || user.email);
   const ok = access || enrolled;
-  $('gate').classList.toggle('hidden', ok); $('main').classList.toggle('hidden', !ok);
+  $('gate').classList.toggle('hidden', ok);
+  if(!ok){nutritionIntake=null;nutritionAssignment=null;tab='hoy';return;}
   await loadNutritionData();
   $('save-first-nutrition').onclick=saveFirstNutritionIntake;
-  const needsNutritionOnboarding=!isAdmin&&!nutritionIntake;
+  const needsNutritionOnboarding=access&&!isAdmin&&!nutritionIntake;
   $('nutrition-onboarding').classList.toggle('hidden',!needsNutritionOnboarding);
   $('main').classList.toggle('hidden',!ok||needsNutritionOnboarding);
+  if(needsNutritionOnboarding)return;
+  if(mustAssess())tab='assess';else if(tab==='assess'&&assessments.initial&&today<22)tab='hoy';
   if (ok) { if(isAdmin){await loadAdminData();if(!$('tabs').querySelector('[data-t="admin"]')){const b=document.createElement('button');b.dataset.t='admin';b.innerHTML='<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M9 20v-7h6v7M2 20h20"/></svg></span><span>Administración</span>';b.onclick=()=>{tab='admin';draw();};$('tabs').appendChild(b);}} draw(); }
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!PREV&&today!==dayNum())start();});
 start();
 </script>
 <script>
