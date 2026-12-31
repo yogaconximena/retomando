@@ -7375,6 +7375,21 @@ function adminNutritionDetail(it,pl){
  }
  return html+'</details>';
 }
+let adminSection='people',adminSearch='',adminStatusFilter='all';
+function setupAdminMenu(){
+ const root=document.querySelector('.admin-shell');if(!root)return;
+ const sections=[...root.children].filter(x=>x.tagName==='SECTION');
+ const metrics=root.querySelector(':scope > .metric-grid');
+ const groups={people:sections.filter(x=>x.querySelector('h2')?.textContent==='Participantes y accesos'),summary:[metrics,...sections.filter(x=>x.querySelector('h2')?.textContent==='Seguimiento y evaluaciones')].filter(Boolean),nutrition:sections.filter(x=>x.id==='nutrition-audit'),content:sections.filter(x=>x.querySelector('h2')?.textContent==='Auditoría de contenido'||x.classList.contains('image-frame-admin'))};
+ const nav=document.createElement('nav');nav.className='admin-subnav';nav.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:16px 0';
+ const labels={people:'Participantes',summary:'Resumen',nutrition:'Nutrición',content:'Contenido e imágenes'};
+ const filter=()=>{groups.people[0]?.querySelectorAll('.admin-person').forEach(el=>{const id=el.querySelector('[data-admin-access]')?.dataset.adminAccess;const status=adminData.enrollments.find(x=>x.user_id===id)?.status||'none';el.hidden=!(el.textContent.toLowerCase().includes(adminSearch.toLowerCase())&&(adminStatusFilter==='all'||status===adminStatusFilter));el.style.display=el.hidden?'none':'';});};
+ const show=()=>{Object.entries(groups).forEach(([k,els])=>els.forEach(el=>{el.hidden=k!==adminSection;el.style.display=el.hidden?'none':'';}));nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('alt',b.dataset.section!==adminSection);b.setAttribute('aria-pressed',String(b.dataset.section===adminSection));});filter();};
+ Object.entries(labels).forEach(([k,label])=>{const b=document.createElement('button');b.type='button';b.dataset.section=k;b.textContent=label;b.onclick=()=>{adminSection=k;show();};nav.append(b);});
+ root.insertBefore(nav,metrics||sections[0]||null);
+ const people=groups.people[0];if(people){const filters=document.createElement('div');filters.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';const input=document.createElement('input');input.placeholder='Buscar por nombre o correo';input.setAttribute('aria-label',input.placeholder);input.value=adminSearch;input.oninput=()=>{adminSearch=input.value;filter();};const select=document.createElement('select');select.setAttribute('aria-label','Filtrar accesos');[['all','Todos'],['none','Sin acceso'],['active','Activos'],['paused','Pausados'],['cancelled','Cancelados']].forEach(([v,t])=>select.add(new Option(t,v)));select.value=adminStatusFilter;select.onchange=()=>{adminStatusFilter=select.value;filter();};filters.append(input,select);people.insertBefore(filters,people.querySelector('.admin-person'));}
+ show();
+}
 function vAdmin(){
  if(!isAdmin||!user)return '<p>Acceso no autorizado.</p>';
  const d=adminData,active=d.enrollments.filter(x=>x.status==='active').length, pending=d.assignments.filter(x=>x.status!=='assigned').length;
@@ -7417,8 +7432,8 @@ async function saveAdminAccess(id){
  const status=document.querySelector('[data-admin-status="'+id+'"]').value,en=adminData.enrollments.find(x=>x.user_id===id);
  if(!confirm((en?'¿Confirmas cambiar':'¿Confirmas dar')+' el acceso de '+adminUserName(id)+' a '+status+'?'))return;
  const payload={user_id:id,program_id:PID,status,granted_at:en?.granted_at||new Date().toISOString()};
- const result=en?await sb.from('enrollments').update({status}).eq('id',en.id):await sb.from('enrollments').insert(payload);const error=result.error;
- if(error)return say('No se pudo actualizar el acceso: '+error.message);say('Acceso actualizado.');await loadAdminData();draw();
+ const result=en?await sb.from('enrollments').update({status}).eq('id',en.id).select('id,status').single():await sb.from('enrollments').insert(payload).select('id,status').single();const error=result.error;
+ if(error){alert('No se pudo actualizar el acceso: '+error.message);return;}say('Acceso actualizado.');await loadAdminData();draw();
 }
 function draw(){
  if(recoveryMode)return showRecovery();
@@ -7432,11 +7447,14 @@ function draw(){
 
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
     + {hoy:vHoyRedesigned, miniretos:vMini, assess:vAssess, min:vMin, alimentacion:vAlimentacion, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg, admin:vAdmin}[tab]();
-  bindNutritionAudit();
   if(isAdmin&&tab==='admin'){
-    $('v').querySelectorAll('[data-admin-access]').forEach(b=>b.onclick=()=>saveAdminAccess(b.dataset.adminAccess).catch(e=>say('No se pudo actualizar el acceso: '+e.message)));
+    setupAdminMenu();
+    $('v').querySelectorAll('[data-admin-access]').forEach(b=>{b.type='button';b.onclick=async()=>{b.disabled=true;try{await saveAdminAccess(b.dataset.adminAccess);}catch(e){alert('No se pudo actualizar el acceso: '+e.message);}finally{b.disabled=false;}};});
+    $('v').querySelectorAll('[data-content-save]').forEach(b=>b.onclick=()=>saveAdminContent(b.dataset.contentSave));
+    $('v').querySelectorAll('[data-prompt-save]').forEach(b=>b.onclick=()=>saveAdminPrompt(b.dataset.promptSave));
     $('v').querySelectorAll('[data-admin-save-plan]').forEach(b=>b.onclick=()=>saveAdminPlan(b.dataset.adminSavePlan).catch(e=>say('No se pudo guardar el plan: '+e.message)));
   }
+  bindNutritionAudit();
   applyImageFraming(document);
   $('v').querySelectorAll('[data-frame-control]').forEach(el=>el.oninput=()=>{const id=el.dataset.frameId,k=el.dataset.frameControl;imageFrameDraft[id]={...(imageFrameDraft[id]||imageFrameValue(id)),[k]:Number(el.value)};updateFramePreview(id);});
   bindFrameDrag($('v'));
