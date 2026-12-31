@@ -483,7 +483,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
     <label for="auth-name" id="auth-name-label">Nombre</label>
     <input id="auth-name" type="text" autocomplete="name" placeholder="Tu nombre">
     <label for="auth-email">Correo electrónico</label>
-    <input id="auth-email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+    <input id="auth-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre@correo.com" required>
     <label for="auth-password">Contraseña</label>
     <input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
     <button id="auth-submit" type="button">Crear cuenta</button>
@@ -496,6 +496,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
     <h2 style="margin-top:0">Restablecer contraseña</h2>
     <p id="recovery-status" role="status" aria-live="polite">Comprobando el enlace de recuperación…</p>
     <div id="recovery-fields" class="hidden">
+      <p>Cuenta verificada: <strong id="recovery-email"></strong></p>
       <label for="new-password">Nueva contraseña</label>
       <input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
       <label for="confirm-new-password">Confirma la nueva contraseña</label>
@@ -576,6 +577,7 @@ let recoveryMode=!!(recoveryLink||recoveryLinkError||previousRecovery);
 let recoveryUserId=recoveryLink||recoveryLinkError?null:previousRecovery?.userId||null;
 let recoveryPhase=recoveryLinkError?'invalid':'checking';
 let recoveryBusy=false;
+let recoveryEmail='';
 let recoveryEpoch=0;
 if(recoveryMode)storeRecoveryMark({userId:recoveryUserId});
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -603,7 +605,7 @@ async function submitAuth(){
   const name = $('auth-name').value.trim();
   if(!email || !password || (authMode==='signup' && !name)) return say('Completa los campos para continuar.');
   if(!$("auth-email").checkValidity())return $("auth-email").reportValidity();
-  if(password.length < 8) return say('La contraseña debe tener al menos 8 caracteres.');
+  if(authMode==='signup' && password.length < 8) return say('La contraseña debe tener al menos 8 caracteres.');
   $('auth-submit').disabled = true;
   try {
     if(authMode==='signup'){
@@ -613,10 +615,16 @@ async function submitAuth(){
       else say('Te enviamos un correo para confirmar tu cuenta. Confírmalo y después inicia sesión aquí.');
     } else {
       const {error}=await sb.auth.signInWithPassword({email,password});
-      if(error) return say('No se pudo iniciar sesión: '+error.message);
+      if(error) return say(authLoginError(error));
       await start();
     }
-  } finally { $('auth-submit').disabled = false; }
+  } catch(e) { say('No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.'); } finally { $('auth-submit').disabled = false; }
+}
+function authLoginError(error){
+  if(error.code==='invalid_credentials'||/invalid login credentials/i.test(error.message||''))return 'El correo o la contraseña no son correctos. Si acabas de restablecerla, escribe la nueva contraseña (no la anterior guardada por tu navegador).';
+  if(error.code==='email_not_confirmed')return 'Confirma tu correo desde el mensaje de registro antes de entrar.';
+  if(error.status===429)return 'Demasiados intentos. Espera unos minutos y vuelve a intentar.';
+  return 'No se pudo iniciar sesión. '+(error.message||'Inténtalo de nuevo.');
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function say(t){ const m=$('msg'); m.textContent=t; m.classList.toggle('hidden',!t); if(t) setTimeout(()=>m.classList.add('hidden'),6000); }
@@ -6259,6 +6267,7 @@ function showRecovery(){
   $('gate').classList.add('hidden');$('main').classList.add('hidden');$('nutrition-onboarding').classList.add('hidden');
   $('password-reset').classList.remove('hidden');
   $('recovery-fields').classList.toggle('hidden',recoveryPhase!=='ready');
+  $('recovery-email').textContent=recoveryEmail;
   $('save-password').disabled=recoveryBusy||recoveryPhase!=='ready';
   $('cancel-password-reset').disabled=recoveryBusy;
   $('recovery-status').textContent={
@@ -6270,7 +6279,8 @@ function showRecovery(){
 }
 function enterRecovery(session){
   recoveryEpoch++; recoveryMode=true; recoveryUserId=session?.user?.id||null;
-  recoveryPhase=recoveryUserId?'ready':'invalid';
+  recoveryEmail=session?.user?.email||'';
+  recoveryPhase=recoveryUserId&&recoveryEmail?'ready':'invalid';
   storeRecoveryMark({userId:recoveryUserId});
   access=false;enrolled=false;isAdmin=false;PREV=false;user=null;
   $('msg').classList.add('hidden');showRecovery();
@@ -6279,17 +6289,18 @@ function enterRecovery(session){
 async function validateRecovery(){
   if(!recoveryMode)return;
   showRecovery();
+  const validationEpoch=recoveryEpoch;
   // Never enable the password form just because a URL says "recovery":
   // the SDK must have confirmed a recovery session, or a previous confirmed
   // recovery in this browser must still match the current session.
   try{
     const {data,error}=await sb.auth.getSession();
-    if(!recoveryMode)return;
-    if(recoveryPhase==='saved')return;
-    if(!error&&recoveryUserId&&data?.session?.user?.id===recoveryUserId){
-      recoveryPhase='ready';
-    }else if(recoveryPhase!=='ready'||!data?.session){
-      recoveryPhase='invalid';recoveryUserId=null;storeRecoveryMark({userId:null});
+    if(!recoveryMode||validationEpoch!==recoveryEpoch||recoveryBusy||recoveryPhase==='saved')return;
+    const candidate=data?.session?.user;
+    if(!error&&recoveryUserId&&candidate?.id===recoveryUserId&&candidate?.email){
+      recoveryEmail=candidate.email;recoveryPhase='ready';
+    }else{
+      recoveryPhase='invalid';recoveryEmail='';
     }
   }catch{if(recoveryPhase!=='ready')recoveryPhase='invalid';}
   showRecovery();
@@ -6302,13 +6313,20 @@ async function finishRecovery(){
     const {data,error}=await sb.auth.getSession();
     if(error||data?.session)throw new Error('La sesión de recuperación sigue activa.');
   }catch(e){say('No se pudo cerrar la sesión de recuperación. Pulsa Volver a iniciar sesión para intentarlo de nuevo.');return false;}
-  recoveryEpoch++;recoveryMode=false;recoveryUserId=null;storeRecoveryMark(null);
+  const email=recoveryEmail;
+  leaveRecoveryView();
+  storeRecoveryMark(null);
+  if(email)$('auth-email').value=email;
+  await start();
+  return true;
+}
+function leaveRecoveryView(){
+  recoveryEpoch++;recoveryMode=false;recoveryUserId=null;recoveryEmail='';
   $('password-reset').classList.add('hidden');
   $('new-password').value='';$('confirm-new-password').value='';$('auth-password').value='';
   try{history.replaceState(null,'',location.pathname);}catch{}
   authMode='login';renderAuth();
-  await start();
-  return true;
+  $('login').classList.remove('hidden');
 }
 $('save-password').onclick = async () => {
   if(!recoveryMode||recoveryPhase!=='ready'||!recoveryUserId||recoveryBusy)return;
@@ -6318,7 +6336,7 @@ $('save-password').onclick = async () => {
   recoveryBusy=true;showRecovery();
   try{
     const {data,error:sessionError}=await sb.auth.getUser();
-    if(sessionError||data?.user?.id!==recoveryUserId){recoveryPhase='invalid';return say('Tu enlace ya no está activo. Solicita otro.');}
+    if(sessionError||data?.user?.id!==recoveryUserId||data?.user?.email!==recoveryEmail){recoveryPhase='invalid';return say('Tu enlace ya no está activo. Solicita otro.');}
     const {error}=await sb.auth.updateUser({password});
     if(error)return say('No se pudo actualizar la contraseña: '+error.message);
     recoveryPhase='saved';$('new-password').value='';$('confirm-new-password').value='';
@@ -6335,13 +6353,23 @@ $('cancel-password-reset').onclick=async()=>{
 sb.auth.onAuthStateChange((event,session)=>{
   if(event==='PASSWORD_RECOVERY'){enterRecovery(session);}
   else if(event==='SIGNED_OUT'&&recoveryMode&&recoveryPhase!=='saved'){
-    recoveryPhase='invalid';recoveryUserId=null;storeRecoveryMark({userId:null});showRecovery();
+    recoveryPhase='invalid';recoveryUserId=null;recoveryEmail='';showRecovery();
   }
 });
 window.addEventListener('storage',event=>{
-  if(event.key===RECOVERY_KEY&&event.newValue&&!recoveryMode){
-    recoveryEpoch++;recoveryMode=true;recoveryPhase='checking';recoveryUserId=readRecoveryMark()?.userId||null;
-    showRecovery();void validateRecovery();
+  if(event.key!==RECOVERY_KEY||recoveryBusy)return;
+  const marker=readRecoveryMark();
+  if(marker){
+    // Another tab may first write an empty intent, then the verified user ID.
+    // Observe both transitions; never rewrite the marker from a stale tab.
+    if(!recoveryMode||recoveryUserId!==marker.userId){
+      recoveryEpoch++;recoveryMode=true;recoveryPhase='checking';recoveryUserId=marker.userId||null;recoveryEmail='';
+      showRecovery();void validateRecovery();
+    }
+  }else if(recoveryMode){
+    // Recovery was completed/cancelled in the other tab. Restore the login
+    // rather than forcing the participant to cancel or sign out again.
+    leaveRecoveryView();void start();
   }
 });
 renderAuth();
