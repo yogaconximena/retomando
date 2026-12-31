@@ -565,9 +565,17 @@ const PID = 'nuevo-ritmo-21', START = '2027-01-04', TZ = 'America/Mexico_City';
 // The marker contains no password, token or health information. It keeps a
 // recovery session isolated even if the link has already been consumed or the
 // page is reloaded before the password is changed.
-const RECOVERY_KEY='retomando-recovery-pending-v1';
-function readRecoveryMark(){try{return JSON.parse(localStorage.getItem(RECOVERY_KEY)||'null')}catch{return null}}
-function storeRecoveryMark(value){try{if(value)localStorage.setItem(RECOVERY_KEY,JSON.stringify(value));else localStorage.removeItem(RECOVERY_KEY)}catch{}}
+const RECOVERY_KEY='retomando-recovery-pending-v2';
+// A completed marker prevents an older open version of the app from restoring
+// its obsolete recovery flag. Migrate only a previously verified recovery ID.
+try{
+  if(localStorage.getItem(RECOVERY_KEY)===null){
+    const old=JSON.parse(localStorage.getItem('retomando-recovery-pending-v1')||'null');
+    localStorage.setItem(RECOVERY_KEY,JSON.stringify(old?.userId?{userId:old.userId}:{done:true}));
+  }
+}catch{}
+function readRecoveryMark(){try{const value=JSON.parse(localStorage.getItem(RECOVERY_KEY)||'null');return value?.done?null:value}catch{return null}}
+function storeRecoveryMark(value){try{localStorage.setItem(RECOVERY_KEY,JSON.stringify(value||{done:true}))}catch{}}
 const recoveryHash=new URLSearchParams(location.hash.slice(1));
 const recoveryQuery=new URLSearchParams(location.search);
 const recoveryLink=recoveryHash.get('type')==='recovery'||recoveryQuery.get('type')==='recovery'||recoveryQuery.get('recuperar')==='1';
@@ -614,13 +622,21 @@ async function submitAuth(){
       if(data.session){ say('Cuenta creada. Ya puedes continuar.'); await start(); }
       else say('Te enviamos un correo para confirmar tu cuenta. Confírmalo y después inicia sesión aquí.');
     } else {
-      const {error}=await sb.auth.signInWithPassword({email,password});
-      if(error) return say(authLoginError(error));
+      let result=await sb.auth.signInWithPassword({email,password});
+      // Retry only a transient network failure, never invalid credentials.
+      if(isAuthNetworkError(result.error)){
+        await new Promise(resolve=>setTimeout(resolve,700));
+        if(recoveryMode)return;
+        result=await sb.auth.signInWithPassword({email,password});
+      }
+      if(result.error) return say(authLoginError(result.error));
       await start();
     }
   } catch(e) { say('No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.'); } finally { $('auth-submit').disabled = false; }
 }
+function isAuthNetworkError(error){return !!error&&(error.name==='AuthRetryableFetchError'||/failed to fetch|networkerror|network request failed|load failed/i.test(error.message||''));}
 function authLoginError(error){
+  if(isAuthNetworkError(error))return 'No se pudo conectar con RETOmando. Revisa tu conexión, recarga la página y vuelve a intentar. No necesitas cambiar tu contraseña otra vez.';
   if(error.code==='invalid_credentials'||/invalid login credentials/i.test(error.message||''))return 'El correo o la contraseña no son correctos. Si acabas de restablecerla, escribe la nueva contraseña (no la anterior guardada por tu navegador).';
   if(error.code==='email_not_confirmed')return 'Confirma tu correo desde el mensaje de registro antes de entrar.';
   if(error.status===429)return 'Demasiados intentos. Espera unos minutos y vuelve a intentar.';
