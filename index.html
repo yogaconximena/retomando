@@ -384,6 +384,7 @@ input,textarea,select{background:#fffefa;border:1px solid var(--line);border-rad
 /* Centro de administración privado */
 .admin-shell{max-width:1100px}.admin-shell>.metric-grid{margin:18px 0}.admin-editor{border-top:1px solid var(--line);padding:12px 0}.admin-editor summary{font-size:14px}.admin-editor label{display:block;font-size:12px;color:var(--olive);font-weight:600;margin-top:8px}.admin-editor input,.admin-editor textarea{margin:4px 0}.admin-editor button{margin-top:8px}.admin-person{box-shadow:none;border-radius:15px;padding:17px;margin:12px 0}.admin-person h3{margin:0}.admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.admin-actions label{font-size:12px;color:var(--olive);font-weight:600}.admin-actions select{margin:4px 0}.admin-actions button{align-self:end}.admin-content-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.admin-content-row .muted{text-align:right}@media(max-width:600px){.admin-actions{grid-template-columns:1fr}.admin-content-row{align-items:flex-start;flex-direction:column}.admin-content-row .muted{text-align:left}}
 
+.admin-valuation{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#faf9f5;overflow-wrap:anywhere}.admin-valuation summary{color:var(--olive);font-weight:700;cursor:pointer}.admin-valuation h4{margin:18px 0 8px}.admin-intake-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0}.admin-intake-grid>div{padding:10px;background:white;border:1px solid var(--line);border-radius:8px}.admin-intake-grid dt{font-size:12px;color:var(--olive)}.admin-intake-grid dd{margin:5px 0 0;font-weight:600;white-space:pre-wrap}.admin-intake-check{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.admin-intake-check p{margin:6px 0}@media(max-width:480px){.admin-intake-grid{grid-template-columns:1fr}}
 /* Movimiento interactivo RETOmando */
 .movement-day{position:relative}.movement-day .movement-open{margin-top:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--olive);font-weight:700;cursor:pointer}.movement-day .movement-open:hover{background:#f4f5ec}.movement-detail{margin:18px 0;padding:clamp(14px,3vw,24px)}.movement-detail-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}.movement-detail h3{margin:4px 0}.movement-modality{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.movement-modality button{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#fff;color:var(--ink);cursor:pointer}.movement-modality button.active{background:var(--olive);color:#fff;border-color:var(--olive)}.movement-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.movement-page-canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fbfaf5}.movement-exercises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.movement-exercise-check{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px}.movement-exercise-check input{width:19px;height:19px;accent-color:var(--olive);flex:none}.movement-exercise-check:has(input:checked){background:#f0f3e8;border-color:#b7c29a}.movement-progress{height:8px;border-radius:99px;background:#e9eadf;overflow:hidden;margin:10px 0}.movement-progress i{display:block;height:100%;width:0;background:var(--olive);transition:width .2s}.movement-detail-note{font-size:12px;color:var(--muted);margin-top:12px}.movement-close{border:0;background:transparent;color:var(--olive);font-weight:700;cursor:pointer;padding:8px 0}@media(max-width:700px){.movement-pages,.movement-exercises{grid-template-columns:1fr}.movement-detail-head{display:block}}
 
@@ -7211,11 +7212,12 @@ function drawDays(){
   $('days').querySelectorAll('button').forEach(b => b.onclick = () => { sel = +b.dataset.d; draw(); });
 }
 async function loadAdminData(){
+ if(!isAdmin||!user)return;
  const [u,e,i,a,h,w,c,p]=await Promise.all([
   sb.rpc('admin_list_users'),
   sb.from('enrollments').select('id,user_id,status,paid_note,granted_at').eq('program_id',PID),
   sb.from('nutrition_intakes').select('user_id,goal,intake,submitted_at').eq('program_id',PID),
-  sb.from('nutrition_assignments').select('user_id,goal,plan_code,energy_target_kcal,status,review_reason').eq('program_id',PID),
+  sb.from('nutrition_assignments').select('user_id,goal,plan_code,energy_target_kcal,bmr_kcal,tdee_kcal,deficit_percent,status,review_reason,assigned_by,assigned_at,updated_at').eq('program_id',PID),
   sb.from('habit_logs').select('user_id,day,strength,yoga,meditation,base_plate,mini_challenge,affirmations,minimum,joker,water_ml,energy,mood,stress').eq('program_id',PID),
   sb.from('wellbeing_assessments').select('user_id,moment,submitted_at').eq('program_id',PID),
   sb.from('content_items').select('id,kind,title,description,url,body,day,week,release_at,sort,group_name,tag').eq('program_id',PID).order('day',{nullsFirst:true}).order('sort'),
@@ -7337,13 +7339,49 @@ function bindNutritionAudit(){
  root.querySelectorAll('a[href^="#audit-recipe-"]').forEach(a=>a.onclick=e=>{e.preventDefault();const target=document.getElementById(a.getAttribute('href').slice(1));if(target){target.closest('details').open=true;target.scrollIntoView({block:'start',behavior:'smooth'});}});
 }
 
+function adminNutritionDetail(it,pl){
+ if(!isAdmin||!user)return '';
+ const x=it?.intake;
+ const goals={ae:'Alimentación equilibrada (AE)',cc:'Composición corporal (CC)',be:'Bienestar y energía (ByE)'};
+ const activities={'1.2':'Sedentaria','1.375':'Ligera · 1–3 días/semana','1.55':'Moderada · 3–5 días/semana','1.725':'Alta · 6–7 días/semana','1.9':'Muy alta'};
+ const patterns={omnivore:'Omnívoro',vegetarian:'Vegetariano',vegan:'Vegano',other:'Otro'};
+ const val=v=>v===null||v===undefined||String(v).trim()===''?'No registrado':String(v);
+ const fmt=(v,unit='')=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'No registrado':Number(v).toLocaleString('es-MX',{maximumFractionDigits:2})+(unit?' '+unit:'');
+ const yn=v=>v==='yes'?'Sí':v==='no'?'No':'No registrado';
+ const goal=v=>goals[v]||val(v);
+ const rows=(entries)=>'<dl class="admin-intake-grid">'+entries.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+ const manual=!!pl?.assigned_by;
+ const status=pl?.status==='assigned'?'Asignado':pl?.status==='pending_review'?'Revisión profesional pendiente':pl?.status==='needs_new_plan'?'No hay un plan adecuado entre los disponibles':pl?.status?val(pl.status):'Sin asignación';
+ let html='<details class="admin-valuation"><summary>Valoración nutricional y cálculo del plan</summary><p class="muted">Solo consulta · datos guardados en la cuenta. No cambia el plan.</p>';
+ if(!x)html+='<p class="muted">Todavía no hay una valoración inicial registrada.</p>';
+ else html+='<h4>Datos de la valoración inicial</h4>'+rows([
+  ['Peso',fmt(x.weight,'kg')],['Estatura',fmt(x.height,'cm')],['Edad',fmt(x.age,'años')],['Sexo para la ecuación',x.equation_sex==='female'?'Mujer':x.equation_sex==='male'?'Hombre':val(x.equation_sex)],['Actividad habitual',activities[String(x.activity)]||val(x.activity)],['Factor de actividad',fmt(x.activity)],['Objetivo elegido',goal(it.goal||x.goal)],['Patrón de alimentación',patterns[x.pattern]||val(x.pattern)]
+ ])+'<h4>Información para revisión profesional</h4>'+rows([
+  ['Alergias o intolerancias',val(x.allergies)],['Alimentos que prefiere evitar',val(x.avoid)],['Embarazo',yn(x.pregnancy)],['Lactancia',yn(x.lactation)],['Condición médica',yn(x.condition)],['Medicamentos',val(x.medications)],['Dificultades con la alimentación / TCA',yn(x.ed_history)]
+ ]);
+ html+='<h4>Cálculo y plan registrados</h4>'+rows([
+  ['Metabolismo basal · Mifflin–St Jeor',fmt(pl?.bmr_kcal,'kcal/día')],['Gasto energético total estimado',fmt(pl?.tdee_kcal,'kcal/día')],['Ajuste porcentual guardado',fmt(pl?.deficit_percent,'%')],['Plan vigente',pl?.status==='assigned'&&pl.energy_target_kcal!==null?goal(pl.goal)+' · '+fmt(pl.energy_target_kcal,'kcal'):'Sin plan asignado'],['Estado',status],['Origen de la asignación',!pl?'Sin registro':manual?'Manual · administradora':pl.status==='assigned'?'Automática · plataforma':'Evaluación automática']
+ ]);
+ if(pl?.review_reason)html+='<p><b>Motivo registrado:</b> '+esc(pl.review_reason)+'</p>';
+ if(manual)html+='<p class="muted">La modificación manual puede conservar los valores del cálculo original; compara el plan vigente con su valoración.</p>';
+ if(x&&pl){
+  const current=calcNutrition({...x,goal:it.goal||x.goal});
+  const differences=[];
+  for(const [label,stored,expected] of [['Mifflin',pl.bmr_kcal,current.bmr],['Gasto total',pl.tdee_kcal,current.tdee]]){
+   if(expected!=null&&(stored==null||!Number.isFinite(Number(stored))||Math.abs(Number(stored)-expected)>1))differences.push(label+' no coincide con el cálculo actual o no está registrado.');
+  }
+  if(!manual&&(pl.status!==current.status||(current.status==='assigned'&&(Number(pl.energy_target_kcal)!==current.chosen||pl.goal!==(it.goal||x.goal)||pl.plan_code!==(it.goal||x.goal)+'-'+current.chosen))))differences.push('La asignación automática guardada no coincide con la evaluación actual.');
+  html+='<div class="admin-intake-check"><b>Comprobación de consistencia</b><p>'+esc(differences.length?'Requiere revisión.':manual?'Asignación manual: verificar con criterio profesional.':'Sin diferencias detectadas con las reglas actuales. No sustituye la revisión profesional.')+'</p>'+(differences.length?'<ul>'+differences.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'')+'</div>';
+ }
+ return html+'</details>';
+}
 function vAdmin(){
  if(!isAdmin||!user)return '<p>Acceso no autorizado.</p>';
  const d=adminData,active=d.enrollments.filter(x=>x.status==='active').length, pending=d.assignments.filter(x=>x.status!=='assigned').length;
  const people=d.users.map(u=>{
   const en=d.enrollments.find(x=>x.user_id===u.id),it=d.intakes.find(x=>x.user_id===u.id),pl=d.assignments.find(x=>x.user_id===u.id),logs=d.logs.filter(x=>x.user_id===u.id),ass=d.assessments.filter(x=>x.user_id===u.id);
   const plan=pl?.energy_target_kcal?pl.energy_target_kcal+' kcal · '+String(pl.goal||it?.goal||'').toUpperCase():'Sin asignar';
-  return '<article class="card admin-person"><div class="row"><div><h3>'+esc(u.display_name||u.email||'Cuenta')+'</h3><p class="muted">'+esc(u.email||'')+'</p></div><span class="chip">'+(en?.status==='active'?'Acceso activo':en?.status==='paused'?'Pausado':en?.status==='cancelled'?'Cancelado':'Sin acceso')+'</span></div><p class="muted">Registro: '+new Date(u.created_at).toLocaleDateString('es-MX')+' · Días con seguimiento: '+logs.length+'/21 · Evaluaciones: '+ass.map(x=>x.moment==='initial'?'Inicial':'Final').join(', ')+'</p><p><b>Plan:</b> '+esc(plan)+' · <b>Valoración:</b> '+(it?'Completada':'Pendiente')+'</p><div class="admin-actions"><label>Objetivo<select data-admin-goal="'+u.id+'"><option value="ae" '+((pl?.goal||it?.goal)==='ae'?'selected':'')+'>Alimentación equilibrada</option><option value="cc" '+((pl?.goal||it?.goal)==='cc'?'selected':'')+'>Composición corporal</option><option value="be" '+((pl?.goal||it?.goal)==='be'?'selected':'')+'>Bienestar y energía</option></select></label><label>Plan interno<select data-admin-kcal="'+u.id+'"><option value="">Seleccionar kcal</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'" '+(pl?.energy_target_kcal===n?'selected':'')+'>'+n+' kcal</option>').join('')+'</select></label><button data-admin-save-plan="'+u.id+'">Guardar plan</button><label>Acceso<select data-admin-status="'+u.id+'"><option value="active" '+(en?.status==='active'?'selected':'')+'>Activo</option><option value="paused" '+(en?.status==='paused'?'selected':'')+'>Pausado</option><option value="cancelled" '+(en?.status==='cancelled'?'selected':'')+'>Cancelado</option></select></label><button class="alt" data-admin-access="'+u.id+'">'+(en?'Actualizar acceso':'Dar acceso')+'</button></div></article>';
+  return '<article class="card admin-person"><div class="row"><div><h3>'+esc(u.display_name||u.email||'Cuenta')+'</h3><p class="muted">'+esc(u.email||'')+'</p></div><span class="chip">'+(en?.status==='active'?'Acceso activo':en?.status==='paused'?'Pausado':en?.status==='cancelled'?'Cancelado':'Sin acceso')+'</span></div><p class="muted">Registro: '+new Date(u.created_at).toLocaleDateString('es-MX')+' · Días con seguimiento: '+logs.length+'/21 · Evaluaciones: '+ass.map(x=>x.moment==='initial'?'Inicial':'Final').join(', ')+'</p><p><b>Plan:</b> '+esc(plan)+' · <b>Valoración:</b> '+(it?'Completada':'Pendiente')+'</p>'+adminNutritionDetail(it,pl)+'<div class="admin-actions"><label>Objetivo<select data-admin-goal="'+u.id+'"><option value="ae" '+((pl?.goal||it?.goal)==='ae'?'selected':'')+'>Alimentación equilibrada</option><option value="cc" '+((pl?.goal||it?.goal)==='cc'?'selected':'')+'>Composición corporal</option><option value="be" '+((pl?.goal||it?.goal)==='be'?'selected':'')+'>Bienestar y energía</option></select></label><label>Plan interno<select data-admin-kcal="'+u.id+'"><option value="">Seleccionar kcal</option>'+[1400,1600,1800,2000].map(n=>'<option value="'+n+'" '+(pl?.energy_target_kcal===n?'selected':'')+'>'+n+' kcal</option>').join('')+'</select></label><button data-admin-save-plan="'+u.id+'">Guardar plan</button><label>Acceso<select data-admin-status="'+u.id+'"><option value="active" '+(en?.status==='active'?'selected':'')+'>Activo</option><option value="paused" '+(en?.status==='paused'?'selected':'')+'>Pausado</option><option value="cancelled" '+(en?.status==='cancelled'?'selected':'')+'>Cancelado</option></select></label><button class="alt" data-admin-access="'+u.id+'">'+(en?'Actualizar acceso':'Dar acceso')+'</button></div></article>';
  }).join('');
  const days=Array.from({length:23},(_,i)=>i).map(day=>{const n=d.content.filter(x=>x.day===day).length;return '<span class="chip">Día '+day+': '+n+' contenidos</span>';}).join('');
  const kinds={};d.content.forEach(x=>kinds[x.kind]=(kinds[x.kind]||0)+1);
