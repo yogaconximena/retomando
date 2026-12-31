@@ -7433,6 +7433,10 @@ function draw(){
     + (!access && enrolled ? '<div class="card">Tu acceso terminó. Puedes consultar tus respuestas guardadas, pero ya no modificarlas.</div>' : '')
     + {hoy:vHoyRedesigned, miniretos:vMini, assess:vAssess, min:vMin, alimentacion:vAlimentacion, mov:vMov, afirmaciones:vAfirmaciones, meditaciones:vMeditaciones, box:vBox, diario:vDia, prog:vProg, admin:vAdmin}[tab]();
   bindNutritionAudit();
+  if(isAdmin&&tab==='admin'){
+    $('v').querySelectorAll('[data-admin-access]').forEach(b=>b.onclick=()=>saveAdminAccess(b.dataset.adminAccess).catch(e=>say('No se pudo actualizar el acceso: '+e.message)));
+    $('v').querySelectorAll('[data-admin-save-plan]').forEach(b=>b.onclick=()=>saveAdminPlan(b.dataset.adminSavePlan).catch(e=>say('No se pudo guardar el plan: '+e.message)));
+  }
   applyImageFraming(document);
   $('v').querySelectorAll('[data-frame-control]').forEach(el=>el.oninput=()=>{const id=el.dataset.frameId,k=el.dataset.frameControl;imageFrameDraft[id]={...(imageFrameDraft[id]||imageFrameValue(id)),[k]:Number(el.value)};updateFramePreview(id);});
   bindFrameDrag($('v'));
